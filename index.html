@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1224</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Noto+Serif+KR:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050403;--ink:#efe6dc;--dim:#8f857b;--amber:#ffb455;--ghost:#cfe0ff;--zero:#b98cff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow:hidden}
+.grain{position:fixed;inset:-60%;pointer-events:none;z-index:20;opacity:.11;animation:grain .7s steps(7) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(-2%,6%)}}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:19;background:radial-gradient(ellipse at 50% 55%,transparent 35%,rgba(0,0,0,.75) 100%)}
+#cover{position:fixed;inset:0;z-index:5;transition:opacity 1.3s ease}
+#cover.pass{pointer-events:none}
+#cover.gone{opacity:0;pointer-events:none;visibility:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+#fx.on{cursor:pointer}
+
+/* ── INFO HOME ── */
+#info{position:fixed;inset:0;z-index:1;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s;background:var(--bg)}
+#info.on{opacity:1;visibility:visible;transition:opacity 1.4s ease}
+#info.rv{transition:none}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+#stage img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 2.5%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 2.5%,#000 94%,transparent);mask-composite:intersect;filter:contrast(1.06) saturate(.86) brightness(.82);transition:filter .6s}
+#ifl{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 75% at 50% 48%,transparent 55%,rgba(5,4,3,.6))}
+#stage.h-burns img,#stage.h-eve img{filter:contrast(1.06) saturate(.86) brightness(.74)}
+.spot{position:absolute;z-index:2;background:none;border:0;padding:0;min-height:0;border-radius:6px;cursor:pointer}
+.spot:hover{background:none}
+.spot:focus-visible{outline:1px dashed rgba(255,200,140,.7);outline-offset:-2px}
+.spot-pair{z-index:3}
+.spot-pair i{position:absolute;inset:18%;border-radius:50%;border:1px solid rgba(255,190,120,.8);box-shadow:0 0 18px rgba(255,150,60,.5);animation:ring 2.6s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+
+/* EMBER / GHOST 꼬리표: 인물 위 점에서 꺾은선으로 바깥까지 */
+#lead{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+#lead polyline{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75}
+#info.on #lead polyline{animation:lead 1.6s cubic-bezier(.6,0,.2,1) 1.8s forwards}
+#lead-burns{stroke:#b98cff}#lead-eve{stroke:#cfe0ff}
+@keyframes lead{to{stroke-dashoffset:0}}
+.tdot{position:absolute;z-index:4;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c);pointer-events:none}
+.tdot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--c);animation:ring 2.8s ease-out infinite}
+.tag-burns,.tdot-burns{--c:var(--zero)}.tag-eve,.tdot-eve{--c:var(--ghost)}
+.tdot-eve::after{animation-delay:-1.4s}
+.tag{all:unset;position:absolute;z-index:4;cursor:pointer;display:grid;gap:3px;padding:0 4px 7px;font:700 15px/1 "Courier Prime",monospace;letter-spacing:.34em;color:var(--c);text-shadow:0 0 14px var(--c);transform:translate(0,-100%);opacity:0}
+#info.on .tag{animation:tagin .8s ease 3s forwards}
+.tag[data-side=l]{transform:translate(-100%,-100%);text-align:right}
+.tag small{font:700 9px "Courier Prime",monospace;letter-spacing:.24em;color:#a89c90;text-shadow:none}
+.tag:hover{color:#fff}
+.tag:focus-visible{outline:1px dashed var(--c);outline-offset:4px}
+@keyframes tagin{to{opacity:1}}
+#tip{position:fixed;left:0;top:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .2s;font:700 12px/1.4 "Courier Prime",monospace;letter-spacing:.14em;padding:8px 12px;border-left:2px solid currentColor;background:rgba(5,4,3,.7);backdrop-filter:blur(4px)}
+#tip b{display:block;font-size:13px}
+#tip span{display:block;font:500 12px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;opacity:.8}
+#tip.on{opacity:1}
+#tip[data-tone=amber]{color:var(--amber)}
+#tip[data-tone=ghost]{color:var(--ghost)}
+#tip[data-tone=zero]{color:var(--zero)}
+
+/* 상단 오른쪽: 다시 켜기 (박스 없음) */
+#relight{all:unset;position:absolute;z-index:3;top:clamp(16px,3vw,30px);right:clamp(18px,4vw,44px);cursor:pointer;display:flex;align-items:center;gap:9px;padding:8px 0;font:700 12px "Courier Prime",monospace;letter-spacing:.24em;color:#a89c90;transition:color .25s}
+#relight::before{content:"";width:5px;height:9px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff3d6,#ffb455 45%,#ff6a2a);box-shadow:0 0 8px #ff8c3a;opacity:.85}
+#relight::after{content:"";position:absolute;left:14px;right:0;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+#relight:hover{color:var(--ink)}#relight:hover::after{transform:none}
+#relight:focus-visible{outline:1px dashed var(--amber);outline-offset:4px}
+
+/* 하단 오른쪽: 라디오 표시 (박스 없음) */
+/* 왼쪽 아래: 무전기 표시 + 음악 플레이어 */
+#dock{position:absolute;z-index:3;left:clamp(18px,4vw,44px);bottom:clamp(18px,3.4vw,36px);display:flex;align-items:center;gap:clamp(14px,1.8vw,20px)}
+#player{all:unset;cursor:pointer;display:flex;align-items:flex-end;gap:3px;height:22px;padding:6px 4px;opacity:.6;transition:opacity .25s}
+#player i{display:block;width:4px;height:100%;background:var(--amber);border-radius:1px;transform-origin:50% 100%;transform:scaleY(var(--h,.3));box-shadow:0 0 8px rgba(255,140,50,.35)}
+#player.on{opacity:1}
+#player:hover{opacity:1}
+#player:focus-visible{outline:1px dashed var(--amber);outline-offset:5px}
+#radio{all:unset;position:relative;cursor:pointer;display:flex;align-items:center;gap:10px;color:#b9ada1}
+#radio svg{width:24px;height:40px;filter:drop-shadow(0 0 8px rgba(0,0,0,.8))}
+#radio b{display:block;font:700 11px "Courier Prime",monospace;letter-spacing:.2em}
+#radio small{display:block;font:700 10px "Courier Prime",monospace;letter-spacing:.14em;color:#ff7a48}
+#radio .led{animation:blink 1.2s steps(2) infinite}
+#radio:hover{color:var(--ink)}
+#radio:focus-visible{outline:1px dashed var(--amber);outline-offset:6px}
+@keyframes blink{50%{opacity:.15}}
+
+/* 번즈에게서 온 무전 팝업 */
+#ping{position:absolute;z-index:4;right:clamp(18px,4vw,44px);bottom:clamp(18px,3.4vw,36px);width:min(320px,calc(100vw - 36px));display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:14px 14px 14px 16px;cursor:pointer;color:var(--ink);background:linear-gradient(150deg,rgba(40,24,12,.92),rgba(12,10,9,.94));border-left:2px solid var(--amber);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 30px rgba(255,120,40,.12);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .4s,transform .4s,visibility 0s .4s}
+#ping.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .4s;animation:pgf .5s steps(4) 1}
+@keyframes pgf{0%{opacity:0}25%{opacity:.8}50%{opacity:.2}100%{opacity:1}}
+#ping .pg-led{width:8px;height:8px;margin-top:5px;border-radius:50%;background:#ff6a3a;box-shadow:0 0 10px #ff6a3a;animation:blink .5s steps(2) infinite}
+#ping b{display:block;font:700 10px "Courier Prime",monospace;letter-spacing:.24em;color:#ff9a5c}
+#ping strong{display:block;margin-top:4px;font:700 15px "Courier Prime",monospace;letter-spacing:.14em;color:var(--amber)}
+#ping span{display:block;min-height:1.5em;margin-top:6px;font:700 12px/1.5 "Courier Prime",monospace;color:#d9cdbf}
+#ping span::after{content:"▍";animation:blink .8s steps(2) infinite;color:var(--amber)}
+#ping em{display:block;margin-top:8px;font:normal 700 10px "Courier Prime",monospace;letter-spacing:.2em;color:#8f857b}
+#ping .pg-x{all:unset;cursor:pointer;color:#8f857b;font-size:13px;padding:0 2px 6px 6px}
+#ping .pg-x:hover{color:var(--ink)}
+#ping:focus-visible{outline:1px dashed var(--amber);outline-offset:3px}
+
+/* 수신기 창 */
+#scrim{position:absolute;inset:0;z-index:6;background:rgba(3,2,2,.62);opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;backdrop-filter:blur(2px)}
+#info.open #scrim{opacity:1;visibility:visible;transition:opacity .45s}
+#rx{position:absolute;z-index:7;left:50%;top:50%;width:min(760px,calc(100vw - 24px));height:min(780px,calc(100vh - 40px));display:flex;flex-direction:column;padding:14px;border-radius:16px;
+ background:radial-gradient(circle at 11px 11px,#9a9087 0 1.5px,#2a2623 2.5px 3.5px,transparent 4px),radial-gradient(circle at calc(100% - 11px) 11px,#9a9087 0 1.5px,#2a2623 2.5px 3.5px,transparent 4px),radial-gradient(circle at 11px calc(100% - 11px),#9a9087 0 1.5px,#2a2623 2.5px 3.5px,transparent 4px),radial-gradient(circle at calc(100% - 11px) calc(100% - 11px),#9a9087 0 1.5px,#2a2623 2.5px 3.5px,transparent 4px),linear-gradient(170deg,#2c2925 0%,#1a1816 45%,#121110 100%);border:1px solid #4d463f;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.5),0 40px 90px rgba(0,0,0,.75);
+ transform:translate(-50%,-48%) scale(.96);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s,visibility 0s .5s}
+#info.open #rx{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.rx-top{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:4px 6px 12px}
+.rx-brand{font:700 10px/1.3 "Courier Prime",monospace;letter-spacing:.3em;color:#8f857b}
+.rx-brand b{display:block;color:#d9cdbf;letter-spacing:.24em;font-size:12px}
+.rx-dial{position:relative;height:52px;border-radius:6px;overflow:hidden;background:linear-gradient(#2a1608,#170c05);border:1px solid #000;box-shadow:inset 0 0 18px rgba(0,0,0,.9),inset 0 0 40px rgba(255,140,50,.12)}
+.rx-dial::before{content:"";position:absolute;left:4%;right:4%;top:8px;height:10px;background:repeating-linear-gradient(90deg,rgba(255,180,85,.55) 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,rgba(255,180,85,.8) 0 1px,transparent 1px 30px);-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
+#dial button{all:unset;cursor:pointer;position:absolute;bottom:8px;transform:translateX(-50%);font:700 10px "Courier Prime",monospace;letter-spacing:.16em;color:rgba(255,180,85,.45);text-shadow:0 0 6px rgba(255,140,50,.3);padding:2px 2px}
+#dial button.cur,#dial button:hover{color:#ffcf8a;text-shadow:0 0 8px rgba(255,150,60,.9)}
+#dial button:focus-visible{outline:1px dashed var(--amber)}
+#needle{position:absolute;top:3px;bottom:3px;width:2px;margin-left:-1px;background:#ff4d2a;box-shadow:0 0 8px #ff4d2a;transition:left .7s cubic-bezier(.3,1.4,.4,1)}
+#sclose{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 9px "Courier Prime",monospace;letter-spacing:.1em;color:#d9cdbf;background:repeating-conic-gradient(#3a3531 0 6deg,#26221f 6deg 12deg);border:1px solid #57504a;box-shadow:0 2px 0 #0a0908,inset 0 0 0 7px #24201d}
+#sclose:hover{color:#ff8a5a}
+#sclose:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.rx-screen{position:relative;flex:1;min-height:0;border-radius:8px;background:#0b0908;border:1px solid #000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),inset 0 0 40px rgba(0,0,0,.9)}
+.rx-screen::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:8px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 0%,rgba(255,150,70,.06),transparent 60%)}
+#rx.tune .rx-screen{animation:tune .45s steps(5) 1}
+@keyframes tune{0%{filter:brightness(2) contrast(.6)}40%{filter:brightness(.3)}70%{filter:brightness(1.4)}100%{filter:none}}
+#sbody{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;border-radius:8px;scrollbar-width:thin;scrollbar-color:#4a433d transparent}
+.rx-foot{display:flex;align-items:center;gap:14px;padding:12px 8px 2px;font:700 10px "Courier Prime",monospace;letter-spacing:.24em;color:#6f665e}
+.rx-foot .grill{flex:1;height:14px;background:repeating-linear-gradient(90deg,#0a0908 0 3px,transparent 3px 7px);opacity:.8}
+.rx-foot .knob{width:22px;height:22px;border-radius:50%;background:repeating-conic-gradient(#3a3531 0 8deg,#26221f 8deg 16deg);border:1px solid #57504a}
+@media(max-width:700px){
+ #rx{width:calc(100vw - 12px);height:calc(100vh - 24px);padding:10px}
+ .rx-top{grid-template-columns:1fr auto;gap:10px}
+ .rx-brand{display:none}
+ #dial button{font-size:9px;letter-spacing:.06em}
+ #ping{right:12px;bottom:76px;width:min(300px,calc(100vw - 24px));padding:12px 12px 12px 14px;gap:10px}
+ #dock{left:16px;bottom:18px;gap:12px}
+ #ping{bottom:78px}
+}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}}
+</style>
+</head>
+<body>
+<section id="cover" aria-label="표지">
+  <canvas id="fx" tabindex="0" role="button" aria-label="라이터 불꽃. 누르면 불이 꺼지고 인포로 넘어가요"></canvas>
+</section>
+
+<section id="info" aria-label="인포">
+  <div id="stage">
+    <img src="img/pair.jpg" alt="라이터를 켠 번즈 로우와 그를 끌어안은 이브">
+    <canvas id="ifl" aria-hidden="true"></canvas>
+    <svg id="lead" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="lead-burns" pathLength="1"/><polyline id="lead-eve" pathLength="1"/></svg>
+    <i id="dot-burns" class="tdot tdot-burns"></i><i id="dot-eve" class="tdot tdot-eve"></i>
+    <button id="tag-burns" class="tag tag-burns" type="button" data-open="burns" aria-label="0 · 번즈 로우 소개 열기">EMBER<small>0 · BURNS ROWE</small></button>
+    <button id="tag-eve" class="tag tag-eve" type="button" data-open="eve" aria-label="이브 소개 열기">GHOST<small>EVE</small></button>
+  </div>
+
+  <button id="relight" type="button">REKINDLE</button>
+
+  <div id="dock">
+  <button id="player" type="button" aria-label="테마곡 재생"><i style="--h:.95"></i><i style="--h:.6"></i><i style="--h:.35"></i></button>
+  <button id="radio" type="button" data-open="radio" aria-label="무전기 켜기">
+    <svg viewBox="0 0 28 44" aria-hidden="true"><rect x="19" y="0" width="3" height="12" fill="#6d655d"/><rect x="3" y="10" width="22" height="33" rx="3" fill="#1b1815" stroke="#7d746b"/><rect x="7" y="14" width="14" height="8" fill="#2a1a10" stroke="#7d746b" stroke-width=".6"/><circle class="led" cx="21" cy="26" r="1.6" fill="#ff6a3a"/><g fill="#5e564f"><circle cx="9" cy="29" r=".9"/><circle cx="12" cy="29" r=".9"/><circle cx="15" cy="29" r=".9"/><circle cx="9" cy="32" r=".9"/><circle cx="12" cy="32" r=".9"/><circle cx="15" cy="32" r=".9"/><circle cx="9" cy="35" r=".9"/><circle cx="12" cy="35" r=".9"/><circle cx="15" cy="35" r=".9"/></g></svg>
+    <span><b>CH 12.24</b><small>● 1 NEW</small></span>
+  </button>
+  </div>
+
+  <div id="ping" role="button" tabindex="0" data-open="radio" aria-label="0에게서 온 무전 받기">
+    <i class="pg-led"></i>
+    <div><b>INCOMING · CH 12.24</b><strong>0</strong><span id="pgtxt"></span><em>TAP TO ANSWER</em></div>
+    <button class="pg-x" type="button" aria-label="무전 팝업 닫기">✕</button>
+  </div>
+
+  <div id="scrim" data-close></div>
+  <div id="rx" role="dialog" aria-modal="true" aria-label="수신기" aria-hidden="true">
+    <div class="rx-top">
+      <div class="rx-brand"><b>W.W</b>RX-1224</div>
+      <div class="rx-dial" id="dial"><i id="needle"></i></div>
+      <button id="sclose" type="button" data-close aria-label="수신기 끄기">OFF</button>
+    </div>
+    <div class="rx-screen"><div id="sbody"></div></div>
+    <div class="rx-foot"><span class="knob"></span><span>VOL</span><span class="grill"></span><span>SQL</span><span class="knob"></span></div>
+  </div>
+</section>
+<div id="tip" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     수신기 안에 뜨는 카드 html 조각들. <template> 하나가 카드 하나예요.
+     각 조각은 자기 <style> 과 .k-* 클래스만 쓰니까, template 안쪽을 통째로 떼어 가면 돼요.
+     [ ] 칸과 '임시' 표시는 아직 정하지 않은 내용이에요.
+     ═══════════════════════════════════════════════════════════════ -->
+
+<!-- ▼▼▼ PAIR 페어 소개 (일부러 비워 둔 자리. 내용은 나중에) ▼▼▼ -->
+<template id="t-pair">
+<style>
+.k-pair{min-height:100%;display:grid;place-items:center;padding:48px 24px;color:#5e554d;font:700 11px "Courier Prime",monospace;letter-spacing:.4em;text-align:center}
+.k-pair b{display:block;margin-top:10px;font-size:12px;color:#3f3934}
+</style>
+<article class="k-pair"><div>PAIR<b>— NO SIGNAL —</b></div></article>
+</template>
+<!-- ▲▲▲ PAIR ▲▲▲ -->
+
+<!-- ▼▼▼ BURNS 번즈 소개 (나중에 공식 html 로 바꿀 자리) ▼▼▼ -->
+<template id="t-burns">
+<style>
+.k-char{--c:#b98cff;color:#efe6dc;font:15px/1.7 "Pretendard Variable",Pretendard,sans-serif}
+.k-char.k-ghost{--c:#cfe0ff}
+.k-char .k-pic{position:relative;height:clamp(260px,46vh,420px);overflow:hidden}
+.k-char .k-pic img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(.85);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.k-char .k-tagline{position:absolute;right:clamp(22px,5vw,48px);bottom:18px;font:700 11px "Courier Prime",monospace;letter-spacing:.4em;color:var(--c);text-shadow:0 0 12px var(--c)}
+.k-char .k-code{position:absolute;left:clamp(22px,5vw,48px);bottom:18px;font:700 11px "Courier Prime",monospace;letter-spacing:.3em;color:var(--c)}
+.k-char .k-in{padding:6px clamp(22px,5vw,48px) 56px}
+.k-char h2{margin:0;font:700 clamp(34px,7vw,48px)/1 "Courier Prime",monospace;letter-spacing:.04em;color:var(--c);text-shadow:0 0 24px color-mix(in srgb,var(--c) 45%,transparent)}
+.k-char .k-ko{margin:10px 0 0;font:400 20px "Noto Serif KR",serif}
+.k-char .k-role{margin:4px 0 26px;font:700 12px "Courier Prime",monospace;letter-spacing:.24em;color:#8f857b}
+.k-char table{width:100%;border-collapse:collapse;font-size:14px}
+.k-char th{width:38%;text-align:left;font:500 13px "Pretendard Variable",Pretendard,sans-serif;color:#8f857b;padding:10px 0;vertical-align:top}
+.k-char td{padding:10px 0;font-family:"Courier Prime","Pretendard Variable",monospace;letter-spacing:.04em}
+.k-char tr{border-top:1px solid rgba(255,255,255,.08)}
+.k-char .k-blank{color:#5e554d}
+.k-char blockquote{margin:28px 0 0;padding:18px 0 0 18px;border-left:2px solid var(--c);font:400 17px/1.6 "Noto Serif KR",serif}
+.k-char blockquote small{display:block;margin-top:6px;font:700 11px "Courier Prime",monospace;letter-spacing:.2em;color:#5e554d}
+.k-char .k-txt{margin-top:24px}
+</style>
+<article class="k-char">
+  <div class="k-pic"><img src="img/burns.jpg" alt="라이터를 든 0 · 번즈 로우"><span class="k-code">W.W · COMMANDER</span><span class="k-tagline">EMBER</span></div>
+  <div class="k-in">
+    <h2>0 · BURNS ROWE</h2>
+    <p class="k-ko">0 · 번즈 로우</p>
+    <table>
+      <tr><th>본명</th><td>Burns Rowe 번즈 로우</td></tr>
+      <tr><th>연령</th><td>38세</td></tr>
+      <tr><th>혈액형</th><td>RH+ B</td></tr>
+      <tr><th>소속 및 포지션</th><td>W.W Commander</td></tr>
+      <tr><th>국적</th><td>싱가포르</td></tr>
+      <tr><th>신장</th><td>188cm</td></tr>
+      <tr><th>생일</th><td>12.24</td></tr>
+    </table>
+    <blockquote>스스로의 입장에 대해 아직 모르는 모양이야.<small>0 · BURNS ROWE</small></blockquote>
+  </div>
+</article>
+</template>
+<!-- ▲▲▲ BURNS ▲▲▲ -->
+
+<!-- ▼▼▼ EVE 이브 소개 (번즈 카드와 같은 구조, k-ghost 로 색만 바뀜. 나중에 공식 html 로 바꿀 자리) ▼▼▼ -->
+<template id="t-eve">
+<style>
+.k-char{--c:#b98cff;color:#efe6dc;font:15px/1.7 "Pretendard Variable",Pretendard,sans-serif}
+.k-char.k-ghost{--c:#cfe0ff}
+.k-char .k-pic{position:relative;height:clamp(260px,46vh,420px);overflow:hidden}
+.k-char .k-pic img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(.85);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.k-char .k-tagline{position:absolute;right:clamp(22px,5vw,48px);bottom:18px;font:700 11px "Courier Prime",monospace;letter-spacing:.4em;color:var(--c);text-shadow:0 0 12px var(--c)}
+.k-char .k-code{position:absolute;left:clamp(22px,5vw,48px);bottom:18px;font:700 11px "Courier Prime",monospace;letter-spacing:.3em;color:var(--c)}
+.k-char .k-in{padding:6px clamp(22px,5vw,48px) 56px}
+.k-char h2{margin:0;font:700 clamp(34px,7vw,48px)/1 "Courier Prime",monospace;letter-spacing:.04em;color:var(--c);text-shadow:0 0 24px color-mix(in srgb,var(--c) 45%,transparent)}
+.k-char .k-ko{margin:10px 0 0;font:400 20px "Noto Serif KR",serif}
+.k-char .k-role{margin:4px 0 26px;font:700 12px "Courier Prime",monospace;letter-spacing:.24em;color:#8f857b}
+.k-char table{width:100%;border-collapse:collapse;font-size:14px}
+.k-char th{width:38%;text-align:left;font:500 13px "Pretendard Variable",Pretendard,sans-serif;color:#8f857b;padding:10px 0;vertical-align:top}
+.k-char td{padding:10px 0;font-family:"Courier Prime","Pretendard Variable",monospace;letter-spacing:.04em}
+.k-char tr{border-top:1px solid rgba(255,255,255,.08)}
+.k-char .k-blank{color:#5e554d}
+.k-char blockquote{margin:28px 0 0;padding:18px 0 0 18px;border-left:2px solid var(--c);font:400 17px/1.6 "Noto Serif KR",serif}
+.k-char blockquote small{display:block;margin-top:6px;font:700 11px "Courier Prime",monospace;letter-spacing:.2em;color:#5e554d}
+.k-char .k-txt{margin-top:24px}
+</style>
+<article class="k-char k-ghost">
+  <div class="k-pic"><img src="img/eve.jpg" alt="번즈를 끌어안은 이브"><span class="k-code">MILGRAM</span><span class="k-tagline">GHOST</span></div>
+  <div class="k-in">
+    <h2>EVE</h2>
+    <p class="k-ko">이브</p>
+    <table>
+      <tr><th>본명</th><td>Eve 이브</td></tr>
+      <tr><th>연령</th><td>??세</td></tr>
+      <tr><th>혈액형</th><td>RH+ A</td></tr>
+      <tr><th>소속 및 포지션</th><td>MILGRAM Special Liaison &amp; Field Retriever</td></tr>
+      <tr><th>국적</th><td>??</td></tr>
+      <tr><th>신장</th><td>160cm</td></tr>
+      <tr><th>생일</th><td>12.24 (추정)</td></tr>
+    </table>
+    <blockquote>글쎄요. 아직 살아있다면 된 거 아닌가?<small>EVE</small></blockquote>
+  </div>
+</article>
+</template>
+<!-- ▲▲▲ EVE ▲▲▲ -->
+
+<!-- ▼▼▼ RADIO 무전 (수신기 화면에 바로 뜨는 내용. 타이핑 효과는 본문 스크립트의 radioStart 가 맡아요) ▼▼▼ -->
+<template id="t-radio">
+<style>
+.k-radio{min-height:100%;display:flex;flex-direction:column;padding:26px clamp(18px,4vw,40px) 30px;color:#efe6dc;font:15px/1.6 "Pretendard Variable",Pretendard,sans-serif}
+.k-radio .k-head{display:flex;justify-content:space-between;align-items:center;font:700 10px "Courier Prime",monospace;letter-spacing:.26em;color:#8f857b;padding-bottom:12px;border-bottom:1px solid rgba(255,180,85,.14)}
+.k-radio .k-head span:first-child{display:flex;align-items:center;gap:10px}
+.k-radio .k-led{width:7px;height:7px;border-radius:50%;background:#3b1a10}
+.k-radio .k-led.rx{background:#ff6a3a;box-shadow:0 0 10px #ff6a3a}
+.k-radio .k-log{flex:1;min-height:240px;display:flex;flex-direction:column;gap:16px;padding:22px 0}
+.k-radio .k-row{display:grid;grid-template-columns:3.2em 1fr auto;gap:4px 12px;align-items:baseline;animation:krow .35s ease}
+@keyframes krow{from{opacity:0;transform:translateY(6px)}}
+.k-radio .k-row b{font:700 11px "Courier Prime",monospace;letter-spacing:.18em;color:#ffb455;opacity:.75}
+.k-radio .k-row .k-en{font:700 clamp(14px,1.75vw,16px)/1.5 "Courier Prime",monospace;color:#ffb455;text-shadow:0 0 8px rgba(255,150,50,.45)}
+.k-radio .k-row time{font:700 10px "Courier Prime",monospace;letter-spacing:.12em;color:#6f665e}
+.k-radio .k-row .k-ko{grid-column:2/4;font:400 12.5px/1.6 "Pretendard Variable",Pretendard,sans-serif;color:#9a8e82;word-break:keep-all;opacity:0;transition:opacity .6s}
+.k-radio .k-row.done .k-ko{opacity:1}
+.k-radio .k-row.k-e b,.k-radio .k-row.k-e .k-en{color:#cfe0ff;text-shadow:0 0 8px rgba(190,215,255,.45)}
+.k-radio .k-row.k-b b,.k-radio .k-row.k-b .k-en{color:#b98cff;text-shadow:0 0 8px rgba(170,120,255,.5)}
+.k-radio .k-row:not(.done) .k-en::after{content:"▍";animation:kblink .8s steps(2) infinite}
+@keyframes kblink{50%{opacity:0}}
+.k-radio .k-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;border-top:1px solid rgba(255,180,85,.14)}
+.k-radio .k-meter{flex:1;height:10px;background:repeating-linear-gradient(90deg,rgba(255,180,85,.5) 0 2px,transparent 2px 6px);-webkit-mask:linear-gradient(90deg,#000 var(--m,40%),rgba(0,0,0,.15) var(--m,40%));mask:linear-gradient(90deg,#000 var(--m,40%),rgba(0,0,0,.15) var(--m,40%))}
+.k-radio .k-ptt{all:unset;cursor:pointer;padding:10px 18px;font:700 12px "Courier Prime",monospace;letter-spacing:.3em;color:#ffcf8a;border:1px solid rgba(255,180,85,.45);border-radius:999px;text-shadow:0 0 8px rgba(255,150,50,.6);transition:background .2s}
+.k-radio .k-ptt:hover,.k-radio .k-ptt[aria-expanded=true]{background:rgba(255,180,85,.12)}
+.k-radio .k-ptt.down{transform:translateY(1px)}
+.k-radio .k-ptt:focus-visible{outline:2px solid #ffb455;outline-offset:3px}
+.k-radio .k-note{margin-top:18px;text-align:center;font-size:12px;color:#6f665e}
+.k-radio .k-prof{overflow:hidden;max-height:0;opacity:0;transition:max-height .7s cubic-bezier(.3,.7,.2,1),opacity .4s,margin .5s}
+.k-radio .k-prof.on{max-height:1000px;opacity:1;margin-top:20px}
+.k-radio .k-pin{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font:700 10px "Courier Prime",monospace;letter-spacing:.22em;color:#ff9a5c}
+.k-radio .k-pin span:first-child{animation:kblink 1s steps(2) 3}
+.k-radio .k-sms{position:relative;max-width:520px;padding:16px 18px 18px;border-radius:4px 16px 16px 16px;background:linear-gradient(160deg,rgba(255,180,85,.1),rgba(255,180,85,.03));border:1px solid rgba(255,180,85,.28);box-shadow:inset 0 0 24px rgba(255,140,50,.05)}
+.k-radio .k-prof.on .k-sms{animation:krow .5s ease .15s backwards}
+.k-radio .k-sms h3{margin:0 0 10px;font:700 14px/1.45 "Courier Prime","Pretendard Variable",monospace;color:#ffb455;letter-spacing:.03em;text-shadow:0 0 12px rgba(255,150,50,.35)}
+.k-radio .k-sms p{margin:10px 0 0;white-space:pre-line;font:400 13.5px/1.75 "Pretendard Variable",Pretendard,sans-serif;color:#ffb455;word-break:keep-all}
+</style>
+<article class="k-radio">
+  <div class="k-head"><span><i class="k-led"></i>RX · CH 12.24</span><span>W.W</span></div>
+  <div class="k-log" aria-live="polite"></div>
+  <div class="k-bar"><span class="k-meter"></span><button class="k-ptt" type="button" aria-expanded="false">CALL SIGN</button></div>
+  <section class="k-prof" aria-label="MIRAGE 수신 메시지">
+    <div class="k-pin"><span>▼ 1 NEW MESSAGE</span><span>FROM MIRAGE · 23:10</span></div>
+    <div class="k-sms">
+    <h3>MIRAGE / 성인 여성 · 서브 캐릭터 백업용</h3>
+<p>비밀번호는 트위터 계정 생일 4자리 (MMDD)
+본명·비설·NSFW 언급 및 AI 생성물 업로드 有
+AI 생성물에 카피라이트를 기재해서 업로드 하는 건 NG</p>
+<p>CBC ONLY 성향이나 큰 배려는 필요 없습니다. 많이 예민한 편은 아니나, 굳이 타임라인 밖의 일로 스트레스 받고 싶지 않으니 가능한 유입하지 않아주셨으면 합니다.
+본계정과 배려리스트를 공유하고 있으며, 선호 및 성향에 따라 리스트 기재해 주셔도 괜찮습니다.</p>
+    </div>
+  </section>
+  <!-- 무전 메시지 목록. data-who="b" 는 0, "e" 는 이브. data-t 는 옆에 붙는 시간. en 은 영어, ko 는 그 아래 작은 해석 -->
+  <template class="k-msgs">
+    <p data-who="b" data-t="23:01"><span class="en">Two taps means leaving, Eve. Shouldn't it be one tap if you're asking for time at two in the morning?</span><span class="ko">2번 두드리는 건 퇴장 신호잖아, 이브. 새벽 2시에 시간을 달라고 조르는 거면 1번 두드렸어야지.</span></p>
+    <p data-who="e" data-t="23:02"><span class="en">I tapped twice so you'd open the door, silly! Couldn't sleep—Logos snores like an armored truck when she has a cold.</span><span class="ko">당신이 문 열어주라고 2번 두드린 거거든요, 바보! 잠이 안 와요—로고스가 감기 걸리니까 장갑차 엔진처럼 코를 골아요.</span></p>
+    <p data-who="b" data-t="23:03"><span class="en">Tragic living conditions. My third-floor corridor is dead silent, and the bed hasn't shrunk since November.</span><span class="ko">비극적인 주거 환경이군. 내 3층 복도는 쥐 죽은 듯이 고요하고, 침대 크기도 11월 이후로 줄어들지 않았는데.</span></p>
+    <p data-who="e" data-t="23:04"><span class="en">Stop tempting a grounded cat, Burns... Look, I checked in the bathroom mirror earlier, and the last mark under my collarbone is completely gone. Skin's all blank white again.</span><span class="ko">외출 금지당한 고양이 자꾸 유혹하지 마요, 번즈... 저기, 아까 욕실 거울로 확인해 봤는데 내 쇄골 아래 있던 마지막 자국이 완전히 사라졌어요. 피부가 다시 새하얀 백지장이 돼버렸다고요.</span></p>
+    <p data-who="b" data-t="23:05"><span class="en">Press your left palm flat over your ribs right where that mark used to be. Did you hear the flint strike?</span><span class="ko">방금 자국이 사라졌다는 그 갈비뼈 바로 위에 네 왼손 손바닥을 평평하게 포개어 눌러. 부싯돌 켜지는 소리 들었지?</span></p>
+    <p data-who="e" data-t="23:06"><span class="en">Mhm, heard it loud and clear. My hand's right over my heart now—what next, Commander?</span><span class="ko">으음, 아주 또렷하게 들었어요. 지금 내 심장 바로 위에 손 얹었어요—그다음엔 어떡해요, 커맨더?</span></p>
+    <p data-who="b" data-t="23:07"><span class="en">Count twenty beats under your palm while this flame stays lit, and remember whose mouth put that heat there first. You aren't floating anywhere on my watch.</span><span class="ko">이 불꽃이 켜져 있는 동안 네 손바닥 아래서 뛰는 박동을 20번 세, 그리고 누구의 입술이 거기에 처음으로 열기를 심어놨었는지 기억해 내. 내가 지켜보는 한 넌 어디로도 둥둥 떠서 사라지지 못해.</span></p>
+    <p data-who="e" data-t="23:08"><span class="en">One, two... okay, it's beating faster already, so I don't think I'll need all twenty. Don't hang up until I fall asleep, Burns?</span><span class="ko">1, 2... 알았어요, 벌써 더 빨리 뛰기 시작해서 20번까지 다 셀 필요도 없겠는데요. 나 잠들 때까지 끊지 마요, 번즈?</span></p>
+    <p data-who="b" data-t="23:09"><span class="en">The frequency stays locked on you until morning. Close your eyes, Eve.</span><span class="ko">주파수는 아침까지 네 쪽에 고정해 둘 거다. 눈 감아, 이브.</span></p>
+  </template>
+</article>
+</template>
+<!-- ▲▲▲ RADIO ▲▲▲ -->
+
+
+
+<div class="vig"></div>
+<div class="grain" id="grain"></div>
+
+<script>
+{
+/* ── ♪ 테마곡: 음원 파일 경로는 여기 src 한 줄만 바꾸면 돼요. 비어 있으면 조용히 넘어가요. ── */
+const THEME = { src: '', volume: .7 };
+
+/* ── 불꽃을 이루는 번즈의 대사. 지금은 캐치프레이즈와 테마곡 가사로 채운 임시 문장이에요. 실제 대사로 바꾸면 돼요. ── */
+const LINES = [
+  'the only flame that burns a ghost',
+  'somewhere between the smoke and light',
+  'even ghosts can feel the heat',
+  'what is burning here with me',
+  'when the flame goes out',
+  'will you remember me somehow',
+  'would you stay until the last goodbye',
+  'just a little longer'
+];
+const S = [...LINES.join(' ') + ' '], L = S.length;
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+let STEP = Math.round(L * .618034); while (gcd(STEP, L) !== 1) STEP++;
+const FAM = '"Courier Prime","Courier New",monospace';
+const RCH = ['.', ':', '-', '=', '+', '*', '#', '%', '@'];
+const GL = [...new Set([...S.filter(c => c !== ' '), ...RCH, '~'])], GI = new Map(GL.map((c, i) => [c, i]));
+
+const $ = s => document.querySelector(s);
+const cover = $('#cover'), cv = $('#fx'), ctx = cv.getContext('2d'), info = $('#info');
+const off = document.createElement('canvas'), oc = off.getContext('2d');
+const bl = document.createElement('canvas'), bc = bl.getContext('2d');
+const atlas = document.createElement('canvas'), ac2 = atlas.getContext('2d');
+const touch = matchMedia('(hover: none)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* grain tile */
+{
+  const g = document.createElement('canvas'); g.width = g.height = 220;
+  const gc = g.getContext('2d'), d = gc.createImageData(220, 220);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() < .5 ? 255 : 0; }
+  gc.putImageData(d, 0, 0);
+  $('#grain').style.background = `url(${g.toDataURL()})`;
+}
+
+/* noise */
+const P = new Uint8Array(512);
+{ const p = [...Array(256).keys()]; for (let i = 255; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+const hh = (i, j) => P[(P[i & 255] + j) & 255] / 255;
+const sm = t => t * t * (3 - 2 * t);
+function vn(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = sm(x - xi), yf = sm(y - yi);
+  const a = hh(xi, yi), b = hh(xi + 1, yi), c = hh(xi, yi + 1), d = hh(xi + 1, yi + 1);
+  return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
+}
+const fbm = (x, y) => vn(x, y) * .65 + vn(x * 2.1 + 5.2, y * 2.1 + 1.3) * .35;
+const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const ss = (a, b, v) => sm(cl((v - a) / (b - a)));
+const ease = x => 1 - Math.pow(1 - x, 3), easeIn = x => x * x * x;
+const easeBack = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+/* colours → atlas rows */
+const RAMP = [[0, 110, 26, 10], [.22, 214, 72, 26], [.45, 255, 140, 52], [.68, 255, 202, 116], [.86, 255, 238, 196], [1, 255, 252, 240]];
+function ramp(v) {
+  for (let i = 1; i < RAMP.length; i++) if (v <= RAMP[i][0]) {
+    const a = RAMP[i - 1], b = RAMP[i], t = (v - a[0]) / (b[0] - a[0]);
+    return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t];
+  }
+  return RAMP[RAMP.length - 1].slice(1);
+}
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const ROWS = [];
+const FIRE = 0; for (let i = 0; i < 16; i++) ROWS.push(ramp(i / 15));
+const BLUE = ROWS.length; for (let i = 0; i < 4; i++) ROWS.push(mix(ramp(.35), [150, 192, 255], (i + 1) / 4));
+const ASH = ROWS.length; [[168, 150, 134], [132, 122, 114], [100, 93, 87], [72, 67, 63]].forEach(c => ROWS.push(c));
+const SIL = ROWS.length; for (let w = 0; w < 4; w++) for (let i = 0; i < 10; i++) { const g = 52 + 190 * i / 9; ROWS.push(mix([g, g + 2, g + 6], [255, 176, 108], w / 3 * .6 * (.4 + .6 * i / 9))); }
+
+/* layout */
+let W, H, dpr, sc, cell, cw, gw, gh, FH, FW, wickX, wickY, Ox, Oy, offX, offY, ow, oh;
+const TILT = -.27, CT = Math.cos(TILT), ST = Math.sin(TILT), AX = 110, AY = 200;
+const toS = (x, y) => { const dx = (x - AX) * sc, dy = (y - AY) * sc; return [Ox + dx * CT - dy * ST, Oy + dx * ST + dy * CT]; };
+function layout() {
+  W = innerWidth; H = innerHeight; dpr = Math.min(1.5, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr;
+  cell = cl(H / 64, 9.5, 14); cw = cell * .6;
+  const lh = Math.min(H * .46, 400, W * 1.15); sc = lh / 340;
+  Ox = W / 2 - 22 * sc; Oy = H * .97 - 140 * sc;
+  [wickX, wickY] = toS(92, 58);
+  FH = Math.min(wickY - H * .05, lh * 1.4); FW = FH * .3;
+  ow = Math.ceil(FW * 3.4); oh = Math.ceil(FH * 1.4 + cell * 3);
+  offX = wickX - ow / 2; offY = wickY - FH * 1.32;
+  off.width = ow * dpr; off.height = oh * dpr;
+  bl.width = Math.ceil(ow / 6); bl.height = Math.ceil(oh / 6);
+  gw = Math.ceil(cw * dpr) + 2; gh = Math.ceil(cell * dpr) + 2;
+  atlas.width = gw * GL.length; atlas.height = gh * ROWS.length;
+  ac2.font = `700 ${cell * dpr}px ${FAM}`; ac2.textAlign = 'center'; ac2.textBaseline = 'middle';
+  ROWS.forEach((c, r) => { ac2.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`; GL.forEach((ch, i) => ac2.fillText(ch, i * gw + gw / 2, r * gh + gh / 2 + dpr)); });
+}
+function glyph(c, gi, row, x, y, s) {
+  const w = gw / dpr * s, h = gh / dpr * s;
+  c.drawImage(atlas, gi * gw, row * gh, gw, gh, x - w / 2, y - h / 2, w, h);
+}
+
+/* state */
+let state = 'intro', t0 = null, tb = 0, dir = 1, bx = 0, by = 0, Rtot = 1, TOUT = 1.5, tW = 1, clinked = false, shown = false, sparked = false;
+let lid = 0, life = 0, scale = 0, lean = 0, ember = 0, wheelA = 0, glow = 0;
+const mouse = { x: -999, y: -999, tx: -999, ty: -999, on: 0, want: 0 };
+let parts = [];
+
+/* ── lighter, drawn as type ── */
+const CH = [[0, .3], [.2, .9], [.42, .55], [.64, 1], [.86, .45], [1, .28]];
+function chrome(u) { u = cl(u); for (let i = 1; i < CH.length; i++) if (u <= CH[i][0]) { const a = CH[i - 1], b = CH[i]; return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]); } return .18; }
+function inRound(x, y, x0, y0, x1, y1, r, top) {
+  if (x < x0 || x > x1 || y < y0 || y > y1) return false;
+  const cy = top ? y0 + r : y1 - r;
+  if (top ? y < cy : y > cy) { if (x < x0 + r) return Math.hypot(x - x0 - r, y - cy) < r; if (x > x1 - r) return Math.hypot(x - x1 + r, y - cy) < r; }
+  return true;
+}
+const HOLES = [72, 88, 104, 120].flatMap(x => [[x, 96], [x, 113]]);
+function sampleL(px, py) {
+  const la = lid * 1.78, c = Math.cos(-la), s = Math.sin(-la), rx = px - 181, ry = py - 160;
+  const qx = 181 + rx * c - ry * s, qy = 160 + rx * s + ry * c;
+  if (inRound(qx, qy, 40, 60, 180, 160, 18, true)) {
+    let b = chrome((qx - 40) / 140) * (1 - .18 * (qy - 60) / 100) * (lid > .5 ? .78 : 1);
+    if (qy > 155) b *= .3;
+    if (qx < 44 || qx > 176 || qy < 64) b = Math.max(b, .5);
+    return b;
+  }
+  if (inRound(px, py, 40, 160, 180, 330, 18, false)) {
+    let b = chrome((px - 40) / 140) * (1 - .55 * (py - 160) / 170);
+    if (py < 165) b *= .3;
+    if (px < 44 || px > 176 || py > 326) b = Math.max(b, .42);
+    return b;
+  }
+  if (px > 176 && px < 186 && py > 146 && py < 172) return .55;
+  if (lid < .3) return -1;
+  if (px > 86 && px < 98 && py > 56 && py < 74) return -2;
+  const wd = Math.hypot(px - 146, py - 66);
+  if (wd < 11.5) return wd < 3 ? .2 : .35 + .4 * ((Math.floor((Math.atan2(py - 66, px - 146) + wheelA) * 2.6) & 1));
+  if (((px > 133 && px < 140) || (px > 152 && px < 159)) && py > 56 && py < 88) return .5;
+  if (px > 60 && px < 156 && py > 74 && py < 162) {
+    for (const [hx, hy] of HOLES) if (Math.hypot(px - hx, py - hy) < 5.2) return -1;
+    return chrome(.15 + (px - 60) / 96 * .7) * .86;
+  }
+  return -1;
+}
+function drawLighter(col) {
+  const pts = [[30, 40], [300, 40], [300, 340], [30, 340], [30, -60], [300, -60]].map(p => toS(...p));
+  const x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0]));
+  const y0 = Math.min(...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1]));
+  const c0 = Math.floor(x0 / cw), c1 = Math.ceil(x1 / cw), r0 = Math.floor(y0 / cell), r1 = Math.ceil(y1 / cell);
+  for (let r = r0; r <= r1; r++) {
+    const y = (r + .5) * cell;
+    for (let c = c0; c <= c1; c++) {
+      const x = (c + .5) * cw, dx = (x - Ox) / sc, dy = (y - Oy) / sc;
+      const px = AX + dx * CT + dy * ST, py = AY - dx * ST + dy * CT;
+      let b = sampleL(px, py);
+      if (b === -1) continue;
+      const e = 3.2 / sc;
+      if (b >= 0 && (sampleL(px + e, py) === -1 || sampleL(px - e, py) === -1 || sampleL(px, py + e) === -1 || sampleL(px, py - e) === -1)) b = Math.max(b, .7);
+      const wd = Math.hypot(px - 92, py - 58), w = cl(glow * Math.pow(cl(1 - wd / 230), 1.2) * 1.25);
+      if (b === -2) { if (col) col.push({ x, y, gi: GI.get('#'), row: ASH + 2 }); else glyph(ctx, GI.get('#'), glow > .05 ? FIRE + 2 : ASH + 2, x, y, 1); continue; }
+      if (b < .08) continue;
+      const bi = Math.round(cl(b + w * .18) * 9);
+      const gi = GI.get(RCH[Math.min(8, Math.floor(cl(b) * 9))]), row = SIL + Math.round(w * 3) * 10 + bi;
+      if (col) col.push({ x, y, gi, row }); else glyph(ctx, gi, row, x, y, 1);
+    }
+  }
+}
+
+/* ── flame of words ── */
+function drawFlame(t, collect) {
+  const cols = Math.ceil(FW * 3.2 / cw) | 1, rows = Math.ceil(FH * 1.25 / cell) + 2;
+  const s = t * 2.3, fr = s % 1, k0 = Math.floor(s);
+  const R = Math.max(46, FW * .62), m = mouse.on, Hs = FH * scale + .001;
+  if (!collect) { oc.setTransform(dpr, 0, 0, dpr, -offX * dpr, -offY * dpr); oc.clearRect(offX, offY, ow, oh); }
+  const sw0 = Math.sin(t * 1.3) * .07 + Math.sin(t * 3.1 + 1) * .035 + (fbm(t * .7, 3.3) - .5) * .3;
+  for (let r = 0; r < rows; r++) {
+    const y0 = wickY + cell * .7 - (r + fr) * cell, k = r - k0, h = (wickY - y0) / Hs;
+    if (h < -.05 || h > 1.2) continue;
+    const hc = cl(h), sway = sw0 * Math.pow(hc, 1.6) + lean * Math.pow(hc, 1.2);
+    const prof = Math.pow(cl(1 - h), .85) * (.22 + .78 * ss(-.02, .26, h)) * 1.1 + .001;
+    const lo = Math.floor((wickX + (sway - prof * 1.8) * FW - wickX) / cw + (cols - 1) / 2), hi = Math.ceil((wickX + (sway + prof * 1.8) * FW - wickX) / cw + (cols - 1) / 2);
+    const turb = 1.5 * Math.pow(hc, .7), t2 = .35 * cl(h * 1.5), jit = (vn(t * 9, 2) - .5) * .08;
+    for (let c = Math.max(0, lo); c <= Math.min(cols - 1, hi); c++) {
+      let x = wickX + (c - (cols - 1) / 2) * cw, y = y0;
+      const nx = (x - wickX) / FW;
+      let v = 1 - Math.abs(nx - sway) / prof;
+      if (v < -.75) continue;
+      v -= (fbm(nx * 2.4 + 7, h * 3.4 - t * 2.6) - .4) * turb;
+      v -= (vn(nx * 5 + 3, h * 6 - t * 4) - .5) * t2;
+      v = cl(v + jit) * life;
+      if (v < .06) continue;
+      const ch = S[(((k * STEP + c) % L) + L) % L];
+      let a = cl(v * 1.7), size = 1;
+      if (m > .01) {
+        const dx = x - mouse.x, dy = y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < R) { const f = Math.pow(1 - d / R, 1.4) * m; x += dx / (d + .01) * f * R * .55; y += dy / (d + .01) * f * R * .55; a *= 1 - .8 * f; size = 1 - .45 * f; }
+      }
+      let fade = 0;
+      if (state === 'out') {
+        const e = t - tb, dd = Math.hypot(x - bx, y - by), ang = Math.atan2(y - by, x - bx), band = cell * 4.5;
+        const rf = Rtot * Math.pow(cl(e / TOUT), 1.15) + (fbm(ang * 1.7 + 3.1, dd * .014 - e * 1.1) - .5) * band * 3.2 + Math.sin(ang * 5 + dd * .03 + e * 4) * band * .35;
+        const edge = rf - dd;
+        if (edge > band) continue;
+        if (edge > 0) {
+          fade = edge / band;
+          if (parts.length < 1800 && Math.random() < .06 * (1 - fade) + .02) parts.push({ k: 'a', x, y, gi: GI.get(ch === ' ' ? '.' : ch) ?? 0, v: cl(v - h * .2), a, age: 0, L: 3 + Math.random() * 2.2, sd: Math.random(), vx: (x - bx) / (dd + 1) * 14, vy: -(16 + Math.random() * 22), rot: 0 });
+        } else if (edge > -band * .6) v = cl(v * (1 + .3 * (1 + edge / (band * .6))));
+      }
+      const blue = cl(1 - h / .13) * cl(1 - v * 1.1);
+      const row = blue > .2 && !fade ? BLUE + Math.min(3, Math.floor(blue * 4)) : FIRE + Math.round(cl(v - h * .2) * (1 - fade * .85) * 15);
+      if (fade) a *= (1 - fade) * (.7 + .3 * Math.random());
+      const gi = ch === ' ' || v < .16 ? GI.get(v < .1 ? '.' : ':') : GI.get(ch);
+      if (collect) {
+        if (h > .14 && parts.length < 2600) {
+          const ww = (x - wickX) / FW * dir;
+          parts.push({ k: 'c', x, y, gi, v: cl(v - h * .2), a, h: hc, rel: (1 - hc) * .2 + (ww + 1) * .04 + Math.random() * .05, age: 0, vx: 0, vy: 0, rot: 0, sd: Math.random(), L: 1.3 + Math.random() * 1.3 });
+        }
+        continue;
+      }
+      oc.globalAlpha = a; glyph(oc, gi, row, x, y, size);
+    }
+  }
+  if (collect) return;
+  oc.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'lighter';
+  if (!reduce) {
+    bc.clearRect(0, 0, bl.width, bl.height); bc.drawImage(off, 0, 0, bl.width, bl.height);
+    ctx.globalAlpha = .9; ctx.drawImage(bl, offX, offY, ow, oh); ctx.globalAlpha = 1;
+  }
+  ctx.drawImage(off, offX, offY, ow, oh);
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+/* ── particles ── */
+const gust = e => e < .16 ? e / .16 : Math.max(.3, 1 - (e - .16) / 2.6);
+function drawParts(dt, now) {
+  if (!parts.length) return;
+  const e = now - tb, keep = [];
+  for (const p of parts) {
+    p.age += dt;
+    if (p.k === 'c') {
+      if (p.age < p.rel) {
+        const pre = ease(cl(e / .2));
+        ctx.globalAlpha = p.a * (.85 + .15 * Math.random());
+        glyph(ctx, p.gi, FIRE + Math.round(p.v * 15), p.x + dir * pre * Math.pow(p.h, 1.3) * FW * .3, p.y, 1);
+        keep.push(p); continue;
+      }
+      if (!p.go) { p.go = 1; p.x += dir * ease(cl(e / .2)) * Math.pow(p.h, 1.3) * FW * .3; p.vx = dir * (50 + 60 * p.h); p.vy = -15; }
+      const a = p.age - p.rel, g = a / p.L;
+      if (g > 1) continue;
+      const tx = dir * (150 + 170 * p.sd) * gust(e) + dir * 25;
+      p.vx += (tx - p.vx) * Math.min(1, 2 * dt);
+      const curl = vn(p.x * .011 + p.sd * 37, now * .8) - .5;
+      p.vy += (curl * 260 - 30) * dt; p.vy *= 1 - .9 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.rot += (curl * 2 + dir * .4) * dt;
+      const row = g < .5 ? FIRE + Math.round(p.v * (1 - g / .5) * 13) : ASH + Math.min(3, Math.floor((g - .5) / .5 * 4));
+      ctx.globalAlpha = p.a * (g < .55 ? 1 : 1 - (g - .55) / .45);
+      const gi = g > .72 ? GI.get('.') : p.gi, sz = 1 - .3 * g;
+      if (Math.abs(p.rot) > .02) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); glyph(ctx, gi, row, 0, 0, sz); ctx.restore(); }
+      else glyph(ctx, gi, row, p.x, p.y, sz);
+    } else if (p.k === 'a') {
+      const g = p.age / p.L; if (g > 1) continue;
+      const curl = vn(p.x * .012 + p.sd * 31, p.y * .01 + now * .45) - .5;
+      p.vx += curl * (140 + 320 * g) * dt; p.vx *= 1 - .9 * dt; p.vy -= 10 * dt; p.vy *= 1 - .25 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += curl * 1.4 * dt;
+      const row = g < .12 ? FIRE + Math.round(p.v * (1 - g / .12) * 6) : ASH + Math.min(3, Math.floor((g - .12) / .88 * 4));
+      ctx.globalAlpha = p.a * .62 * (g < .08 ? g / .08 : g < .35 ? 1 : Math.pow(1 - (g - .35) / .65, 1.3));
+      const gi = g > .3 ? GI.get(p.sd < .55 ? '~' : '.') : p.gi;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot + (g > .3 ? Math.sin(now * 2 + p.sd * 9) * .5 : 0)); glyph(ctx, gi, row, 0, 0, 1 + .5 * g); ctx.restore();
+    } else if (p.k === 's') {
+      const q = p.age / p.L; if (q > 1) continue;
+      p.x += (p.vx + Math.sin(p.age * 2.2 + p.ph) * 12) * dt; p.y += p.vy * dt;
+      ctx.globalAlpha = Math.sin(Math.PI * q) * .4;
+      glyph(ctx, p.gi, ASH + 1, p.x, p.y, .9);
+    } else {
+      const q = p.age / p.L; if (q > 1) continue;
+      p.vy += (p.vy > 0 ? 160 : -10) * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.globalAlpha = (1 - q) * .9; ctx.fillStyle = q < .3 ? '#fff1c8' : '#ff8a3a';
+      ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
+    }
+    keep.push(p);
+  }
+  ctx.globalAlpha = 1;
+  parts = keep;
+}
+
+
+/* ── after the lid closes: blackout, the strike, then the home opens from the flame ── */
+let tD = 0, tR = 0, struck = false;
+const REVEAL = 3.4;
+const hc = document.createElement('canvas'), hx = hc.getContext('2d');
+function startDark(now) { if (state !== 'out') return; state = 'dark'; tD = now; struck = false; cover.classList.add('pass'); }
+/* 홈이 열리는 방식: 화면 위에 어둠을 한 겹 덮고, 불 자리에서부터 부드럽고 일렁이는 구멍을 넓혀요 */
+function revealFrame(now) {
+  const e = now - tR, k = cl(e / REVEAL);
+  const sm = k * k * k * (k * (6 * k - 15) + 10);                 // 천천히 시작해 부드럽게 끝남
+  const [fx, fy] = flameScreen(), R = Math.hypot(Math.max(fx, W - fx), Math.max(fy, H - fy));
+  const r = 14 + sm * R * 1.25, dark = 1 - Math.pow(cl((k - .55) / .45), 1.6);
+  ctx.fillStyle = `rgba(5,4,3,${dark})`; ctx.fillRect(0, 0, W, H);
+  // 구멍은 작은 캔버스에 그린 뒤 크게 늘려서 가장자리를 흐리게
+  const s8 = 8, hw = Math.ceil(W / s8), hh = Math.ceil(H / s8);
+  if (hc.width !== hw || hc.height !== hh) { hc.width = hw; hc.height = hh; }
+  hx.setTransform(1, 0, 0, 1, 0, 0); hx.clearRect(0, 0, hw, hh); hx.scale(1 / s8, 1 / s8);
+  const g = hx.createRadialGradient(fx, fy, 0, fx, fy, r * 1.15);
+  g.addColorStop(0, '#000'); g.addColorStop(.45, 'rgba(0,0,0,.92)'); g.addColorStop(.78, 'rgba(0,0,0,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  hx.fillStyle = g; hx.beginPath();
+  for (let i = 0; i <= 72; i++) {
+    const a = i / 72 * 6.2832, w = vn(Math.cos(a) * 1.6 + 7, Math.sin(a) * 1.6 + now * .55) - .5, w2 = vn(Math.cos(a) * 4 + 3, Math.sin(a) * 4 - now * .9) - .5;
+    const rr = r * (1 + w * .34 + w2 * .1) + (a > 3.6 && a < 5.8 ? r * .08 : 0);  // 위쪽으로 살짝 더 빨리 번짐
+    const x = fx + Math.cos(a) * rr, y = fy + Math.sin(a) * rr;
+    i ? hx.lineTo(x, y) : hx.moveTo(x, y);
+  }
+  hx.fill();
+  ctx.globalCompositeOperation = 'destination-out'; ctx.imageSmoothingEnabled = true; ctx.drawImage(hc, 0, 0, W, H);
+  // 따뜻한 빛이 먼저 번지고 그림이 뒤따라 드러남
+  ctx.globalCompositeOperation = 'lighter';
+  const gl = k < .18 ? ease(k / .18) : Math.pow(Math.max(0, 1 - (k - .18) / .82), 1.4);
+  let lg = ctx.createRadialGradient(fx, fy, 0, fx, fy, r * .9 + 60);
+  lg.addColorStop(0, `rgba(255,170,90,${.32 * gl})`); lg.addColorStop(.5, `rgba(220,90,30,${.12 * gl})`); lg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+  lg = ctx.createRadialGradient(fx, fy, r * .55, fx, fy, r * 1.2);
+  lg.addColorStop(0, 'rgba(0,0,0,0)'); lg.addColorStop(.6, `rgba(255,110,40,${.1 * (1 - k) * dark})`); lg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over';
+  if (k < .7 && Math.random() < .35) { const a = Math.random() * 6.283; parts.push({ k: 'p', x: fx + Math.cos(a) * r * .8, y: fy + Math.sin(a) * r * .8, vx: Math.cos(a) * 20, vy: Math.sin(a) * 20 - 26, age: 0, L: .6 + Math.random() * .7 }); }
+  return k >= 1;
+}
+
+/* ── loop ── */
+let last = 0;
+function frame(ms) {
+  const now = ms / 1000, dt = Math.min(.05, now - (last || now)); last = now;
+  if (t0 === null) t0 = now;
+  if (state === 'intro') {
+    const e = now - t0;
+    lid = easeBack(cl((e - .45) / .55));
+    if (e > 1.0 && e < 1.45) wheelA = -(e - 1.0) / .45 * 9;
+    if (e > 1.05 && !sparked) { sparked = true; const [sx, sy] = toS(146, 62); for (let i = 0; i < 26; i++) parts.push({ k: 'p', x: sx, y: sy, vx: -(40 + Math.random() * 160), vy: -(40 + Math.random() * 160), age: 0, L: .25 + Math.random() * .35 }); }
+    scale = ease(cl((e - 1.12) / .9)); life = cl((e - 1.1) / .35);
+    if (e > 2.3) { state = 'lit'; cv.classList.add('on'); }
+  } else if (state === 'out') {
+    const e = now - tb;
+    lean += (dir * .18 - lean) * Math.min(1, dt * 3);
+    life = e < TOUT + .4 ? 1 : 0;
+    ember = e < tW ? 0 : e < tW + .2 ? cl((e - tW) / .2) : cl(1 - (e - tW - .2) / 2.4);
+    if (e > tW + .1 && e < tW + 2 && Math.random() < .5) parts.push({ k: 's', x: wickX + (Math.random() - .5) * 4, y: wickY - 4, vx: dir * 10, vy: -(24 + Math.random() * 28), age: 0, L: 1.8 + Math.random() * 1.4, gi: GI.get(S[Math.random() * L | 0]) ?? 0, ph: Math.random() * 6 });
+    if (e > TOUT + .7) lid = 1 - easeIn(cl((e - TOUT - .7) / .32));
+    if (e > TOUT + 1.02 && !clinked) { clinked = true; clink(); }
+    if (e > TOUT + 1.3) startDark(now);
+  }
+  if (state === 'done') { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); parts = []; requestAnimationFrame(frame); return; }
+  if (state === 'dark') {
+    const e = now - tD;
+    if (e > 1.2 && !struck) { struck = true; if (audio()) { clink(true); strike(.32); } }
+    if (e > 1.62) { state = 'reveal'; tR = now; showInfo(); info.classList.add('on', 'rv'); themePlay(true); }
+  }
+  mouse.on += (mouse.want - mouse.on) * Math.min(1, dt * 9);
+  mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 14);
+  mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 14);
+  const flick = .85 + .15 * vn(now * 7, 9);
+  glow = Math.max(life * Math.min(1, scale * 1.2) * flick * (state === 'out' ? 1 - Math.pow(cl((now - tb) / TOUT), 1.3) : 1), ember * .3);
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  if (glow > .01) {
+    const gy = wickY - FH * .3, g = ctx.createRadialGradient(wickX, gy, 0, wickX, gy, FH * 1.15);
+    g.addColorStop(0, `rgba(255,150,60,${.22 * glow})`); g.addColorStop(.4, `rgba(200,80,24,${.08 * glow})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  if (state === 'out' || state === 'lit' || state === 'intro') drawLighter();
+  else if (state === 'dark' && now - tD < .45) { ctx.globalAlpha = 1 - (now - tD) / .45; drawLighter(); ctx.globalAlpha = 1; }
+  if (life > .002) drawFlame(now, false);
+  if (ember > .01) {
+    const r = (6 + 4 * flick) * sc * 1.4, g = ctx.createRadialGradient(wickX, wickY + 3, 0, wickX, wickY + 3, r * 3);
+    g.addColorStop(0, `rgba(255,120,40,${ember * flick})`); g.addColorStop(.3, `rgba(200,40,10,${.6 * ember})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(wickX - r * 3, wickY - r * 3, r * 6, r * 6); ctx.globalCompositeOperation = 'source-over';
+  }
+  if (state === 'lit' && Math.random() < .1) parts.push({ k: 'p', x: wickX + (Math.random() - .5) * FW * .5, y: wickY - FH * (.55 + Math.random() * .3), vx: (Math.random() - .5) * 30, vy: -(40 + Math.random() * 70), age: 0, L: 1 + Math.random() * 1.5 });
+  if (state === 'reveal' && revealFrame(now)) { state = 'done'; info.classList.remove('rv'); cover.classList.add('gone'); setTimeout(ping, 1000); }
+  drawParts(dt, now);
+  requestAnimationFrame(frame);
+}
+
+/* ── sound, all synthesized ── */
+let ac = null;
+function audio() {
+  try {
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  } catch (e) { return null; }
+}
+function noise(a, sec, brown) {
+  const b = a.createBuffer(1, a.sampleRate * sec | 0, a.sampleRate), d = b.getChannelData(0);
+  let l = 0;
+  for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (brown) { l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else d[i] = w; }
+  const s = a.createBufferSource(); s.buffer = b; return s;
+}
+function wind() {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, out = a.createGain(); out.gain.value = .9; out.connect(a.destination);
+  const n = noise(a, 2.6), bp = a.createBiquadFilter(), g = a.createGain();
+  bp.type = 'bandpass'; bp.Q.value = .9;
+  bp.frequency.setValueAtTime(320, t); bp.frequency.exponentialRampToValueAtTime(1100, t + .2); bp.frequency.exponentialRampToValueAtTime(380, t + 1.2); bp.frequency.exponentialRampToValueAtTime(220, t + 2.4);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.75, t + .16); g.gain.linearRampToValueAtTime(.38, t + .6); g.gain.exponentialRampToValueAtTime(.001, t + 2.4);
+  n.connect(bp).connect(g).connect(out); n.start(t); n.stop(t + 2.6);
+  const r = noise(a, 2.6, true), lp = a.createBiquadFilter(), rg = a.createGain();
+  lp.type = 'lowpass'; lp.frequency.value = 260;
+  rg.gain.setValueAtTime(0, t); rg.gain.linearRampToValueAtTime(.9, t + .25); rg.gain.exponentialRampToValueAtTime(.001, t + 2.2);
+  r.connect(lp).connect(rg).connect(out); r.start(t); r.stop(t + 2.6);
+  const f = noise(a, .5), hp = a.createBiquadFilter(), fg = a.createGain();
+  hp.type = 'bandpass'; hp.frequency.value = 2400; hp.Q.value = .7;
+  fg.gain.setValueAtTime(.0001, t + .05); fg.gain.exponentialRampToValueAtTime(.22, t + .12); fg.gain.exponentialRampToValueAtTime(.001, t + .45);
+  f.connect(hp).connect(fg).connect(out); f.start(t + .05); f.stop(t + .5);
+}
+function clink(open) {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, out = a.createGain(); out.gain.value = .32; out.connect(a.destination);
+  (open ? [1900, 3150, 4700, 6900] : [2380, 3570, 5210, 7120]).forEach((fq, i) => {
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine'; o.frequency.value = fq;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5 / (i + 1), t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .28 - i * .04);
+    o.connect(g).connect(out); o.start(t); o.stop(t + .3);
+  });
+  const n = noise(a, .03), hp = a.createBiquadFilter(), g = a.createGain();
+  hp.type = 'highpass'; hp.frequency.value = 3000; g.gain.value = .5;
+  n.connect(hp).connect(g).connect(out); n.start(t);
+}
+function strike(at) {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime + at;
+  const n = noise(a, .2), bp = a.createBiquadFilter(), g = a.createGain();
+  bp.type = 'bandpass'; bp.frequency.value = 3800; bp.Q.value = 1.2;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .18);
+  n.connect(bp).connect(g).connect(a.destination); n.start(t);
+  const f = noise(a, .9, true), lp = a.createBiquadFilter(), fg = a.createGain();
+  lp.type = 'lowpass'; lp.frequency.setValueAtTime(200, t + .08); lp.frequency.exponentialRampToValueAtTime(900, t + .35);
+  fg.gain.setValueAtTime(.0001, t + .08); fg.gain.exponentialRampToValueAtTime(.6, t + .28); fg.gain.exponentialRampToValueAtTime(.001, t + .85);
+  f.connect(lp).connect(fg).connect(a.destination); f.start(t + .08);
+}
+
+function beep(n = 2) {   // radio chirp + a little static
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, out = a.createGain(); out.gain.value = .16; out.connect(a.destination);
+  for (let i = 0; i < n; i++) { const o = a.createOscillator(), g = a.createGain(); o.type = 'square'; o.frequency.value = i % 2 ? 1320 : 990;
+    g.gain.setValueAtTime(.0001, t + i * .14); g.gain.exponentialRampToValueAtTime(.5, t + i * .14 + .01); g.gain.exponentialRampToValueAtTime(.0001, t + i * .14 + .1);
+    o.connect(g).connect(out); o.start(t + i * .14); o.stop(t + i * .14 + .12); }
+  const s2 = noise(a, .5), bp = a.createBiquadFilter(), g = a.createGain(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .6;
+  g.gain.setValueAtTime(.0001, t + n * .14); g.gain.exponentialRampToValueAtTime(.25, t + n * .14 + .05); g.gain.exponentialRampToValueAtTime(.0001, t + n * .14 + .45);
+  s2.connect(bp).connect(g).connect(out); s2.start(t + n * .14);
+}
+
+/* ── interaction ── */
+function blowOut(x, y) {
+  if (state !== 'lit') return;
+  themeUnlock();
+  dir = x <= wickX ? 1 : -1;
+  tb = performance.now() / 1000;
+  bx = x; by = y;
+  const pts = [[wickX, wickY], [wickX, wickY - FH * 1.2], [wickX - FW * 1.3, wickY - FH * .3], [wickX + FW * 1.3, wickY - FH * .3], [wickX - FW, wickY - FH * .8], [wickX + FW, wickY - FH * .8]];
+  Rtot = Math.max(...pts.map(p => Math.hypot(p[0] - bx, p[1] - by))) + cell * 9;
+  TOUT = 1.7 + Rtot / FH * .45;
+  tW = TOUT * Math.pow(cl((Math.hypot(wickX - bx, wickY - by) + cell * 9) / Rtot), 1 / 1.15);
+  state = 'out'; clinked = false; shown = false; mouse.want = 0;
+  cv.classList.remove('on');
+  wind();
+}
+let down = null;
+cv.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse' || down) { mouse.tx = e.clientX; mouse.ty = e.clientY; if (mouse.x < -900) { mouse.x = mouse.tx; mouse.y = mouse.ty; } mouse.want = state === 'lit' ? 1 : 0; }
+  if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) down.moved = true;
+});
+cv.addEventListener('pointerleave', () => { mouse.want = 0; });
+cv.addEventListener('pointerdown', e => {
+  down = { x: e.clientX, y: e.clientY, moved: false };
+  if (e.pointerType !== 'mouse') { mouse.tx = mouse.x = e.clientX; mouse.ty = mouse.y = e.clientY; mouse.want = state === 'lit' ? 1 : 0; }
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+});
+cv.addEventListener('pointerup', e => {
+  const d = down; down = null;
+  if (e.pointerType !== 'mouse') mouse.want = 0;
+  if (d && !d.moved) blowOut(e.clientX, e.clientY);
+});
+cv.addEventListener('pointercancel', () => { down = null; mouse.want = 0; });
+cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); blowOut(wickX - 1, wickY - FH * .45); } });
+
+function relight() {
+  closeSheet(true); info.classList.remove('on', 'rv'); cover.classList.remove('gone', 'pass'); infoRun = false; $('#ping').classList.remove('on'); themeStop();
+  state = 'intro'; t0 = performance.now() / 1000; sparked = false; lid = 0; life = 0; scale = 0; lean = 0; ember = 0; wheelA = 0; parts = [];
+  if (audio()) { setTimeout(() => clink(true), 900); strike(1.45); }
+  setTimeout(() => cv.focus({ preventScroll: true }), 50);
+}
+
+layout();
+addEventListener('resize', layout);
+const go = () => { layout(); requestAnimationFrame(frame); };
+(document.fonts && document.fonts.load ? Promise.race([document.fonts.load(`700 12px ${FAM}`, 'flame'), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(go, go);
+
+/* ══════════════ INFO HOME ══════════════ */
+/* 배경 그림 위 위치는 전부 그림 기준 %예요. 그림을 바꾸면 여기 숫자만 고치면 돼요. */
+const PIC = { w: 1440, h: 960, fx: .5, fy: .45, fxNarrow: .52, zoom: .86, zoomNarrow: .9 };   // zoom 은 1 이면 화면을 꽉 채움, 작을수록 줌아웃
+const FLAME = { x: 47.85, y: 54.9, h: 3.4 };          // 번즈 손의 라이터 심지, 불꽃 높이
+const SPOTS = {
+  burns: [{ b: [40, 0, 60, 24] }, { b: [20, 35, 46, 100] }, { b: [64, 46, 84, 86] }],
+  eve:   [{ b: [48, 24, 70, 60] }, { b: [46, 60, 72, 100] }],
+  pair:  [{ c: [47.9, 52.6], r: 4.6 }]
+};
+/* 꼬리표 지시선: a 는 인물 위 점, e 는 꺾이는 곳, t 는 글자 붙는 끝. side 는 글자가 끝점에서 왼쪽(l)/오른쪽(r)으로 뻗음.
+   d 는 넓은 화면, n 은 폰 화면 */
+const TAGS = {
+  burns: { d: { a: [31, 46], e: [27.5, 38], t: [21, 38], side: 'r' }, n: { a: [44.5, 40], e: [41.8, 34], t: [41.8, 24], side: 'r' } },
+  eve:   { d: { a: [66, 62], e: [70.5, 54], t: [78, 54], side: 'l' }, n: { a: [62, 64], e: [64.8, 70], t: [64.8, 82], side: 'l' } }
+};
+const LABEL = { pair: ['1224', '페어 소개', 'amber'], burns: ['0 · BURNS ROWE', '0 · 번즈 로우 · EMBER', 'zero'], eve: ['EVE', '이브 · GHOST', 'ghost'] };
+
+const stage = $('#stage'), ifl = $('#ifl'), fx2 = ifl.getContext('2d'), tip = $('#tip');
+let SW = 0, SH = 0, OX = 0, OY = 0, infoRun = false;
+function fitStage() {
+  const vw = innerWidth, vh = innerHeight, narrow = vw < 700, k = Math.max(vw / PIC.w, vh / PIC.h) * (narrow ? PIC.zoomNarrow : PIC.zoom);
+  SW = PIC.w * k; SH = PIC.h * k;
+  const fx = narrow ? PIC.fxNarrow : PIC.fx;
+  const place = (v, S, f) => S <= v ? (v - S) / 2 : Math.min(0, Math.max(v - S, v / 2 - S * f));   // 화면보다 작으면 가운데
+  OX = place(vw, SW, fx); OY = place(vh, SH, PIC.fy);
+  Object.assign(stage.style, { width: SW + 'px', height: SH + 'px', transform: `translate(${OX}px,${OY}px)` });
+  const d = Math.min(devicePixelRatio || 1, 1.5);
+  ifl.width = SW * d; ifl.height = SH * d; fx2.setTransform(d, 0, 0, d, 0, 0);
+  Object.entries(TAGS).forEach(([k, p]) => {
+    const q = narrow ? p.n : p.d, el = $('#tag-' + k), dot = $('#dot-' + k);
+    $('#lead-' + k).setAttribute('points', [q.a, q.e, q.t].map(v => v.join(',')).join(' '));
+    Object.assign(dot.style, { left: q.a[0] + '%', top: q.a[1] + '%' });
+    Object.assign(el.style, { left: q.t[0] + '%', top: q.t[1] + '%' }); el.dataset.side = q.side;
+  });
+}
+function flameScreen() { if (!SW) fitStage(); return [OX + FLAME.x / 100 * SW, OY + FLAME.y / 100 * SH - FLAME.h / 100 * SH * .4]; }
+Object.entries(SPOTS).forEach(([k, list]) => list.forEach(s => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'spot spot-' + k; b.dataset.open = k;
+  b.setAttribute('aria-label', LABEL[k][0] + ' ' + LABEL[k][1] + ' 열기');
+  if (s.c) { Object.assign(b.style, { left: s.c[0] + '%', top: s.c[1] + '%', width: s.r * 2 * PIC.h / PIC.w + '%', height: s.r * 2 + '%', transform: 'translate(-50%,-50%)', borderRadius: '50%' }); b.innerHTML = '<i></i>'; }
+  else Object.assign(b.style, { left: s.b[0] + '%', top: s.b[1] + '%', width: s.b[2] - s.b[0] + '%', height: s.b[3] - s.b[1] + '%' });
+  stage.appendChild(b);
+}));
+stage.addEventListener('pointermove', e => {
+  const sp = e.target.closest('.spot,.tag');
+  if (!sp || e.pointerType !== 'mouse') { tip.classList.remove('on'); stage.className = ''; return; }
+  const k = sp.dataset.open, l = LABEL[k];
+  tip.innerHTML = `<b>${l[0]}</b><span>${l[1]}</span>`; tip.dataset.tone = l[2];
+  tip.style.transform = `translate(${Math.min(e.clientX + 18, innerWidth - 220)}px,${e.clientY + 16}px)`;
+  tip.classList.add('on'); stage.className = 'h-' + k;
+});
+stage.addEventListener('pointerleave', () => { tip.classList.remove('on'); stage.className = ''; });
+document.addEventListener('click', e => {
+  if (e.target.closest('.pg-x')) { $('#ping').classList.remove('on'); return; }
+  const o = e.target.closest('[data-open]'); if (o) { openSheet(o.dataset.open); return; }
+  if (e.target.closest('[data-close]')) closeSheet();
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheet();
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === $('#ping')) { e.preventDefault(); openSheet('radio'); }
+});
+
+/* 손에 든 라이터 불: 그림 위에 screen 으로 겹쳐 일렁이게 */
+let isp = [];
+function infoFrame(ms) {
+  if (!infoRun) return;
+  const t = ms / 1000;
+  fx2.clearRect(0, 0, SW, SH);
+  const x = FLAME.x / 100 * SW, y = FLAME.y / 100 * SH, fh = FLAME.h / 100 * SH;
+  const f = .78 + .22 * vn(t * 6.5, 3) + .06 * Math.sin(t * 23), sway = (vn(t * 1.7, 8) - .5) * fh * .5 + fh * .12;
+  let g = fx2.createRadialGradient(x, y - fh * .6, 0, x, y - fh * .6, SH * .42);
+  g.addColorStop(0, `rgba(255,150,70,${.20 * f})`); g.addColorStop(.35, `rgba(190,80,30,${.08 * f})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  fx2.fillStyle = g; fx2.fillRect(0, 0, SW, SH);
+  for (const [k, col, a] of [[1.25, '255,110,30', .55], [.9, '255,180,80', .8], [.5, '255,245,210', .95]]) {
+    const hh = fh * k * (.92 + .16 * vn(t * 9 + k * 4, 1)), ww = hh * .32;
+    fx2.save(); fx2.translate(x, y); fx2.rotate(sway / fh * .35);
+    g = fx2.createRadialGradient(0, -hh * .35, 0, 0, -hh * .35, hh * .75);
+    g.addColorStop(0, `rgba(${col},${a * f})`); g.addColorStop(1, `rgba(${col},0)`);
+    fx2.fillStyle = g; fx2.beginPath();
+    fx2.moveTo(0, ww * .3);
+    fx2.bezierCurveTo(ww * 1.1, 0, ww * .7, -hh * .55, sway * .25, -hh);
+    fx2.bezierCurveTo(-ww * .7, -hh * .55, -ww * 1.1, 0, 0, ww * .3);
+    fx2.fill(); fx2.restore();
+  }
+  g = fx2.createRadialGradient(x, y - fh * .25, 0, x, y - fh * .25, fh * .9);
+  g.addColorStop(0, `rgba(255,220,160,${.55 * f})`); g.addColorStop(1, 'rgba(255,120,40,0)');
+  fx2.fillStyle = g; fx2.fillRect(x - fh, y - fh * 1.3, fh * 2, fh * 2);
+  if (Math.random() < .06) isp.push({ x: x + (Math.random() - .5) * fh * .3, y: y - fh, vx: (Math.random() - .5) * 12, vy: -(15 + Math.random() * 25), a: 1 });
+  fx2.fillStyle = '#ffc070';
+  isp = isp.filter(p => { p.x += p.vx / 60; p.y += p.vy / 60; p.vx += (vn(p.y * .05, t) - .5) * 3; p.a -= .012; fx2.globalAlpha = Math.max(0, p.a); fx2.fillRect(p.x, p.y, 1.6, 1.6); return p.a > 0; });
+  fx2.globalAlpha = 1;
+  requestAnimationFrame(infoFrame);
+}
+/* ── 테마곡 플레이어 (왼쪽 아래) ── */
+const themeEl = new Audio(); themeEl.loop = true; themeEl.preload = 'auto';
+let themeOk = !!THEME.src, themeFade = 0, themeWant = false;
+if (themeOk) themeEl.src = THEME.src;
+themeEl.addEventListener('error', () => { themeOk = false; plState(false); });
+const plBtn = $('#player'), plBars = [...plBtn.querySelectorAll('i')], PL_REST = [.95, .6, .35];
+let plAn = null, plData = null, plRaf = 0, plLv = [.3, .3, .3];
+function plState(on) {
+  plBtn.classList.toggle('on', on); plBtn.setAttribute('aria-label', on ? '테마곡 일시정지' : '테마곡 재생');
+  if (on && !plRaf) plRaf = requestAnimationFrame(plFrame);
+}
+function plHook() {                 /* 노래 소리를 읽어서 막대를 움직여요. 다른 사이트 음원이면 소리가 끊길 수 있어서 같은 사이트 파일만 연결해요 */
+  if (plAn) return;
+  try {
+    if (new URL(THEME.src, location.href).origin !== location.origin) return;
+    const a = audio(); if (!a || a.state !== 'running') return;
+    const src = a.createMediaElementSource(themeEl); plAn = a.createAnalyser(); plAn.fftSize = 256; plAn.smoothingTimeConstant = .75;
+    src.connect(plAn); plAn.connect(a.destination); plData = new Uint8Array(plAn.frequencyBinCount);
+  } catch (e) { plAn = null; }
+}
+function plFrame(now) {
+  const on = themeWant && !themeEl.paused, tgt = [0, 0, 0];
+  if (on && plAn) {
+    plAn.getByteFrequencyData(plData);
+    const band = (i0, i1) => { let v = 0; for (let i = i0; i < i1; i++) v += plData[i]; return v / (i1 - i0) / 255; };
+    tgt[0] = band(1, 6); tgt[1] = band(6, 24); tgt[2] = band(24, 72);
+    if (tgt[0] + tgt[1] + tgt[2] < .01) for (let i = 0; i < 3; i++) tgt[i] = .35 + .5 * Math.abs(Math.sin(now / (260 + i * 90) + i * 2.1));
+    else for (let i = 0; i < 3; i++) tgt[i] = Math.min(1, .15 + tgt[i] * (1.1 + i * .5));
+  } else if (on) for (let i = 0; i < 3; i++) tgt[i] = .3 + .65 * Math.abs(Math.sin(now / (230 + i * 70) + i * 2.1) * Math.sin(now / (610 + i * 130)));
+  else for (let i = 0; i < 3; i++) tgt[i] = PL_REST[i];
+  let moving = false;
+  for (let i = 0; i < 3; i++) { plLv[i] += (tgt[i] - plLv[i]) * (on ? .35 : .12); if (Math.abs(tgt[i] - plLv[i]) > .005) moving = true; plBars[i].style.setProperty('--h', Math.max(.12, plLv[i]).toFixed(3)); }
+  plRaf = (on || moving) ? requestAnimationFrame(plFrame) : 0;
+}
+
+function themeUnlock() {            /* 라이터 클릭(사용자 동작) 순간 소리 없이 한 번 재생해 두면 나중에 재생이 막히지 않아요 */
+  if (!themeOk || !themeEl.paused) return;
+  themeEl.muted = true;
+  const p = themeEl.play(); if (p) p.then(() => { if (!themeWant) themeEl.pause(); themeEl.muted = false; }).catch(() => { themeEl.muted = false; });
+}
+function themeVol(to, sec, done) {
+  cancelAnimationFrame(themeFade); const from = themeEl.volume, t0 = performance.now();
+  const step = n => { const k = Math.min(1, (n - t0) / (sec * 1000)); themeEl.volume = from + (to - from) * k; if (k < 1) themeFade = requestAnimationFrame(step); else if (done) done(); };
+  themeFade = requestAnimationFrame(step);
+}
+function themePlay(fromStart) {
+  if (!themeOk) return;
+  themeWant = true; themeEl.muted = false;
+  if (fromStart) try { themeEl.currentTime = 0; } catch (e) {}
+  themeEl.volume = 0;
+  plHook(); const p = themeEl.play(); plState(true);
+  if (p) p.then(() => themeVol(THEME.volume, 2.4)).catch(() => { themeWant = false; plState(false); }); else themeVol(THEME.volume, 2.4);
+}
+function themePause() { themeWant = false; plState(false); if (!themeOk) return; themeVol(0, .5, () => { if (!themeWant) themeEl.pause(); }); }
+function themeStop() { themePause(); setTimeout(() => { if (!themeWant) try { themeEl.currentTime = 0; } catch (e) {} }, 600); }
+plBtn.addEventListener('click', e => { e.stopPropagation(); if (themeWant) themePause(); else themePlay(false); });
+
+function showInfo() { fitStage(); if (!infoRun) { infoRun = true; requestAnimationFrame(infoFrame); } }
+addEventListener('resize', () => { if (infoRun) fitStage(); });
+
+/* 들어오자마자 번즈에게서 오는 무전 팝업 */
+let pingT = [];
+function ping() {
+  if (info.classList.contains('open') || !info.classList.contains('on')) return;
+  const p = $('#ping'), tx = $('#pgtxt'), mt = $('#t-radio').content.querySelector('template.k-msgs'), first = mt ? mt.content.querySelector('p[data-who=b] .en') : null, msg = first ? first.textContent : '';
+  p.classList.add('on'); beep(3); tx.textContent = '';
+  pingT.forEach(clearTimeout); pingT = [];
+  let c = 0; const type = () => { tx.textContent = msg.slice(0, ++c); if (c < msg.length) pingT.push(setTimeout(type, 40)); };
+  pingT.push(setTimeout(type, 700));
+}
+
+/* 수신기 창: 다이얼 채널마다 <template id="t-..."> 하나를 띄워요 */
+const CHN = [['radio', 'RADIO'], ['pair', 'PAIR'], ['burns', '0'], ['eve', 'EVE']];
+const rx = $('#rx'), sbody = $('#sbody'), dial = $('#dial');
+CHN.forEach(([k, n], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.open = k; b.textContent = n; b.style.left = (13 + i * 24.6) + '%'; dial.appendChild(b); });
+let radioTimers = [], lastFocus = null;
+function openSheet(k) {
+  const t = $('#t-' + k); if (!t) return;
+  clearRadio(); $('#ping').classList.remove('on'); tip.classList.remove('on');
+  const wasOpen = info.classList.contains('open');
+  if (!wasOpen) lastFocus = document.activeElement;
+  sbody.replaceChildren(t.content.cloneNode(true)); sbody.scrollTop = 0;
+  rx.dataset.k = k; info.classList.add('open'); rx.setAttribute('aria-hidden', 'false');
+  const i = CHN.findIndex(c => c[0] === k);
+  $('#needle').style.left = (13 + i * 24.6) + '%';
+  dial.querySelectorAll('button').forEach(b => b.classList.toggle('cur', b.dataset.open === k));
+  rx.classList.remove('tune'); void rx.offsetWidth; rx.classList.add('tune');
+  if (k === 'radio') { beep(1); radioStart(sbody); } else if (wasOpen && audio()) clink(true);
+  if (!wasOpen) setTimeout(() => $('#sclose').focus({ preventScroll: true }), 60);
+}
+function closeSheet(now) {
+  if (!info.classList.contains('open')) return;
+  info.classList.remove('open'); rx.setAttribute('aria-hidden', 'true'); clearRadio();
+  if (!now && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+function clearRadio() { radioTimers.forEach(clearTimeout); radioTimers = []; }
+/* 무전기: .k-msgs 안의 줄을 하나씩 타이핑 */
+function radioStart(root) {
+  const log = root.querySelector('.k-log'); if (!log) return;
+  const mt = root.querySelector('template.k-msgs'), msgs = [...(mt ? mt.content.querySelectorAll('p') : [])].map(p => ({ who: p.dataset.who, t: p.dataset.t || '', en: (p.querySelector('.en') || p).textContent, ko: p.querySelector('.ko')?.textContent || '' }));
+  const box = root.closest('#sbody') || root, led = root.querySelector('.k-led'), mtr = root.querySelector('.k-meter');
+  log.replaceChildren();
+  let i = 0;
+  const next = () => {
+    if (i >= msgs.length) { if (mtr) mtr.style.setProperty('--m', '12%'); return; }
+    const m = msgs[i++], row = document.createElement('div');
+    row.className = 'k-row k-' + m.who;
+    row.innerHTML = `<b>${m.who === 'b' ? '0' : 'EVE'}</b><span class="k-en"></span><time>${m.t}</time><span class="k-ko"></span>`;
+    row.querySelector('.k-ko').textContent = m.ko;
+    const near = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+    log.appendChild(row); if (near) box.scrollTop = box.scrollHeight;
+    const sp = row.querySelector('.k-en'); let c = 0;
+    led?.classList.add('rx');
+    const type = () => {
+      c = Math.min(m.en.length, c + 2); sp.textContent = m.en.slice(0, c);
+      if (mtr) mtr.style.setProperty('--m', 30 + Math.random() * 60 + '%');
+      if (c < m.en.length) radioTimers.push(setTimeout(type, 28));
+      else { row.classList.add('done'); led?.classList.remove('rx'); radioTimers.push(setTimeout(next, 1100 + m.ko.length * 12)); }
+    };
+    type();
+  };
+  radioTimers.push(setTimeout(next, 450));
+  /* CALL SIGN 버튼: 누르면 무전기 아래로 프로필(.k-prof)이 나와요 */
+  const ptt = root.querySelector('.k-ptt'), prof = root.querySelector('.k-prof');
+  ptt && ptt.addEventListener('click', () => {
+    ptt.classList.add('down'); setTimeout(() => ptt.classList.remove('down'), 180); beep(1);
+    if (!prof) return;
+    const on = !prof.classList.contains('on'); prof.classList.toggle('on', on); ptt.setAttribute('aria-expanded', on);
+    if (on) setTimeout(() => prof.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
+  });
+}
+$('#relight').addEventListener('click', relight);
+}
+</script>
+</body>
+</html>
