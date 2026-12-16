@@ -1031,7 +1031,7 @@ function themeUnlock() {            /* 라이터 클릭(사용자 동작) 순간
 }
 function themeVol(to, sec, done) {
   cancelAnimationFrame(themeFade); const from = themeEl.volume, t0 = performance.now();
-  const step = n => { const k = Math.min(1, (n - t0) / (sec * 1000)); themeEl.volume = from + (to - from) * k; if (k < 1) themeFade = requestAnimationFrame(step); else if (done) done(); };
+  const step = n => { const k = Math.max(0, Math.min(1, (n - t0) / (sec * 1000))); themeEl.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) themeFade = requestAnimationFrame(step); else if (done) done(); };
   themeFade = requestAnimationFrame(step);
 }
 function themePlay(fromStart) {
