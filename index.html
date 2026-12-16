@@ -360,18 +360,61 @@ AI 생성물에 카피라이트를 기재해서 업로드 하는 건 NG</p>
 <script>
 {
 /* ── ♪ 테마곡: 음원 파일 경로는 여기 src 한 줄만 바꾸면 돼요. 비어 있으면 조용히 넘어가요. ── */
-const THEME = { src: '', volume: .7 };
+const THEME = { src: 'music/when-the-flame-goes-out.mp3', volume: .7 };
 
-/* ── 불꽃을 이루는 번즈의 대사. 지금은 캐치프레이즈와 테마곡 가사로 채운 임시 문장이에요. 실제 대사로 바꾸면 돼요. ── */
+/* ── 불꽃을 이루는 글자: 테마곡 When the Flame Goes Out 영어 가사 ── */
 const LINES = [
-  'the only flame that burns a ghost',
-  'somewhere between the smoke and light',
-  'even ghosts can feel the heat',
-  'what is burning here with me',
-  'when the flame goes out',
-  'will you remember me somehow',
-  'would you stay until the last goodbye',
-  'just a little longer'
+  "somewhere between the smoke and light",
+  "something nameless comes alive",
+  "nothing here was meant to stay",
+  "still we let the silence break",
+  "what a curious little thing",
+  "even ghosts can feel the heat",
+  "if there's nothing underneath",
+  "what is burning here with me",
+  "when the flame goes out",
+  "when the dark comes back around",
+  "tell me what will linger on",
+  "when the last of light is gone",
+  "no ashes on the ground",
+  "not a trace of what we found",
+  "when the flame goes out",
+  "will you remember me somehow",
+  "such a lovely trick of light",
+  "making shadows out of white",
+  "every flicker every glow",
+  "draws a shape we almost know",
+  "let the seconds lose their names",
+  "let the night forget its end",
+  "what a beautiful mistake",
+  "to believe a flame could stay",
+  "when the flame goes out",
+  "when the dark comes back around",
+  "tell me what will linger on",
+  "when the last of light is gone",
+  "no ashes on the ground",
+  "not a trace of what we found",
+  "when the flame goes out",
+  "will you remember me somehow",
+  "one moment an eternity",
+  "how different could they really be",
+  "even eternity burns bright",
+  "forever lasts until the light dies",
+  "forever in a borrowed light",
+  "would you stay until the last goodbye",
+  "if even ghosts could leave a trace",
+  "would time be kind enough to wait",
+  "when the flame goes out",
+  "when the dark comes back around",
+  "tell me what will linger on",
+  "when the last of light is gone",
+  "no ashes on the ground",
+  "still i know what we have found",
+  "even when the flame goes out",
+  "something stays without a sound",
+  "when the flame goes out",
+  "will you remember me somehow",
+  "just a little longer"
 ];
 const S = [...LINES.join(' ') + ' '], L = S.length;
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
