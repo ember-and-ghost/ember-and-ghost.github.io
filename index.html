@@ -2,12 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>1224</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Noto+Serif+KR:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IM+Fell+English&family=Noto+Serif+KR:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#050403;--ink:#efe6dc;--dim:#8f857b;--amber:#ffb455;--ghost:#cfe0ff;--zero:#b98cff}
 *{box-sizing:border-box;min-width:0}
@@ -22,11 +22,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 #fx{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
 #fx.on{cursor:pointer}
 /* 표지 제목: 불빛(--lit, 0~1)만큼 따뜻하게 밝아져요 */
-#ttl{--lit:0;position:absolute;z-index:1;left:clamp(24px,8.5vw,150px);top:50%;margin:0;transform:translateY(-50%);pointer-events:none;font:700 clamp(44px,6.5vw,108px)/1.04 "Courier Prime",monospace;letter-spacing:-.045em;color:color-mix(in srgb,#ffdcae calc(var(--lit)*100%),#6d655d);text-shadow:0 0 34px rgba(255,140,50,calc(var(--lit)*.34))}
+#ttl{--lit:0;position:absolute;z-index:1;left:clamp(24px,8.5vw,150px);top:50%;margin:0;transform:translateY(-50%);pointer-events:none;font:400 clamp(32px,4vw,64px)/1.12 "IM Fell English",serif;letter-spacing:-.005em;color:color-mix(in srgb,#ffdcae calc(var(--lit)*100%),#6d655d);text-shadow:0 0 34px rgba(255,140,50,calc(var(--lit)*.34))}
 #ttl span{display:block;white-space:nowrap}
 #ttl i{font-style:normal;color:var(--amber);text-shadow:0 0 16px rgba(255,140,50,.8);animation:dot 1.1s steps(1) infinite}
 @keyframes dot{50%{opacity:0}}
-@media(max-width:799px),(max-aspect-ratio:1/1){#ttl{top:max(56px,8svh);transform:none;font-size:clamp(38px,11.4vw,84px)}}
+@media(max-width:799px),(max-aspect-ratio:1/1){#ttl{left:max(26px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + max(44px,7svh));transform:none;font-size:clamp(28px,8.4vw,52px)}}
 
 /* ── INFO HOME ── */
 #info{position:fixed;inset:0;z-index:1;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s;background:var(--bg)}
@@ -46,10 +46,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 
 /* EMBER / GHOST 꼬리표: 인물 위 점에서 꺾은선으로 바깥까지 */
 #lead{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
-#lead polyline{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75}
-#info.on #lead polyline{animation:lead 1.6s cubic-bezier(.6,0,.2,1) 1.8s forwards}
+#lead polyline{fill:none;stroke-width:1;vector-effect:non-scaling-stroke;opacity:0}
+#info.on #lead polyline{animation:lead 1.1s ease 2.2s forwards}
 #lead-burns{stroke:#b98cff}#lead-eve{stroke:#cfe0ff}
-@keyframes lead{to{stroke-dashoffset:0}}
+@keyframes lead{to{opacity:.7}}
 .tdot{position:absolute;z-index:4;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c);pointer-events:none}
 .tdot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--c);animation:ring 2.8s ease-out infinite}
 .tag-burns,.tdot-burns{--c:var(--zero)}.tag-eve,.tdot-eve{--c:var(--ghost)}
@@ -143,14 +143,39 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
  #dial button{font-size:9px;letter-spacing:.06em}
  #ping{right:12px;bottom:76px;width:min(300px,calc(100vw - 24px));padding:12px 12px 12px 14px;gap:10px}
  #dock{left:16px;bottom:18px;gap:12px}
- #ping{bottom:78px}
+ #ping{left:auto;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);width:min(440px,calc(100vw - 24px))}
+ #ping b{font-size:11px;letter-spacing:.16em}
+ #ping span{font-size:13px}
+ #ping em{font-size:11px}
+ .tag{padding:0 8px 4px}
+ .tag small{font-size:10px;letter-spacing:.14em;color:#b9ada1}
+ .tag small span{display:none}
+ .tag::after{content:"";position:absolute;inset:-12px -8px}
+ #radio b{font-size:12px}#radio small{font-size:11px}
+ #dock{bottom:calc(env(safe-area-inset-bottom) + 16px);gap:6px}
+ #relight{top:calc(env(safe-area-inset-top) + 8px);right:18px}
+ #dial button{font-size:11px;letter-spacing:.06em}
+ .rx-foot{padding-top:10px}
+}
+/* 손가락으로 누르기 좋은 크기 */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,[role=button]{touch-action:manipulation}
+#cover{-webkit-user-select:none;user-select:none}
+#dial button{bottom:0;padding:22px 10px 9px}
+#ping .pg-x{position:relative}#ping .pg-x::after{content:"";position:absolute;inset:-14px -14px -14px -12px}
+@media(pointer:coarse){#relight{min-height:44px;padding:0}#player{padding:11px 8px}#radio{min-height:44px;padding:2px 8px 2px 4px}}
+/* 가로로 눕힌 폰 */
+@media(max-height:480px){
+ #rx{height:calc(100vh - 12px);height:calc(100svh - 12px);width:min(760px,calc(100vw - 24px));padding:8px}
+ #ping{bottom:10px;width:min(380px,48vw);padding:10px 12px 10px 14px}#ping em{display:none}#ping strong{margin-top:1px}#ping span{margin-top:2px}
+ .rx-foot{display:none}.rx-top{padding:0 4px 8px}.rx-dial{height:44px}#dial button{padding-top:16px}
 }
 @media(prefers-reduced-motion:reduce){.grain,#ttl i{animation:none}}
 </style>
 </head>
 <body>
 <section id="cover" aria-label="표지">
-  <h1 id="ttl"><span>When the</span><span>Flame Goes</span><span>Out<i>.</i></span></h1>
+  <h1 id="ttl"><span>When the Flame</span><span>Goes Out<i>.</i></span></h1>
   <canvas id="fx" tabindex="0" role="button" class="on" aria-label="라이터. 누르면 켜지고, 켜진 불을 누르면 꺼지면서 인포로 넘어가요"></canvas>
 </section>
 
@@ -160,7 +185,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
     <canvas id="ifl" aria-hidden="true"></canvas>
     <svg id="lead" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="lead-burns" pathLength="1"/><polyline id="lead-eve" pathLength="1"/></svg>
     <i id="dot-burns" class="tdot tdot-burns"></i><i id="dot-eve" class="tdot tdot-eve"></i>
-    <button id="tag-burns" class="tag tag-burns" type="button" data-open="burns" aria-label="0 · 번즈 로우 소개 열기">EMBER<small>0 · BURNS ROWE</small></button>
+    <button id="tag-burns" class="tag tag-burns" type="button" data-open="burns" aria-label="0 · 번즈 로우 소개 열기">EMBER<small><span>0 · </span>BURNS ROWE</small></button>
     <button id="tag-eve" class="tag tag-eve" type="button" data-open="eve" aria-label="이브 소개 열기">GHOST<small>EVE</small></button>
   </div>
 
@@ -328,20 +353,32 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 .k-radio .k-prof{opacity:0;visibility:hidden;gap:12px}
 .k-radio.msg .k-prof{opacity:1;visibility:visible}
 .k-radio.msg .k-log{opacity:0;visibility:hidden}
-.k-radio .k-pin{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px;font:700 10px "Courier Prime",monospace;letter-spacing:.2em;color:#ff9a5c}
 /* 문자 말풍선: 홀수는 왼쪽, 짝수는 오른쪽. .k-sms 를 더 넣으면 알아서 번갈아 놓여요 */
 .k-radio .k-sms{width:fit-content;max-width:min(82%,460px);padding:13px 17px 14px;white-space:pre-line;word-break:keep-all;font:400 14px/1.75 "Pretendard Variable",Pretendard,sans-serif;color:#ffc67c;background:rgba(255,180,85,.07);border:1px solid rgba(255,180,85,.26);border-radius:4px 16px 16px 16px}
 .k-radio .k-sms.r{align-self:flex-end;color:#f6e4cb;background:rgba(255,180,85,.17);border-color:rgba(255,180,85,.4);border-radius:16px 4px 16px 16px}
-.k-radio .k-sms.k-name{font:700 15px/1.5 "Courier Prime","Pretendard Variable",monospace;letter-spacing:.03em}
+/* 위 칸: 통화 중엔 CALL, 문자를 열면 같은 자리에 이름이 고정 */
+.k-radio .k-head{position:relative;height:38px;flex:none}
+.k-radio .k-head strong{position:absolute;left:0;top:0;font:700 16px/26px "Courier Prime","Pretendard Variable",monospace;letter-spacing:.06em;color:#ffcf8a;opacity:0;visibility:hidden}
+.k-radio .k-head .k-on{transition:opacity .25s}
+.k-radio.msg .k-head strong{opacity:1;visibility:visible;transition:opacity .35s}
+.k-radio.msg .k-head .k-on{opacity:0}
+@media(max-width:700px){
+.k-radio{padding:16px 16px 14px}
+.k-radio .k-row{grid-template-columns:1fr auto;gap:3px 12px}
+.k-radio .k-row b{grid-area:1/1}.k-radio .k-row time{grid-area:1/2;font-size:11px}
+.k-radio .k-row .k-en{grid-area:2/1/3/3;font-size:15px}
+.k-radio .k-row .k-ko{grid-area:3/1/4/3;font-size:13px}
+.k-radio .k-ptt{padding:12px 18px}
+.k-radio .k-sms{max-width:93%;padding:11px 13px 12px;font-size:13.5px;line-height:1.7;letter-spacing:-.025em;text-wrap:pretty}
+}
+@media(max-height:480px){.k-radio{padding:10px 18px}.k-radio .k-head{height:30px}.k-radio .k-bar{padding-top:8px}.k-radio .k-ptt{padding:8px 16px}}
 .k-radio.msg .k-sms{animation:krow .45s ease calc(.2s + var(--i,0)*.55s) backwards}
 </style>
 <article class="k-radio">
-  <div class="k-head"><span><i class="k-led"></i>CALL · 12.24</span><span>W.W</span></div>
+  <div class="k-head"><span class="k-on"><i class="k-led"></i>CALL · 12.24</span><span class="k-on">W.W</span><strong>MIRAGE / 20↑ F</strong></div>
   <div class="k-view">
     <div class="k-log" aria-live="polite"></div>
     <section class="k-prof" aria-label="MIRAGE 문자">
-      <div class="k-pin"><span>FROM MIRAGE</span><span>23:10</span></div>
-      <div class="k-sms k-name">MIRAGE / 20↑ F</div>
       <div class="k-sms">비밀번호는 트위터 계정 생일 4자리 (MMDD)
 본명·비설·NSFW 언급 및 AI 생성물 업로드 有
 AI 생성물에 카피라이트를 기재해서 업로드 하는 건 NG</div>
@@ -352,14 +389,14 @@ AI 생성물에 카피라이트를 기재해서 업로드 하는 건 NG</div>
   <div class="k-bar"><span class="k-meter"></span><button class="k-ptt" type="button" aria-expanded="false">MESSAGE</button></div>
   <!-- 통화 대사 목록. data-who="b" 는 0, "e" 는 이브. data-t 는 옆에 붙는 시간. en 은 영어, ko 는 그 아래 작은 해석 -->
   <template class="k-msgs">
-    <p data-who="b" data-t="23:01"><span class="en">Two taps means leaving, Eve. Shouldn't it be one tap if you're asking for time at two in the morning?</span><span class="ko">2번 두드리는 건 퇴장 신호잖아, 이브. 새벽 2시에 시간을 달라고 조르는 거면 1번 두드렸어야지.</span></p>
-    <p data-who="e" data-t="23:02"><span class="en">I tapped twice so you'd open the door, silly! Couldn't sleep—Logos snores like an armored truck when she has a cold.</span><span class="ko">당신이 문 열어주라고 2번 두드린 거거든요, 바보! 잠이 안 와요—로고스가 감기 걸리니까 장갑차 엔진처럼 코를 골아요.</span></p>
+    <p data-who="b" data-t="23:01"><span class="en">Two taps means leaving, Eve. Shouldn't it be one tap if you're asking for time at two in the morning?</span><span class="ko">두 번 두드리는 건 퇴장 신호잖아, 이브. 새벽 2시에 시간을 달라고 조르는 거면 한 번 두드렸어야지.</span></p>
+    <p data-who="e" data-t="23:02"><span class="en">I tapped twice so you'd open the door, silly! Couldn't sleep—Logos snores like an armored truck when she has a cold.</span><span class="ko">당신이 문 열어주라고 두 번 두드린 거거든요, 바보! 잠이 안 와요—로고스가 감기 걸리니까 장갑차 엔진처럼 코를 골아요.</span></p>
     <p data-who="b" data-t="23:03"><span class="en">Tragic living conditions. My third-floor corridor is dead silent, and the bed hasn't shrunk since November.</span><span class="ko">비극적인 주거 환경이군. 내 3층 복도는 쥐 죽은 듯이 고요하고, 침대 크기도 11월 이후로 줄어들지 않았는데.</span></p>
     <p data-who="e" data-t="23:04"><span class="en">Stop tempting a grounded cat, Burns... Look, I checked in the bathroom mirror earlier, and the last mark under my collarbone is completely gone. Skin's all blank white again.</span><span class="ko">외출 금지당한 고양이 자꾸 유혹하지 마요, 번즈... 저기, 아까 욕실 거울로 확인해 봤는데 내 쇄골 아래 있던 마지막 자국이 완전히 사라졌어요. 피부가 다시 새하얀 백지장이 돼버렸다고요.</span></p>
     <p data-who="b" data-t="23:05"><span class="en">Press your left palm flat over your ribs right where that mark used to be. Did you hear the flint strike?</span><span class="ko">방금 자국이 사라졌다는 그 갈비뼈 바로 위에 네 왼손 손바닥을 평평하게 포개어 눌러. 부싯돌 켜지는 소리 들었지?</span></p>
     <p data-who="e" data-t="23:06"><span class="en">Mhm, heard it loud and clear. My hand's right over my heart now—what next, Commander?</span><span class="ko">으음, 아주 또렷하게 들었어요. 지금 내 심장 바로 위에 손 얹었어요—그다음엔 어떡해요, 커맨더?</span></p>
-    <p data-who="b" data-t="23:07"><span class="en">Count twenty beats under your palm while this flame stays lit, and remember whose mouth put that heat there first. You aren't floating anywhere on my watch.</span><span class="ko">이 불꽃이 켜져 있는 동안 네 손바닥 아래서 뛰는 박동을 20번 세, 그리고 누구의 입술이 거기에 처음으로 열기를 심어놨었는지 기억해 내. 내가 지켜보는 한 넌 어디로도 둥둥 떠서 사라지지 못해.</span></p>
-    <p data-who="e" data-t="23:08"><span class="en">One, two... okay, it's beating faster already, so I don't think I'll need all twenty. Don't hang up until I fall asleep, Burns?</span><span class="ko">1, 2... 알았어요, 벌써 더 빨리 뛰기 시작해서 20번까지 다 셀 필요도 없겠는데요. 나 잠들 때까지 끊지 마요, 번즈?</span></p>
+    <p data-who="b" data-t="23:07"><span class="en">Count twenty beats under your palm while this flame stays lit, and remember whose mouth put that heat there first. You aren't floating anywhere on my watch.</span><span class="ko">이 불꽃이 켜져 있는 동안 네 손바닥 아래서 뛰는 박동을 스무 번 세, 그리고 누구의 입술이 거기에 처음으로 열기를 심어놨었는지 기억해 내. 내가 지켜보는 한 넌 어디로도 둥둥 떠서 사라지지 못해.</span></p>
+    <p data-who="e" data-t="23:08"><span class="en">One, two... okay, it's beating faster already, so I don't think I'll need all twenty. Don't hang up until I fall asleep, Burns?</span><span class="ko">1, 2... 알았어요, 벌써 더 빨리 뛰기 시작해서 스무 번까지 다 셀 필요도 없겠는데요. 나 잠들 때까지 끊지 마요, 번즈?</span></p>
     <p data-who="b" data-t="23:09"><span class="en">The frequency stays locked on you until morning. Close your eyes, Eve.</span><span class="ko">주파수는 아침까지 네 쪽에 고정해 둘 거다. 눈 감아, 이브.</span></p>
   </template>
 </article>
@@ -494,12 +531,12 @@ const toS = (x, y) => { const dx = (x - AX) * sc, dy = (y - AY) * sc; return [Ox
 function layout() {
   W = innerWidth; H = innerHeight; dpr = Math.min(1.5, devicePixelRatio || 1);
   cv.width = W * dpr; cv.height = H * dpr;
-  cell = cl(H / 78, 8.5, 12); cw = cell * .6;
-  const lh = Math.min(H * .36, 320, W * .88); sc = lh / 340;
+  cell = cl(H / 70, 9, 13); cw = cell * .6;
+  const lh = Math.min(H * .45, 430, W * .98); sc = lh / 340;
   const side = W >= 800 && W > H;          // 넓은 화면: 왼쪽 제목, 오른쪽 라이터 / 폰: 위 제목, 아래 라이터
-  Ox = W * (side ? .715 : .56) - 22 * sc; Oy = H * (side ? .875 : .93) - 140 * sc;
+  Ox = W * (side ? .69 : .53) - 22 * sc; Oy = H * (side ? .93 : .95) - 140 * sc;
   [wickX, wickY] = toS(92, 58);
-  FH = Math.min(wickY - (side ? H * .14 : ttl.getBoundingClientRect().bottom + 26), lh * 1.3); FW = FH * .3;
+  FH = Math.min(wickY - (side ? H * .11 : ttl.getBoundingClientRect().bottom + 22), lh * 1.2); FW = FH * .3;
   ow = Math.ceil(FW * 6.4); oh = Math.ceil(FH * 1.4 + cell * 3);
   offX = wickX - ow / 2; offY = wickY - FH * 1.32;
   off.width = ow * dpr; off.height = oh * dpr;
@@ -516,13 +553,13 @@ function glyph(c, gi, row, x, y, s) {
 
 /* state */
 let state = 'wait', t0 = null, tb = 0, dir = 1, clinked = false, opened = false, sparked = false, peek = 0, smokeAcc = 0, smokeN = 0;
-const TOUT = 1.22;                  // 바람을 맞고 불이 완전히 꺼지기까지 (초)
+const TOUT = 1;                     // 바람을 맞고 불이 완전히 꺼지기까지 (초)
 /* 시간표: [초, 값] 사이를 부드럽게 이어요 */
 const track = (pts, e) => { for (let i = 1; i < pts.length; i++) if (e <= pts[i][0]) { const a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * ss(a[0], b[0], e); } return pts[pts.length - 1][1]; };
 const BLOW = {
-  lean: [[0, 0], [.2, 1.5], [.42, 1.95], [.62, 1.25], [.86, 1.8], [1.22, 1.5]],   // 눕고, 잠깐 버티다, 다시 눕고
-  tall: [[0, 1], [.12, 1.03], [.4, .6], [.62, .68], [.9, .34], [1.22, .07]],        // 줄어들다 살짝 되살아나고, 꺼짐
-  life: [[0, 1], [.35, .86], [.62, .92], [.92, .74], [1.1, .6], [1.22, 0]]
+  lean: [[0, 0], [.16, 1.5], [.34, 1.95], [.5, 1.25], [.72, 1.7], [1, 1.2]],   // 눕고, 잠깐 버티다, 다시 눕고
+  tall: [[0, 1], [.1, 1.03], [.33, .6], [.5, .68], [.74, .34], [1, .07]],        // 줄어들다 살짝 되살아나고, 꺼짐
+  life: [[0, 1], [.28, .86], [.5, .92], [.76, .74], [.9, .6], [1, 0]]
 };
 let lid = 0, life = 0, scale = 0, lean = 0, ember = 0, wheelA = 0, glow = 0;
 const mouse = { x: -999, y: -999, tx: -999, ty: -999, on: 0, want: 0 };
@@ -804,19 +841,18 @@ function noise(a, sec, brown) {
   for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (brown) { l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else d[i] = w; }
   const s = a.createBufferSource(); s.buffer = b; return s;
 }
-/* 입으로 '후' 부는 소리: 작고 짧은 숨. LEVEL 을 바꾸면 크기만 달라져요 */
+/* 입으로 '후' 하고 짧게 부는 숨. LEVEL 은 크기, LEN 은 길이(초) */
 function breath() {
   const a = audio(); if (!a) return;
-  const LEVEL = .2, t = a.currentTime + .01, len = 1.15, out = a.createGain(); out.gain.value = LEVEL; out.connect(a.destination);
-  const layer = (type, f0, f1, q, vol, brown) => {
-    const n = noise(a, len, brown), f = a.createBiquadFilter(), g = a.createGain();
-    f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.linearRampToValueAtTime(f1, t + .22); f.frequency.linearRampToValueAtTime(f0 * .8, t + len);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .16); g.gain.setTargetAtTime(vol * .6, t + .2, .16); g.gain.setTargetAtTime(0, t + .55, .14);
-    n.connect(f).connect(g).connect(out); n.start(t); n.stop(t + len);
+  const LEVEL = .1, LEN = .34, t = a.currentTime + .01, out = a.createGain(); out.gain.value = LEVEL; out.connect(a.destination);
+  const layer = (f0, f1, q, vol) => {
+    const n = noise(a, LEN + .1), f = a.createBiquadFilter(), lp = a.createBiquadFilter(), g = a.createGain();
+    f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.linearRampToValueAtTime(f1, t + LEN * .3); f.frequency.linearRampToValueAtTime(f0 * .8, t + LEN);
+    lp.type = 'lowpass'; lp.frequency.value = 1800;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + LEN * .22); g.gain.linearRampToValueAtTime(vol * .4, t + LEN * .55); g.gain.linearRampToValueAtTime(0, t + LEN);
+    n.connect(f).connect(lp).connect(g).connect(out); n.start(t); n.stop(t + LEN + .05);
   };
-  layer('bandpass', 420, 620, .8, 1);          // 입안에서 울리는 '후'
-  layer('bandpass', 1500, 2100, .6, .28);      // 입술 사이로 새는 숨
-  layer('lowpass', 240, 320, .5, .45, true);   // 아주 약한 바닥
+  layer(480, 680, 1, 1); layer(1200, 1500, .8, .2);
 }
 /* 지포 뚜껑. open: '팅' 하고 길게 울림 / 닫힘: 짧고 둔한 '탁' */
 function clink(open) {
@@ -899,7 +935,7 @@ function relight() {
 layout();
 addEventListener('resize', layout);
 const go = () => { layout(); requestAnimationFrame(frame); };
-(document.fonts && document.fonts.load ? Promise.race([document.fonts.load(`700 12px ${FAM}`, 'flame'), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(go, go);
+(document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load(`700 12px ${FAM}`, 'flame'), document.fonts.load('400 40px "IM Fell English"', 'Flame')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(go, go);
 
 /* ══════════════ INFO HOME ══════════════ */
 /* 배경 그림 위 위치는 전부 그림 기준 %예요. 그림을 바꾸면 여기 숫자만 고치면 돼요. */
@@ -913,15 +949,15 @@ const SPOTS = {
 /* 꼬리표 지시선: a 는 인물 위 점, e 는 꺾이는 곳, t 는 글자 붙는 끝. side 는 글자가 끝점에서 왼쪽(l)/오른쪽(r)으로 뻗음.
    d 는 넓은 화면, n 은 폰 화면 */
 const TAGS = {
-  burns: { d: { a: [31, 46], e: [27.5, 38], t: [21, 38], side: 'r' }, n: { a: [44.5, 40], e: [41.8, 34], t: [41.8, 24], side: 'r' } },
-  eve:   { d: { a: [66, 62], e: [70.5, 54], t: [78, 54], side: 'l' }, n: { a: [62, 64], e: [64.8, 70], t: [64.8, 82], side: 'l' } }
+  burns: { d: { a: [31, 46], e: [27.5, 38], t: [21, 38], side: 'r' }, n: { a: [44.5, 40], top: 8, side: 'r' } },
+  eve:   { d: { a: [66, 62], e: [70.5, 54], t: [78, 54], side: 'l' }, n: { a: [58.5, 30], top: 21, side: 'l' } }
 };
 const LABEL = { pair: ['1224', '페어 소개', 'amber'], burns: ['0 · BURNS ROWE', '0 · 번즈 로우 · EMBER', 'zero'], eve: ['EVE', '이브 · GHOST', 'ghost'] };
 
 const stage = $('#stage'), ifl = $('#ifl'), fx2 = ifl.getContext('2d'), tip = $('#tip');
 let SW = 0, SH = 0, OX = 0, OY = 0, infoRun = false;
 function fitStage() {
-  const vw = innerWidth, vh = innerHeight, narrow = vw < 700, k = Math.max(vw / PIC.w, vh / PIC.h) * (narrow ? PIC.zoomNarrow : PIC.zoom);
+  const vw = innerWidth, vh = innerHeight, narrow = vw < 700 || vw < vh * .95, k = Math.max(vw / PIC.w, vh / PIC.h) * (narrow ? PIC.zoomNarrow : PIC.zoom);
   SW = PIC.w * k; SH = PIC.h * k;
   const fx = narrow ? PIC.fxNarrow : PIC.fx;
   const place = (v, S, f) => S <= v ? (v - S) / 2 : Math.min(0, Math.max(v - S, v / 2 - S * f));   // 화면보다 작으면 가운데
@@ -930,7 +966,11 @@ function fitStage() {
   const d = Math.min(devicePixelRatio || 1, 1.5);
   ifl.width = SW * d; ifl.height = SH * d; fx2.setTransform(d, 0, 0, d, 0, 0);
   Object.entries(TAGS).forEach(([k, p]) => {
-    const q = narrow ? p.n : p.d, el = $('#tag-' + k), dot = $('#dot-' + k);
+    let q = narrow ? p.n : p.d;
+    if (narrow) {   /* 폰: 얼굴을 가리지 않게 글자는 화면 양 끝 여백에, 선은 그 아래로 곧게 내려와 인물에 닿아요 */
+      const x = ((q.side === 'r' ? 18 : vw - 18) - OX) / SW * 100; q = { ...q, t: [x, q.top], e: [x, q.a[1] - (q.side === 'r' ? 7 : 3)] };
+    }
+    const el = $('#tag-' + k), dot = $('#dot-' + k);
     $('#lead-' + k).setAttribute('points', [q.a, q.e, q.t].map(v => v.join(',')).join(' '));
     Object.assign(dot.style, { left: q.a[0] + '%', top: q.a[1] + '%' });
     Object.assign(el.style, { left: q.t[0] + '%', top: q.t[1] + '%' }); el.dataset.side = q.side;
