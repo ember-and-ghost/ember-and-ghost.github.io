@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IM+Fell+English&family=Noto+Serif+KR:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Imbue:opsz,wght@10..100,300&family=Noto+Serif+KR:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#050403;--ink:#efe6dc;--dim:#8f857b;--amber:#ffb455;--ghost:#cfe0ff;--zero:#b98cff}
 *{box-sizing:border-box;min-width:0}
@@ -22,11 +22,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 #fx{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
 #fx.on{cursor:pointer}
 /* 표지 제목: 불빛(--lit, 0~1)만큼 따뜻하게 밝아져요 */
-#ttl{--lit:0;position:absolute;z-index:1;left:clamp(24px,8.5vw,150px);top:50%;margin:0;transform:translateY(-50%);pointer-events:none;font:400 clamp(32px,4vw,64px)/1.12 "IM Fell English",serif;letter-spacing:-.005em;color:color-mix(in srgb,#ffdcae calc(var(--lit)*100%),#6d655d);text-shadow:0 0 34px rgba(255,140,50,calc(var(--lit)*.34))}
+#ttl{--lit:0;position:absolute;z-index:1;left:clamp(24px,8.5vw,150px);top:50%;margin:0;transform:translateY(-50%);pointer-events:none;font:300 clamp(42px,5.2vw,84px)/1.04 "Imbue",serif;letter-spacing:0;color:color-mix(in srgb,#ffdcae calc(var(--lit)*100%),#6d655d);text-shadow:0 0 34px rgba(255,140,50,calc(var(--lit)*.34))}
 #ttl span{display:block;white-space:nowrap}
 #ttl i{font-style:normal;color:var(--amber);text-shadow:0 0 16px rgba(255,140,50,.8);animation:dot 1.1s steps(1) infinite}
 @keyframes dot{50%{opacity:0}}
-@media(max-width:799px),(max-aspect-ratio:1/1){#ttl{left:max(26px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + max(44px,7svh));transform:none;font-size:clamp(28px,8.4vw,52px)}}
+@media(max-width:799px),(max-aspect-ratio:1/1){#ttl{left:max(26px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + max(44px,7svh));transform:none;font-size:clamp(36px,11vw,68px)}}
 
 /* ── INFO HOME ── */
 #info{position:fixed;inset:0;z-index:1;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s;background:var(--bg)}
@@ -157,6 +157,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
  #dial button{font-size:11px;letter-spacing:.06em}
  .rx-foot{padding-top:10px}
 }
+@media(max-width:700px),(max-aspect-ratio:95/100){#lead polyline{stroke-width:1.5}@keyframes lead{to{opacity:.95}}}
 /* 손가락으로 누르기 좋은 크기 */
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button,[role=button]{touch-action:manipulation}
@@ -935,7 +936,7 @@ function relight() {
 layout();
 addEventListener('resize', layout);
 const go = () => { layout(); requestAnimationFrame(frame); };
-(document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load(`700 12px ${FAM}`, 'flame'), document.fonts.load('400 40px "IM Fell English"', 'Flame')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(go, go);
+(document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load(`700 12px ${FAM}`, 'flame'), document.fonts.load('300 60px "Imbue"', 'Flame')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(go, go);
 
 /* ══════════════ INFO HOME ══════════════ */
 /* 배경 그림 위 위치는 전부 그림 기준 %예요. 그림을 바꾸면 여기 숫자만 고치면 돼요. */
@@ -967,8 +968,9 @@ function fitStage() {
   ifl.width = SW * d; ifl.height = SH * d; fx2.setTransform(d, 0, 0, d, 0, 0);
   Object.entries(TAGS).forEach(([k, p]) => {
     let q = narrow ? p.n : p.d;
-    if (narrow) {   /* 폰: 얼굴을 가리지 않게 글자는 화면 양 끝 여백에, 선은 그 아래로 곧게 내려와 인물에 닿아요 */
-      const x = ((q.side === 'r' ? 18 : vw - 18) - OX) / SW * 100; q = { ...q, t: [x, q.top], e: [x, q.a[1] - (q.side === 'r' ? 7 : 3)] };
+    if (narrow) {   /* 폰: 글자는 머리 옆 빈 곳에, 선은 글자 밑을 지나 빈 공간을 가로질러 인물에 닿아요 */
+      const L = q.side === 'r', px = L ? Math.max(24, OX + .433 * SW - 112) : Math.min(vw - 24, OX + .594 * SW + 124), pc = x => (x - OX) / SW * 100;
+      q = { ...q, t: [pc(px), q.top], e: [pc(px + (L ? 46 : -58)), q.top] };
     }
     const el = $('#tag-' + k), dot = $('#dot-' + k);
     $('#lead-' + k).setAttribute('points', [q.a, q.e, q.t].map(v => v.join(',')).join(' '));
