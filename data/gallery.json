@@ -1,0 +1,20 @@
+[
+  {
+    "id": "image-03",
+    "thumbLabel": "IMAGE 03",
+    "thumb": "img/eve.webp",
+    "group": "A"
+  },
+  {
+    "id": "image-02",
+    "thumbLabel": "IMAGE 02",
+    "thumb": "img/burns.webp",
+    "group": "A"
+  },
+  {
+    "id": "image-01",
+    "thumbLabel": "IMAGE 01",
+    "thumb": "img/pair.jpg",
+    "group": "A"
+  }
+]

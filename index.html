@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>When the Flame Goes Out</title>
 <meta name="robots" content="noindex, nofollow">
+<base href="/"><!-- /diary/글제목 같은 주소에서도 파일을 사이트 맨 위에서 찾게 해요 -->
+<script>/* 404.html 이 넘겨준 주소(/diary/글제목 같은)를 주소창에 되돌려 놓아요 */(function(){try{var p=new URLSearchParams(location.search).get("p");if(p&&p.charAt(0)==="/")history.replaceState(null,"",p+location.hash);}catch(e){}})();</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Imbue:opsz,wght@10..100,300&family=Noto+Serif+KR:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
 <style>
 :root{color-scheme:dark;--bg:#050403;--ink:#efe6dc;--dim:#8f857b;--amber:#ffb455;--ghost:#cfe0ff;--zero:#b98cff}
 *{box-sizing:border-box;min-width:0}
@@ -24,9 +27,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 /* 표지 제목: 불빛(--lit, 0~1)만큼 따뜻하게 밝아져요 */
 #ttl{--lit:0;position:absolute;z-index:1;left:clamp(24px,8.5vw,150px);top:50%;margin:0;transform:translateY(-50%);pointer-events:none;font:300 clamp(42px,5.2vw,84px)/1.04 "Imbue",serif;letter-spacing:0;color:color-mix(in srgb,#ffdcae calc(var(--lit)*100%),#6d655d);text-shadow:0 0 34px rgba(255,140,50,calc(var(--lit)*.34))}
 #ttl span{display:block;white-space:nowrap}
-#ttl i{font-style:normal;color:var(--amber);text-shadow:0 0 16px rgba(255,140,50,.8);animation:dot 1.1s steps(1) infinite}
+/* 깜빡이는 마침표: 망점(가운데 큰 점 → 바깥 작은 점) */
+#ttl i{position:relative;font-style:normal;color:transparent;animation:dot 1.1s steps(1) infinite}
+#ttl i::before{content:"";position:absolute;left:0;bottom:.235em;width:.19em;height:.19em;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90' fill='%23ffb455'><circle cx='25' cy='15' r='1.7'/><circle cx='35' cy='15' r='2.6'/><circle cx='45' cy='15' r='2.9'/><circle cx='55' cy='15' r='2.6'/><circle cx='65' cy='15' r='1.7'/><circle cx='15' cy='25' r='1.7'/><circle cx='25' cy='25' r='3.2'/><circle cx='35' cy='25' r='4.1'/><circle cx='45' cy='25' r='4.4'/><circle cx='55' cy='25' r='4.1'/><circle cx='65' cy='25' r='3.2'/><circle cx='75' cy='25' r='1.7'/><circle cx='15' cy='35' r='2.6'/><circle cx='25' cy='35' r='4.1'/><circle cx='35' cy='35' r='5.0'/><circle cx='45' cy='35' r='5.3'/><circle cx='55' cy='35' r='5.0'/><circle cx='65' cy='35' r='4.1'/><circle cx='75' cy='35' r='2.6'/><circle cx='15' cy='45' r='2.9'/><circle cx='25' cy='45' r='4.4'/><circle cx='35' cy='45' r='5.3'/><circle cx='45' cy='45' r='5.6'/><circle cx='55' cy='45' r='5.3'/><circle cx='65' cy='45' r='4.4'/><circle cx='75' cy='45' r='2.9'/><circle cx='15' cy='55' r='2.6'/><circle cx='25' cy='55' r='4.1'/><circle cx='35' cy='55' r='5.0'/><circle cx='45' cy='55' r='5.3'/><circle cx='55' cy='55' r='5.0'/><circle cx='65' cy='55' r='4.1'/><circle cx='75' cy='55' r='2.6'/><circle cx='15' cy='65' r='1.7'/><circle cx='25' cy='65' r='3.2'/><circle cx='35' cy='65' r='4.1'/><circle cx='45' cy='65' r='4.4'/><circle cx='55' cy='65' r='4.1'/><circle cx='65' cy='65' r='3.2'/><circle cx='75' cy='65' r='1.7'/><circle cx='25' cy='75' r='1.7'/><circle cx='35' cy='75' r='2.6'/><circle cx='45' cy='75' r='2.9'/><circle cx='55' cy='75' r='2.6'/><circle cx='65' cy='75' r='1.7'/></svg>") center/contain no-repeat;filter:drop-shadow(0 0 5px rgba(255,140,50,.85))}
 @keyframes dot{50%{opacity:0}}
-@media(max-width:799px),(max-aspect-ratio:1/1){#ttl{left:max(26px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + max(44px,7svh));transform:none;font-size:clamp(36px,11vw,68px)}}
+@media(max-width:799px),(max-aspect-ratio:1/1){#ttl{left:max(26px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + max(44px,7svh));transform:none;font-size:clamp(40px,13vw,76px)}}
 
 /* ── INFO HOME ── */
 #info{position:fixed;inset:0;z-index:1;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s;background:var(--bg)}
@@ -40,8 +45,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 .spot{position:absolute;z-index:2;background:none;border:0;padding:0;min-height:0;border-radius:6px;cursor:pointer}
 .spot:hover{background:none}
 .spot:focus-visible{outline:1px dashed rgba(255,200,140,.7);outline-offset:-2px}
-.spot-pair{z-index:3}
-.spot-pair i{position:absolute;inset:18%;border-radius:50%;border:1px solid rgba(255,190,120,.8);box-shadow:0 0 18px rgba(255,150,60,.5);animation:ring 2.6s ease-out infinite;pointer-events:none}
+.spot-timeline{z-index:3}
+.spot-timeline i{position:absolute;inset:14%;pointer-events:none;--k:rgba(255,190,120,.85);background:linear-gradient(var(--k),var(--k)) 0 0/9px 1px,linear-gradient(var(--k),var(--k)) 0 0/1px 9px,linear-gradient(var(--k),var(--k)) 100% 0/9px 1px,linear-gradient(var(--k),var(--k)) 100% 0/1px 9px,linear-gradient(var(--k),var(--k)) 0 100%/9px 1px,linear-gradient(var(--k),var(--k)) 0 100%/1px 9px,linear-gradient(var(--k),var(--k)) 100% 100%/9px 1px,linear-gradient(var(--k),var(--k)) 100% 100%/1px 9px;background-repeat:no-repeat;filter:drop-shadow(0 0 6px rgba(255,150,60,.7));animation:aim 2.6s ease-in-out infinite;transition:inset .3s}
+.spot-timeline:hover i{inset:6%;animation:none}
+@keyframes aim{50%{inset:22%;opacity:.55}}
 @keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
 
 /* EMBER / GHOST 꼬리표: 인물 위 점에서 꺾은선으로 바깥까지 */
@@ -50,8 +57,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 #info.on #lead polyline{animation:lead 1.1s ease 2.2s forwards}
 #lead-burns{stroke:#b98cff}#lead-eve{stroke:#cfe0ff}
 @keyframes lead{to{opacity:.7}}
-.tdot{position:absolute;z-index:4;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c);pointer-events:none}
-.tdot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--c);animation:ring 2.8s ease-out infinite}
+.tdot{position:absolute;z-index:4;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--c);box-shadow:0 0 10px 2px var(--c);pointer-events:none}
+.tdot::after{content:"";position:absolute;inset:-6px;border:1px solid var(--c);animation:ring 2.8s ease-out infinite}
 .tag-burns,.tdot-burns{--c:var(--zero)}.tag-eve,.tdot-eve{--c:var(--ghost)}
 .tdot-eve::after{animation-delay:-1.4s}
 .tag{all:unset;position:absolute;z-index:4;cursor:pointer;display:grid;gap:3px;padding:0 4px 7px;font:700 15px/1 "Courier Prime",monospace;letter-spacing:.34em;color:var(--c);text-shadow:0 0 14px var(--c);transform:translate(0,-100%);opacity:0}
@@ -79,7 +86,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 /* 하단 오른쪽: 통화 표시 (박스 없음) */
 /* 왼쪽 아래: 통화 표시 + 음악 플레이어 */
 #dock{position:absolute;z-index:3;left:clamp(18px,4vw,44px);bottom:clamp(18px,3.4vw,36px);display:flex;align-items:center;gap:clamp(14px,1.8vw,20px)}
-#player{all:unset;cursor:pointer;display:flex;align-items:flex-end;gap:3px;height:22px;padding:6px 4px;opacity:.6;transition:opacity .25s}
+#player{all:unset;cursor:pointer;display:flex;align-items:center;height:24px;padding:6px 2px;opacity:.65;transition:opacity .25s}
+#player canvas{display:block;width:52px;height:24px}
 #player i{display:block;width:4px;height:100%;background:var(--amber);border-radius:1px;transform-origin:50% 100%;transform:scaleY(var(--h,.3));box-shadow:0 0 8px rgba(255,140,50,.35)}
 #player.on{opacity:1}
 #player:hover{opacity:1}
@@ -91,6 +99,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
 #radio .led{animation:blink 1.2s steps(2) infinite}
 #radio:hover{color:var(--ink)}
 #radio:focus-visible{outline:1px dashed var(--amber);outline-offset:6px}
+#radio .rg{display:none}
+#radio .rg i{font-style:normal}
+#radio b,#radio small,#arch b,#arch small{white-space:nowrap}
+@media(max-width:360px){#player canvas{width:40px}#radio .rg i{display:none}#dock{gap:4px;left:12px}#radio{gap:7px}#radio svg{width:20px}#radio b,#arch b{letter-spacing:.1em}#radio small,#arch small{letter-spacing:.04em}}
+@media(max-width:700px){
+ #ping{display:none!important}
+ #radio{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 16px);flex-direction:row-reverse;text-align:right}
+ #radio.ring .cl{display:none}#radio.ring .rg{display:block}
+ #radio.ring b{color:#ffcf8a;text-shadow:0 0 8px rgba(255,150,60,.6)}
+ #radio.ring small{color:#ff7a48;animation:blink 1s steps(2) infinite}
+ #radio.ring svg{animation:buzz 1.6s ease-in-out infinite;transform-origin:50% 90%}
+ #radio.ring .led{animation:blink .4s steps(2) infinite}
+}
+@keyframes buzz{0%,40%,100%{transform:none}5%,15%,25%,35%{transform:rotate(-7deg)}10%,20%,30%{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){#radio.ring svg{animation:none}}
 @keyframes blink{50%{opacity:.15}}
 
 /* 번즈에게서 온 전화 팝업 */
@@ -143,17 +166,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Va
  #dial button{font-size:9px;letter-spacing:.06em}
  #ping{right:12px;bottom:76px;width:min(300px,calc(100vw - 24px));padding:12px 12px 12px 14px;gap:10px}
  #dock{left:16px;bottom:18px;gap:12px}
- #ping{left:auto;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);width:min(440px,calc(100vw - 24px))}
- #ping b{font-size:11px;letter-spacing:.16em}
- #ping span{font-size:13px}
- #ping em{font-size:11px}
- .tag{padding:0 8px 4px}
- .tag small{font-size:10px;letter-spacing:.14em;color:#b9ada1}
+ #ping{left:auto;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);width:min(272px,calc(100vw - 104px));padding:9px 10px 9px 12px;gap:8px}
+ #ping .pg-led{width:6px;height:6px;margin-top:4px}
+ #ping b{font-size:9px;letter-spacing:.14em}
+ #ping strong{font-size:12px;margin-top:2px}
+ #ping span{font-size:11px;line-height:1.45;margin-top:3px}
+ #ping em{font-size:9px;margin-top:4px;letter-spacing:.16em}
+ .tag{padding:0 6px 4px;font-size:13px;letter-spacing:.28em}
+ .tag small{font-size:9px;letter-spacing:.12em;color:#b9ada1}
  .tag small span{display:none}
  .tag::after{content:"";position:absolute;inset:-12px -8px}
  #radio b{font-size:12px}#radio small{font-size:11px}
  #dock{bottom:calc(env(safe-area-inset-bottom) + 16px);gap:6px}
- #relight{top:calc(env(safe-area-inset-top) + 8px);right:18px}
+ #relight{top:calc(env(safe-area-inset-top) + 8px);left:max(18px,env(safe-area-inset-left));right:auto}
  #dial button{font-size:11px;letter-spacing:.06em}
  .rx-foot{padding-top:10px}
 }
@@ -193,10 +218,10 @@ button,[role=button]{touch-action:manipulation}
   <button id="relight" type="button">REKINDLE</button>
 
   <div id="dock">
-  <button id="player" type="button" aria-label="테마곡 재생"><i style="--h:.95"></i><i style="--h:.6"></i><i style="--h:.35"></i></button>
+  <button id="player" type="button" aria-label="테마곡 재생"><canvas aria-hidden="true"></canvas></button>
   <button id="radio" type="button" data-open="radio" aria-label="통화 열기">
     <svg viewBox="0 0 28 44" aria-hidden="true"><rect x="19" y="0" width="3" height="12" fill="#6d655d"/><rect x="3" y="10" width="22" height="33" rx="3" fill="#1b1815" stroke="#7d746b"/><rect x="7" y="14" width="14" height="8" fill="#2a1a10" stroke="#7d746b" stroke-width=".6"/><circle class="led" cx="21" cy="26" r="1.6" fill="#ff6a3a"/><g fill="#5e564f"><circle cx="9" cy="29" r=".9"/><circle cx="12" cy="29" r=".9"/><circle cx="15" cy="29" r=".9"/><circle cx="9" cy="32" r=".9"/><circle cx="12" cy="32" r=".9"/><circle cx="15" cy="32" r=".9"/><circle cx="9" cy="35" r=".9"/><circle cx="12" cy="35" r=".9"/><circle cx="15" cy="35" r=".9"/></g></svg>
-    <span><b>CALL</b><small>● 12.24</small></span>
+    <span class="cl"><b>CALL</b><small>● 12.24</small></span><span class="rg"><b>INCOMING<i> · 0</i></b><small>TAP TO ANSWER</small></span>
   </button>
   </div>
 
@@ -209,12 +234,12 @@ button,[role=button]{touch-action:manipulation}
   <div id="scrim" data-close></div>
   <div id="rx" role="dialog" aria-modal="true" aria-label="수신기" aria-hidden="true">
     <div class="rx-top">
-      <div class="rx-brand"><b>W.W</b>RX-1224</div>
+      <button class="rx-brand" id="band" type="button" aria-label="채널 묶음 바꾸기"><b>W.W</b><em><span class="on">1224</span><span>ARC</span></em></button>
       <div class="rx-dial" id="dial"><i id="needle"></i></div>
       <button id="sclose" type="button" data-close aria-label="수신기 끄기">OFF</button>
     </div>
     <div class="rx-screen"><div id="sbody"></div></div>
-    <div class="rx-foot"><span class="knob"></span><span>VOL</span><span class="grill"></span><span>SQL</span><span class="knob"></span></div>
+    <div class="rx-foot"><span class="knob"></span><span>VOL</span><button class="rx-band" type="button" aria-label="채널 묶음 바꾸기"><em><span class="on">1224</span><span>ARC</span></em></button><span class="grill"></span><span>SQL</span><span class="knob"></span></div>
   </div>
 </section>
 <div id="tip" aria-hidden="true"></div>
@@ -234,12 +259,12 @@ button,[role=button]{touch-action:manipulation}
 .k-file article>div{text-align:justify}
 .k-file i{font-style:normal}
 /* 맨 위: 그림, 이름, 한 줄 소개 */
-.k-top{max-width:640px;margin:0 auto;color:#efe6dc}
-.k-top .k-pic{position:relative;height:clamp(200px,40vh,390px);overflow:hidden}
-.k-top .k-pic img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(.85);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.k-top{color:#efe6dc}
+.k-top .k-pic{position:relative}
+.k-top .k-pic img{width:100%;height:auto;display:block;filter:contrast(1.05) saturate(.85);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 70%,transparent)}
 .k-top .k-pic span{position:absolute;bottom:18px;font:700 11px "Courier Prime",monospace;letter-spacing:.3em;color:var(--c)}
-.k-top .k-code{left:28px}.k-top .k-tagline{right:28px;text-shadow:0 0 12px var(--c)}
-.k-top .k-in{padding:6px 28px 30px}
+.k-top .k-code{left:max(28px,calc(50% - 292px))}.k-top .k-tagline{right:max(28px,calc(50% - 292px));text-shadow:0 0 12px var(--c)}
+.k-top .k-in{max-width:640px;margin:0 auto;box-sizing:border-box;padding:6px 28px 30px}
 /* 전신 그림: 키, 국적, 나이 칸은 그림에 붙어 있어요. 그림을 내리려면 아래 top:140px 를 키우면 돼요 (칸도 같이 내려가요) */
 .k-fold{container-type:inline-size}
 .k-body{--fh:clamp(420px,120vw,700px);position:relative;z-index:0;flex:1 1 240px;margin:-24px -48px 0 -60px;min-height:calc(var(--fh) + 12px);pointer-events:none}
@@ -293,7 +318,7 @@ button,[role=button]{touch-action:manipulation}
 <template id="t-burns">
 <div class="k-file k-zero">
 <header class="k-top">
-  <div class="k-pic"><img src="img/burns.jpg" alt="라이터를 든 0 · 번즈 로우"><span class="k-code">W.W · COMMANDER</span><span class="k-tagline">EMBER</span></div>
+  <div class="k-pic"><img src="img/burns.webp" alt="라이터를 든 0 · 번즈 로우"><span class="k-code">W.W · COMMANDER</span><span class="k-tagline">EMBER</span></div>
   <div class="k-in">
     <h2>0 · BURNS ROWE</h2>
     <p>0 · 번즈 로우</p>
@@ -313,7 +338,7 @@ button,[role=button]{touch-action:manipulation}
 <template id="t-eve">
 <div class="k-file">
 <header class="k-top">
-  <div class="k-pic"><img src="img/eve.jpg" alt="번즈를 끌어안은 이브"><span class="k-code">MILGRAM</span><span class="k-tagline">GHOST</span></div>
+  <div class="k-pic"><img src="img/eve.webp" alt="번즈를 끌어안은 이브"><span class="k-code">MILGRAM</span><span class="k-tagline">GHOST</span></div>
   <div class="k-in">
     <h2>EVE</h2>
     <p>이브</p>
@@ -429,7 +454,7 @@ button,[role=button]{touch-action:manipulation}
 .k-radio .k-head strong{position:absolute;left:0;top:0;font:700 16px/26px "Courier Prime","Pretendard Variable",monospace;letter-spacing:.06em;color:#ffcf8a;opacity:0;visibility:hidden}
 .k-radio .k-head .k-on{transition:opacity .25s}
 .k-radio.msg .k-head strong{opacity:1;visibility:visible;transition:opacity .35s}
-.k-radio.msg .k-head .k-on{opacity:0}
+
 @media(max-width:700px){
 .k-radio{padding:16px 16px 14px}
 .k-radio .k-row{grid-template-columns:1fr auto;gap:3px 12px}
@@ -440,21 +465,20 @@ button,[role=button]{touch-action:manipulation}
 .k-radio .k-sms{max-width:93%;padding:11px 13px 12px;font-size:13.5px;line-height:1.7;letter-spacing:-.025em;text-wrap:pretty}
 }
 @media(max-height:480px){.k-radio{padding:10px 18px}.k-radio .k-head{height:30px}.k-radio .k-bar{padding-top:8px}.k-radio .k-ptt{padding:8px 16px}}
+.k-radio .k-wait{margin:auto;text-align:center;font:400 13px/1.8 "Pretendard Variable",Pretendard,sans-serif;color:#6f665e}
+.k-radio .k-wait b{display:block;font:700 10px "Courier Prime",monospace;letter-spacing:.3em;color:#8f857b}
 .k-radio.msg .k-sms{animation:krow .45s ease calc(.2s + var(--i,0)*.55s) backwards}
 </style>
 <article class="k-radio">
-  <div class="k-head"><span class="k-on"><i class="k-led"></i>CALL · 12.24</span><span class="k-on">W.W</span><strong>MIRAGE / 20↑ F</strong></div>
+  <div class="k-head"><span class="k-on"><i class="k-led"></i>CALL · 12.24</span><span class="k-on">W.W</span></div>
   <div class="k-view">
     <div class="k-log" aria-live="polite"></div>
-    <section class="k-prof" aria-label="MIRAGE 문자">
-      <div class="k-sms">비밀번호는 트위터 계정 생일 4자리 (MMDD)
-본명·비설·NSFW 언급 및 AI 생성물 업로드 有
-AI 생성물에 카피라이트를 기재해서 업로드 하는 건 NG</div>
-      <div class="k-sms">CBC ONLY 성향이나 큰 배려는 필요 없습니다. 많이 예민한 편은 아니나, 굳이 타임라인 밖의 일로 스트레스 받고 싶지 않으니 가능한 유입하지 않아주셨으면 합니다.</div>
-      <div class="k-sms">본계정과 배려리스트를 공유하고 있으며, 선호 및 성향에 따라 리스트 기재해 주셔도 괜찮습니다.</div>
+    <!-- CHAT 버튼을 누르면 나오는 0 과 이브의 문자 내역. .k-sms 하나가 말풍선 하나 (홀수 왼쪽, 짝수 오른쪽) -->
+    <section class="k-prof" aria-label="문자 내역">
+      <p class="k-wait"><b>— STANDBY —</b>둘이 나눈 문자 내역이 곧 들어와요.</p>
     </section>
   </div>
-  <div class="k-bar"><span class="k-meter"></span><button class="k-ptt" type="button" aria-expanded="false">MESSAGE</button></div>
+  <div class="k-bar"><span class="k-meter"></span><button class="k-ptt" type="button" aria-expanded="false">CHAT</button></div>
   <!-- 통화 대사 목록. data-who="b" 는 0, "e" 는 이브. data-t 는 옆에 붙는 시간. en 은 영어, ko 는 그 아래 작은 해석 -->
   <template class="k-msgs">
     <p data-who="b" data-t="23:01"><span class="en">Two taps means leaving, Eve. Shouldn't it be one tap if you're asking for time at two in the morning?</span><span class="ko">두 번 두드리는 건 퇴장 신호잖아, 이브. 새벽 2시에 시간을 달라고 조르는 거면 한 번 두드렸어야지.</span></p>
@@ -995,7 +1019,7 @@ cv.addEventListener('pointercancel', () => { down = null; mouse.want = 0; });
 cv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); state === 'wait' ? ignite() : blowOut(wickX - 1, wickY - FH * .45); } });
 
 function relight() {
-  closeSheet(true); info.classList.remove('on', 'rv'); cover.classList.remove('gone', 'pass'); infoRun = false; $('#ping').classList.remove('on'); themeStop();
+  closeSheet(true); info.classList.remove('on', 'rv'); cover.classList.remove('gone', 'pass'); infoRun = false; $('#ping').classList.remove('on'); $('#radio').classList.remove('ring'); themeStop();
   audio(); state = 'intro'; t0 = performance.now() / 1000; opened = sparked = false; lid = 0; life = 0; scale = 0; lean = 0; ember = 0; wheelA = 0; parts = [];
   setTimeout(() => cv.focus({ preventScroll: true }), 50);
 }
@@ -1012,15 +1036,15 @@ const FLAME = { x: 47.85, y: 54.9, h: 3.4 };          // 번즈 손의 라이터
 const SPOTS = {
   burns: [{ b: [40, 0, 60, 24] }, { b: [20, 35, 46, 100] }, { b: [64, 46, 84, 86] }],
   eve:   [{ b: [48, 24, 70, 60] }, { b: [46, 60, 72, 100] }],
-  pair:  [{ c: [47.9, 52.6], r: 4.6 }]
+  timeline: [{ c: [47.9, 52.6], r: 4.6 }]   // 라이터 불꽃: 누르면 페어 타임라인
 };
 /* 꼬리표 지시선: a 는 인물 위 점, e 는 꺾이는 곳, t 는 글자 붙는 끝. side 는 글자가 끝점에서 왼쪽(l)/오른쪽(r)으로 뻗음.
    d 는 넓은 화면, n 은 폰 화면 */
 const TAGS = {
-  burns: { d: { a: [31, 46], e: [27.5, 38], t: [21, 38], side: 'r' }, n: { a: [44.5, 40], top: 8, side: 'r' } },
-  eve:   { d: { a: [66, 62], e: [70.5, 54], t: [78, 54], side: 'l' }, n: { a: [58.5, 30], top: 21, side: 'l' } }
+  burns: { d: { a: [31, 46], e: [27.5, 38], t: [21, 38], side: 'r' }, n: { a: [43.4, 32.4], top: 20, side: 'r' } },   // 폰: 밑줄 끝에서 점까지 곧게
+  eve:   { d: { a: [66, 62], e: [70.5, 54], t: [78, 54], side: 'l' }, n: { a: [57.1, 30.6], top: 20, side: 'l' } }   // 폰: 번즈와 마주 보게
 };
-const LABEL = { pair: ['1224', '페어 소개', 'amber'], burns: ['0 · BURNS ROWE', '0 · 번즈 로우 · EMBER', 'zero'], eve: ['EVE', '이브 · GHOST', 'ghost'] };
+const LABEL = { timeline: ['TIMELINE', '1224 · 페어 타임라인', 'amber'], pair: ['1224', '페어 소개', 'amber'], burns: ['0 · BURNS ROWE', '0 · 번즈 로우 · EMBER', 'zero'], eve: ['EVE', '이브 · GHOST', 'ghost'] };
 
 const stage = $('#stage'), ifl = $('#ifl'), fx2 = ifl.getContext('2d'), tip = $('#tip');
 let SW = 0, SH = 0, OX = 0, OY = 0, infoRun = false;
@@ -1035,12 +1059,14 @@ function fitStage() {
   ifl.width = SW * d; ifl.height = SH * d; fx2.setTransform(d, 0, 0, d, 0, 0);
   Object.entries(TAGS).forEach(([k, p]) => {
     let q = narrow ? p.n : p.d;
-    if (narrow) {   /* 폰: 글자는 머리 옆 빈 곳에, 선은 글자 밑을 지나 빈 공간을 가로질러 인물에 닿아요 */
-      const L = q.side === 'r', px = L ? Math.max(24, OX + .433 * SW - 112) : Math.min(vw - 24, OX + .594 * SW + 124), pc = x => (x - OX) / SW * 100;
-      q = { ...q, t: [pc(px), q.top], e: [pc(px + (L ? 46 : -58)), q.top] };
-    }
+    let pts;
     const el = $('#tag-' + k), dot = $('#dot-' + k);
-    $('#lead-' + k).setAttribute('points', [q.a, q.e, q.t].map(v => v.join(',')).join(' '));
+    if (narrow) {   /* 폰: 글자는 양옆 빈 곳에 같은 높이로, 선은 글자 밑줄에서 꺾여 인물 머리에 닿아요 */
+      const L = q.side === 'r', pc = x => (x - OX) / SW * 100, sx = OX + q.a[0] / 100 * SW, tw = el.offsetWidth;
+      const px = L ? Math.max(20, sx - tw - 70) : Math.min(vw - 20, sx + tw + 90);
+      q = { ...q, t: [pc(px), q.top] }; pts = [q.a, ...(q.k ? [q.k] : []), [pc(L ? px + tw : px - tw), q.top], q.t];
+    }
+    $('#lead-' + k).setAttribute('points', (pts || [q.a, q.e, q.t]).map(v => v.join(',')).join(' '));
     Object.assign(dot.style, { left: q.a[0] + '%', top: q.a[1] + '%' });
     Object.assign(el.style, { left: q.t[0] + '%', top: q.t[1] + '%' }); el.dataset.side = q.side;
   });
@@ -1064,7 +1090,7 @@ stage.addEventListener('pointermove', e => {
 });
 stage.addEventListener('pointerleave', () => { tip.classList.remove('on'); stage.className = ''; });
 document.addEventListener('click', e => {
-  if (e.target.closest('.pg-x')) { $('#ping').classList.remove('on'); return; }
+  if (e.target.closest('.pg-x')) { $('#ping').classList.remove('on'); $('#radio').classList.remove('ring'); return; }
   const o = e.target.closest('[data-open]'); if (o) { openSheet(o.dataset.open); return; }
   if (e.target.closest('[data-close]')) closeSheet();
 });
@@ -1109,34 +1135,47 @@ const themeEl = new Audio(); themeEl.loop = true; themeEl.preload = 'auto';
 let themeOk = !!THEME.src, themeFade = 0, themeWant = false;
 if (themeOk) themeEl.src = THEME.src;
 themeEl.addEventListener('error', () => { themeOk = false; plState(false); });
-const plBtn = $('#player'), plBars = [...plBtn.querySelectorAll('i')], PL_REST = [.95, .6, .35];
-let plAn = null, plData = null, plRaf = 0, plLv = [.3, .3, .3];
+/* 노래 파형: 재생 중엔 노래 소리 모양대로 흔들리고, 가장 높이 튄 곳에 붉은 점. 멈추면 잔잔한 선 */
+const plBtn = $('#player'), plCv = plBtn.querySelector('canvas'), plCx = plCv.getContext('2d'), PW = innerWidth <= 360 ? 40 : 52, PH = 24;
+let plAn = null, plData = null, plWave = null, plRaf = 0, plAmp = .18;
+{ const d = Math.min(2, devicePixelRatio || 1); plCv.width = PW * d; plCv.height = PH * d; plCx.setTransform(d, 0, 0, d, 0, 0); }
+let plIdle = 0;
 function plState(on) {
+  clearTimeout(plIdle);
   plBtn.classList.toggle('on', on); plBtn.setAttribute('aria-label', on ? '테마곡 일시정지' : '테마곡 재생');
   if (on && !plRaf) plRaf = requestAnimationFrame(plFrame);
 }
+plRaf = requestAnimationFrame(plFrame);
 function plHook() {                 /* 노래 소리를 읽어서 막대를 움직여요. 다른 사이트 음원이면 소리가 끊길 수 있어서 같은 사이트 파일만 연결해요 */
   if (plAn) return;
   try {
     if (new URL(THEME.src, location.href).origin !== location.origin) return;
     const a = audio(); if (!a || a.state !== 'running') return;
-    const src = a.createMediaElementSource(themeEl); plAn = a.createAnalyser(); plAn.fftSize = 256; plAn.smoothingTimeConstant = .75;
-    src.connect(plAn); plAn.connect(a.destination); plData = new Uint8Array(plAn.frequencyBinCount);
+    const src = a.createMediaElementSource(themeEl); plAn = a.createAnalyser(); plAn.fftSize = 512; plAn.smoothingTimeConstant = .75;
+    src.connect(plAn); plAn.connect(a.destination); plData = new Uint8Array(plAn.frequencyBinCount); plWave = new Uint8Array(plAn.fftSize);
   } catch (e) { plAn = null; }
 }
 function plFrame(now) {
-  const on = themeWant && !themeEl.paused, tgt = [0, 0, 0];
-  if (on && plAn) {
-    plAn.getByteFrequencyData(plData);
-    const band = (i0, i1) => { let v = 0; for (let i = i0; i < i1; i++) v += plData[i]; return v / (i1 - i0) / 255; };
-    tgt[0] = band(1, 6); tgt[1] = band(6, 24); tgt[2] = band(24, 72);
-    if (tgt[0] + tgt[1] + tgt[2] < .01) for (let i = 0; i < 3; i++) tgt[i] = .35 + .5 * Math.abs(Math.sin(now / (260 + i * 90) + i * 2.1));
-    else for (let i = 0; i < 3; i++) tgt[i] = Math.min(1, .15 + tgt[i] * (1.1 + i * .5));
-  } else if (on) for (let i = 0; i < 3; i++) tgt[i] = .3 + .65 * Math.abs(Math.sin(now / (230 + i * 70) + i * 2.1) * Math.sin(now / (610 + i * 130)));
-  else for (let i = 0; i < 3; i++) tgt[i] = PL_REST[i];
-  let moving = false;
-  for (let i = 0; i < 3; i++) { plLv[i] += (tgt[i] - plLv[i]) * (on ? .35 : .12); if (Math.abs(tgt[i] - plLv[i]) > .005) moving = true; plBars[i].style.setProperty('--h', Math.max(.12, plLv[i]).toFixed(3)); }
-  plRaf = (on || moving) ? requestAnimationFrame(plFrame) : 0;
+  const on = themeWant && !themeEl.paused, N = 40;
+  plAmp += ((on ? 1 : .18) - plAmp) * (on ? .2 : .08);
+  let lvl = 0; const ys = [];
+  if (on && plAn) { plAn.getByteTimeDomainData(plWave); plAn.getByteFrequencyData(plData); for (let i = 0; i < 40; i++) lvl += plData[i]; lvl /= 40 * 255; }
+  for (let i = 0; i < N; i++) {
+    const u = i / (N - 1), env = Math.sin(u * Math.PI);   // 양 끝은 0 으로 모여요
+    let v;
+    if (on && plAn && lvl > .01) v = (plWave[Math.floor(u * (plWave.length - 1))] - 128) / 128 * Math.min(3, 1.2 + lvl * 4);
+    else v = Math.sin(u * 19 + now / 170) * .5 + Math.sin(u * 41 - now / 95) * .3 * Math.sin(now / 700) + Math.sin(u * 7 + now / 420) * .2;
+    ys.push(Math.max(-1, Math.min(1, v)) * env * plAmp);
+  }
+  plCx.clearRect(0, 0, PW, PH);
+  plCx.beginPath(); let pk = 0;
+  ys.forEach((v, i) => { const x = 2 + i / (N - 1) * (PW - 4), y = PH / 2 - v * (PH / 2 - 3); i ? plCx.lineTo(x, y) : plCx.moveTo(x, y); if (Math.abs(v) > Math.abs(ys[pk])) pk = i; });
+  plCx.lineWidth = 1.1; plCx.strokeStyle = '#ffb455'; plCx.shadowColor = 'rgba(255,140,50,.6)'; plCx.shadowBlur = 5; plCx.stroke(); plCx.shadowBlur = 0;
+  const px = 2 + pk / (N - 1) * (PW - 4), py = PH / 2 - ys[pk] * (PH / 2 - 3);
+  plCx.fillStyle = '#ff4d2a'; plCx.beginPath(); plCx.arc(px, Math.max(2.2, Math.min(PH - 2.2, py + (ys[pk] > 0 ? -2.4 : 2.4))), 1.7, 0, 7); plCx.fill();
+  plRaf = (on || Math.abs(plAmp - .18) > .005) ? requestAnimationFrame(plFrame) : 0;
+  if (!plRaf) plIdle = setTimeout(() => { if (!plRaf) plRaf = requestAnimationFrame(plFrame); }, 110);   // 멈춰 있어도 잔잔하게 천천히
+
 }
 
 function themeUnlock() {            /* 라이터 클릭(사용자 동작) 순간 소리 없이 한 번 재생해 두면 나중에 재생이 막히지 않아요 */
@@ -1169,7 +1208,7 @@ let pingT = [];
 function ping() {
   if (info.classList.contains('open') || !info.classList.contains('on')) return;
   const p = $('#ping'), tx = $('#pgtxt'), mt = $('#t-radio').content.querySelector('template.k-msgs'), first = mt ? mt.content.querySelector('p[data-who=b] .en') : null, msg = first ? first.textContent : '';
-  p.classList.add('on'); beep(3);
+  p.classList.add('on'); $('#radio').classList.add('ring'); beep(3);
   const a = document.createElement('u'), z = document.createElement('u'); z.textContent = msg; tx.replaceChildren(a, z);   // 글자 자리를 미리 잡아서 팝업 크기가 안 변해요
   pingT.forEach(clearTimeout); pingT = [];
   let c = 0; const type = () => { a.textContent = msg.slice(0, ++c); z.textContent = msg.slice(c); if (c < msg.length) pingT.push(setTimeout(type, 40)); };
@@ -1177,20 +1216,35 @@ function ping() {
 }
 
 /* 수신기 창: 다이얼 채널마다 <template id="t-..."> 하나를 띄워요 */
-const CHN = [['radio', 'CALL'], ['pair', 'PAIR'], ['burns', '0'], ['eve', 'EVE']];
+const CHN = [['radio', 'CALL'], ['timeline', 'TIMELINE'], ['burns', '0'], ['eve', 'EVE']];
 const rx = $('#rx'), sbody = $('#sbody'), dial = $('#dial');
-CHN.forEach(([k, n], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.open = k; b.textContent = n; b.style.left = (13 + i * 24.6) + '%'; dial.appendChild(b); });
+/* 다이얼 채널 묶음: 1224(위 CHN) 와 ARC(기록, site.js 가 채워요). 수신기 위쪽 W.W 를 누르면 바뀌어요 */
+let SITE = null, curBand = null, lastA = 'radio', lastB = '';
+const dialPos = (list, i) => { const n = list.length, a = n > 5 ? 7 : 13; return n > 1 ? a + i * (100 - 2 * a) / (n - 1) : 50; };   // 채널이 많으면 양 끝까지 넓게
+function setBand(list, k) {
+  if (curBand !== list) {
+    curBand = list; dial.querySelectorAll('button').forEach(b => b.remove());
+    list.forEach(([c, n], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.open = c; b.textContent = n; b.style.left = dialPos(list, i) + '%'; dial.appendChild(b); });
+    document.querySelectorAll('.rx-brand em, .rx-band em').forEach(em => em.querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i === (list === CHN ? 0 : 1))));
+    dial.classList.toggle('many', list.length > 5);
+  }
+  const i = list.findIndex(c => c[0] === k);
+  $('#needle').style.left = (i < 0 ? 50 : dialPos(list, i)) + '%';
+  dial.querySelectorAll('button').forEach(b => b.classList.toggle('cur', b.dataset.open === k));
+}
+setBand(CHN, 'radio');
+document.querySelectorAll('.rx-brand, .rx-band').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); if (!SITE) return; openSheet(curBand === CHN ? lastB || SITE.first() : lastA); }));
 let radioTimers = [], lastFocus = null;
-function openSheet(k) {
-  const t = $('#t-' + k); if (!t) return;
-  clearRadio(); $('#ping').classList.remove('on'); tip.classList.remove('on');
+function openSheet(k, arg) {
+  const t = $('#t-' + k), ext = !t && SITE && SITE.has(k); if (!t && !ext) return;
+  clearRadio(); $('#ping').classList.remove('on'); $('#radio').classList.remove('ring'); tip.classList.remove('on');
   const wasOpen = info.classList.contains('open');
   if (!wasOpen) lastFocus = document.activeElement;
-  sbody.replaceChildren(t.content.cloneNode(true)); sbody.scrollTop = 0;
+  if (t) sbody.replaceChildren(t.content.cloneNode(true)); else { sbody.replaceChildren(); SITE.render(k, sbody, arg); }
+  sbody.scrollTop = 0;
   rx.dataset.k = k; info.classList.add('open'); rx.setAttribute('aria-hidden', 'false');
-  const i = CHN.findIndex(c => c[0] === k);
-  $('#needle').style.left = (13 + i * 24.6) + '%';
-  dial.querySelectorAll('button').forEach(b => b.classList.toggle('cur', b.dataset.open === k));
+  if (CHN.some(c => c[0] === k)) { lastA = k; setBand(CHN, k); } else { if (k !== 'search') lastB = k; setBand(SITE.band(), k); }
+  if (SITE && !(arg && arg.fromRoute)) SITE.onOpen(k, arg);
   rx.classList.remove('tune'); void rx.offsetWidth; rx.classList.add('tune');
   if (k === 'pair') lockStart(sbody);
   sbody.querySelectorAll('.k-disc').forEach(a => a.addEventListener('click', () => { themePause(); themeEl.pause(); }));   // 원판 노래를 들을 땐 홈 테마곡은 멈춰요
@@ -1201,6 +1255,7 @@ function openSheet(k) {
 function closeSheet(now) {
   if (!info.classList.contains('open')) return;
   info.classList.remove('open'); rx.setAttribute('aria-hidden', 'true'); clearRadio();
+  if (SITE) SITE.onClose();
   if (!now && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
 /* 페어 카드 잠금: 네 자리를 다 쓰면 풀어 봐요. 한 번 풀면 새로고침 전까지 열려 있어요 */
@@ -1261,18 +1316,27 @@ function radioStart(root) {
     type();
   };
   radioTimers.push(setTimeout(next, 450));
-  /* MESSAGE 버튼: 같은 화면에서 통화 대사와 문자(.k-prof)를 바꿔 보여줘요 */
+  /* CHAT 버튼: 같은 화면에서 통화 대사와 채팅 내역(.k-prof)을 바꿔 보여줘요 */
   const ptt = root.querySelector('.k-ptt'), prof = root.querySelector('.k-prof'), art = root.querySelector('.k-radio');
   prof.querySelectorAll('.k-sms').forEach((b, n) => { b.classList.toggle('r', n % 2 === 1); b.style.setProperty('--i', n); });
   ptt.addEventListener('click', () => {
     const on = art.classList.toggle('msg'); beep(1);
     ptt.classList.add('down'); setTimeout(() => ptt.classList.remove('down'), 180);
-    ptt.setAttribute('aria-expanded', on); ptt.textContent = on ? 'CALL' : 'MESSAGE';
+    ptt.setAttribute('aria-expanded', on); ptt.textContent = on ? 'CALL' : 'CHAT';
     if (on) prof.scrollTop = 0; else follow();
   });
 }
 $('#relight').addEventListener('click', relight);
+/* site.js(기록 화면)와 이어지는 자리 */
+window.RX = {
+  open: openSheet, close: closeSheet, beep, has: k => !!$('#t-' + k) || !!(SITE && SITE.has(k)),
+  attach: s => { SITE = s; },
+  tune: () => { rx.classList.remove('tune'); void rx.offsetWidth; rx.classList.add('tune'); },
+  skip: () => { if (state !== 'wait') return; state = 'done'; showInfo(); info.classList.add('on'); cover.classList.add('gone'); }   // 글 주소로 바로 들어오면 첫 화면 라이터는 건너뛰어요
+};
 }
 </script>
+<script src="config.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

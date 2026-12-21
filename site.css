@@ -1,0 +1,261 @@
+/* ─────────────────────────────────────────────
+   기록 화면 (LOG · IMAGE · TIMELINE · ABOUT · LINK · 위젯)
+   수신기 화면 안에서 보이는 모양이에요. 색은 index.html 의 --amber, --ink, --dim 을 그대로 써요.
+   ───────────────────────────────────────────── */
+
+/* ── 첫 화면 왼쪽 위 목록 (PC) ── */
+#ix{position:absolute;z-index:3;top:clamp(16px,3vw,30px);left:clamp(18px,4vw,44px);margin:0;padding:8px 0 0;list-style:none;opacity:0;font:700 11px "Courier Prime",monospace;letter-spacing:.22em}
+#ix::before{content:"ARCHIVE";display:block;margin-bottom:10px;font-size:9px;letter-spacing:.34em;color:#5e554d}
+#ix button{all:unset;position:relative;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:5px 0;color:#a89c90;transition:color .25s}
+#ix i{font-style:normal;font-size:9px;color:rgba(255,180,85,.55)}
+#ix sup{font-size:9px;letter-spacing:.1em;color:#6f665e;vertical-align:0}
+#ix button::after{content:"";position:absolute;left:25px;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+#ix button:hover{color:var(--ink)}#ix button:hover::after{transform:none}
+#ix button:focus-visible{outline:1px dashed var(--amber);outline-offset:4px}
+
+/* ── 첫 화면 오른쪽 위 위젯 (REKINDLE 아래) ── */
+#hud{position:absolute;z-index:3;top:calc(clamp(16px,3vw,30px) + 40px);right:clamp(18px,4vw,44px);display:grid;justify-items:end;gap:6px;opacity:0;pointer-events:none;text-align:right;font:700 10px "Courier Prime",monospace;letter-spacing:.22em;color:#6f665e}
+#info.on #hud{animation:tagin .8s ease 3.4s forwards}
+#hud b{font-weight:700;color:#a89c90}
+#hud .dd b{color:var(--amber);text-shadow:0 0 10px rgba(255,140,50,.45)}
+#hud .last{pointer-events:auto;all:unset;cursor:pointer;max-width:min(260px,60vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 10px "Courier Prime",monospace;letter-spacing:.22em;color:#6f665e;transition:color .25s}
+#hud .last span{font:500 12px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:#a89c90}
+#hud .last:hover span{color:var(--ink)}
+#hud .last:focus-visible{outline:1px dashed var(--amber);outline-offset:4px}
+#hud .w{pointer-events:auto;max-width:260px;font:500 12px/1.6 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:#a89c90}
+
+/* ── 아래 버튼줄의 ARCHIVE (휴대폰에서 목록 대신) ── */
+#arch{all:unset;position:relative;cursor:pointer;display:flex;align-items:center;gap:10px;color:#b9ada1}
+#arch svg{width:22px;height:30px;filter:drop-shadow(0 0 8px rgba(0,0,0,.8))}
+#arch b{display:block;font:700 11px "Courier Prime",monospace;letter-spacing:.2em}
+#arch small{display:block;font:700 10px "Courier Prime",monospace;letter-spacing:.14em;color:rgba(255,180,85,.7)}
+#arch:hover{color:var(--ink)}
+#arch:focus-visible{outline:1px dashed var(--amber);outline-offset:6px}
+
+
+/* ── 수신기 위쪽 W.W 자리: 누르면 채널 묶음이 바뀌어요 ── */
+.rx-brand{all:unset;cursor:pointer;font:700 10px/1.3 "Courier Prime",monospace;letter-spacing:.3em;color:#8f857b}
+.rx-brand b{display:block;color:#d9cdbf;letter-spacing:.24em;font-size:12px}
+.rx-brand em{display:flex;gap:7px;margin-top:3px;font-style:normal;font-size:9px;letter-spacing:.2em}
+.rx-brand em span{display:flex;align-items:center;gap:4px;color:#5e554d;transition:color .25s}
+.rx-brand em span::before{content:"";width:4px;height:4px;border-radius:50%;background:#2c2622;transition:background .25s,box-shadow .25s}
+.rx-brand em span.on{color:#d9cdbf}
+.rx-brand em span.on::before{background:#ff4d2a;box-shadow:0 0 6px #ff4d2a}
+.rx-brand:hover em span{color:#a89c90}
+.rx-brand:focus-visible{outline:1px dashed var(--amber);outline-offset:4px}
+/* 휴대폰: 위쪽 W.W 자리가 없어서 아래 VOL 옆에 같은 버튼이 생겨요 */
+.rx-band{all:unset;display:none;cursor:pointer;padding:10px 4px}
+.rx-band em{display:flex;gap:10px;font-style:normal;font:700 10px "Courier Prime",monospace;letter-spacing:.2em}
+.rx-band em span{display:flex;align-items:center;gap:5px;color:#5e554d}
+.rx-band em span::before{content:"";width:5px;height:5px;border-radius:50%;background:#2c2622}
+.rx-band em span.on{color:#d9cdbf}
+.rx-band em span.on::before{background:#ff4d2a;box-shadow:0 0 6px #ff4d2a}
+.rx-band:focus-visible{outline:1px dashed var(--amber);outline-offset:2px}
+@media (max-width:700px){.rx-band{display:block}#dial.many button{font-size:9.5px;letter-spacing:0}#hud .last,#hud .w{display:none}}
+
+/* ── 기록 화면 공통 ── */
+.s-pane{--pad:clamp(18px,4.5vw,40px);min-height:100%;padding:28px var(--pad) 56px;color:var(--ink);font:15px/1.75 "Pretendard Variable",Pretendard,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.s-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.s-hd h2{margin:0;font:700 clamp(24px,5vw,32px)/1 "Courier Prime",monospace;letter-spacing:.06em;color:var(--amber);text-shadow:0 0 20px rgba(255,140,50,.35)}
+.s-hd span{font:700 10px "Courier Prime",monospace;letter-spacing:.24em;color:#6f665e;white-space:nowrap}
+.s-empty{display:grid;place-items:center;min-height:200px;margin:0;font:700 11px "Courier Prime",monospace;letter-spacing:.34em;color:#5e554d;text-align:center}
+.s-empty b{display:block;margin-top:10px;font:500 13px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:#6f665e}
+.s-pane button{font:inherit}
+
+/* 찾기 칸과 태그 */
+.s-bar{display:grid;gap:12px;margin-bottom:18px}
+.s-q{all:unset;box-sizing:border-box;width:100%;height:40px;padding:0 2px;border-bottom:1px solid rgba(255,180,85,.3);font:500 14px "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);caret-color:var(--amber);transition:border-color .2s}
+.s-q::placeholder{color:#5e554d}
+.s-q:focus{border-color:var(--amber)}
+.s-tags{display:flex;flex-wrap:wrap;gap:6px}
+.s-tags button{all:unset;cursor:pointer;padding:4px 9px;border:1px solid rgba(255,255,255,.1);font:700 10px "Courier Prime",monospace;letter-spacing:.12em;color:#8f857b;transition:color .2s,border-color .2s}
+.s-tags button:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.s-tags button.on{color:#1a0f07;background:var(--amber);border-color:var(--amber)}
+.s-tags button:focus-visible{outline:1px dashed var(--amber);outline-offset:2px}
+
+/* 글 목록 */
+.s-rows{margin:0;padding:0;list-style:none}
+.s-rows li{border-bottom:1px solid rgba(255,255,255,.06)}
+.s-rows button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;padding:13px 2px;transition:background .2s}
+.s-rows i{font:700 10px "Courier Prime",monospace;font-style:normal;letter-spacing:.1em;color:rgba(255,180,85,.55)}
+.s-rows span{font:500 15px/1.5 "Pretendard Variable",Pretendard,sans-serif;color:#d9cdbf;transition:color .2s}
+.s-rows small{grid-column:2;font:700 10px "Courier Prime",monospace;letter-spacing:.08em;color:#6f665e}
+.s-rows em{font-style:normal;font:700 9px "Courier Prime",monospace;letter-spacing:.2em;color:#8f857b}
+.s-rows button:hover span{color:var(--ink)}
+.s-rows button:hover i{color:var(--amber)}
+.s-rows button:focus-visible{outline:1px dashed var(--amber);outline-offset:-2px}
+.s-rows .pin i{color:var(--amber)}
+.s-sres h3{margin:22px 0 4px;font:700 11px "Courier Prime",monospace;letter-spacing:.24em;color:#8f857b}
+.s-sres h3 small{color:#5e554d}
+
+/* 쪽 넘기기, 이전·다음 글 */
+.s-pager{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font:700 10px "Courier Prime",monospace;letter-spacing:.2em;color:#6f665e}
+.s-pager button,.s-back{all:unset;cursor:pointer;padding:8px 0;font:700 10px "Courier Prime",monospace;letter-spacing:.2em;color:#a89c90;transition:color .2s}
+.s-pager button:hover,.s-back:hover{color:var(--amber)}
+.s-pager button:disabled{opacity:.25;cursor:default;color:#a89c90}
+.s-pager button:focus-visible,.s-back:focus-visible{outline:1px dashed var(--amber);outline-offset:3px}
+.s-back{display:inline-block;margin:-6px 0 14px}
+.s-pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.s-pn button{all:unset;cursor:pointer;display:grid;gap:4px;font:500 13px/1.5 "Pretendard Variable",Pretendard,sans-serif;color:#a89c90;transition:color .2s}
+.s-pn button+button,.s-pn span+button{text-align:right}
+.s-pn small{font:700 9px "Courier Prime",monospace;letter-spacing:.24em;color:#5e554d}
+.s-pn button:hover{color:var(--ink)}
+.s-pn button:focus-visible{outline:1px dashed var(--amber);outline-offset:3px}
+
+/* 글 본문 */
+.s-title{margin:0 0 8px;font:500 clamp(20px,4.6vw,26px)/1.45 "Noto Serif KR",serif;color:var(--ink)}
+.s-meta{margin:0 0 26px;font:700 10px "Courier Prime",monospace;letter-spacing:.2em;color:#6f665e}
+.s-post{font:15px/1.85 "Pretendard Variable",Pretendard,sans-serif;color:#d9cdbf}
+.s-post>:first-child{margin-top:0}
+.s-post p{margin:0 0 1.1em}
+.s-post h1,.s-post h2,.s-post h3,.s-post h4{margin:1.8em 0 .7em;font-family:"Noto Serif KR",serif;font-weight:500;line-height:1.45;color:var(--ink)}
+.s-post a{color:var(--amber);text-underline-offset:3px}
+.s-post img,.s-post video{display:block;max-width:100%;height:auto;margin:1.2em auto;border-radius:2px}
+.s-post img.zoom{cursor:zoom-in}
+.s-post blockquote{margin:1.4em 0;padding:2px 0 2px 18px;border-left:2px solid var(--amber);font-family:"Noto Serif KR",serif;color:var(--ink)}
+.s-post hr{border:0;height:1px;margin:2em 0;background:rgba(255,255,255,.1)}
+.s-post code{padding:1px 5px;font:13px "Courier Prime",monospace;background:rgba(255,255,255,.06)}
+.s-post pre{overflow:auto;padding:14px;background:rgba(255,255,255,.04)}
+.s-post table{width:100%;border-collapse:collapse}
+.s-post th,.s-post td{padding:8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+.s-post .feed-card{margin:0 0 1.2em}
+.s-post .card-header{display:flex;gap:8px;margin-bottom:8px;font:700 10px "Courier Prime",monospace;letter-spacing:.22em;color:#8f857b}
+.s-ptags{margin-top:26px}
+.s-foot{margin-top:28px;font:700 10px "Courier Prime",monospace;letter-spacing:.2em;color:#5e554d;text-align:center}
+
+/* 잠긴 글 */
+.s-gate{display:grid;justify-items:center;gap:16px;padding:40px 0;text-align:center;font:700 11px "Courier Prime",monospace;letter-spacing:.3em;color:#8f857b}
+.s-gate svg{width:22px;height:28px;color:var(--amber);filter:drop-shadow(0 0 10px rgba(255,140,50,.5))}
+.s-gate input{all:unset;box-sizing:border-box;width:min(240px,100%);height:46px;text-align:center;font:500 16px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.1em;color:var(--ink);caret-color:var(--amber);border-bottom:1px solid rgba(255,180,85,.4)}
+.s-gate input:focus{border-color:var(--amber)}
+.s-gate input[aria-invalid=true]{border-color:#ff6a3a;animation:kno .35s}
+.s-gate button{all:unset;cursor:pointer;padding:8px 16px;border:1px solid rgba(255,180,85,.4);color:#ffcf8a;font:700 10px "Courier Prime",monospace;letter-spacing:.3em}
+.s-gate button:hover{background:rgba(255,180,85,.1)}
+.s-gate button:focus-visible{outline:1px dashed var(--amber);outline-offset:3px}
+.s-gate p{margin:0;min-height:1.6em;font:500 12.5px/1.6 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:#ff8a5a}
+
+/* IMAGE: 사진 바둑판 */
+.s-grid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:6px}
+@media (max-width:560px){.s-grid{grid-template-columns:repeat(2,1fr)}}
+.s-grid button{all:unset;position:relative;cursor:pointer;display:block;aspect-ratio:var(--ratio,1/1);overflow:hidden;background:#15110e}
+.s-grid img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.9);transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
+.s-grid img.blur{filter:blur(14px) saturate(.6) brightness(.6)}
+.s-grid button:hover img{transform:scale(1.03);filter:none}
+.s-grid small{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 7px;font:700 9px "Courier Prime",monospace;letter-spacing:.18em;color:#d9cdbf;background:linear-gradient(transparent,rgba(5,4,3,.85));opacity:0;transition:opacity .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-grid button:hover small,.s-grid button:focus-visible small{opacity:1}
+.s-grid button:focus-visible{outline:1px dashed var(--amber);outline-offset:2px}
+.s-grid .lk{position:absolute;z-index:1;top:7px;right:8px;font:700 9px "Courier Prime",monospace;letter-spacing:.2em;color:var(--amber)}
+.s-grid .no{display:grid;place-items:center;height:100%;font:700 9px "Courier Prime",monospace;letter-spacing:.24em;color:#5e554d}
+.s-tabs{display:flex;flex-wrap:wrap;gap:16px;margin:-6px 0 18px}
+.s-tabs button{all:unset;cursor:pointer;padding:4px 0;border-bottom:1px solid transparent;font:700 10px "Courier Prime",monospace;letter-spacing:.24em;color:#8f857b}
+.s-tabs button.on{color:var(--amber);border-color:var(--amber)}
+.s-tabs button:focus-visible{outline:1px dashed var(--amber);outline-offset:3px}
+
+/* TIMELINE */
+.s-tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
+.s-tl::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:linear-gradient(rgba(255,180,85,.5),rgba(255,180,85,.08))}
+.s-tl li{position:relative;padding:0 0 28px}
+.s-tl li::before{content:"";position:absolute;left:-22px;top:6px;width:9px;height:9px;border-radius:50%;background:#2a1608;border:1px solid var(--amber);box-shadow:0 0 8px rgba(255,140,50,.5)}
+.s-tl time{display:block;font:700 10px "Courier Prime",monospace;letter-spacing:.22em;color:rgba(255,180,85,.75)}
+.s-tl b{display:block;margin-top:4px;font:500 16px/1.5 "Noto Serif KR",serif;color:var(--ink)}
+.s-tl p{margin:6px 0 0;font:14px/1.75 "Pretendard Variable",Pretendard,sans-serif;color:#a89c90}
+
+/* ABOUT */
+.s-about h3{margin:0;font:700 18px/1.3 "Courier Prime",monospace;letter-spacing:.14em;color:var(--amber);text-shadow:0 0 14px rgba(255,140,50,.4)}
+.s-about h3 span{font:400 14px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:0;color:#d9cdbf;text-shadow:none}
+/* ABOUT: CALL 통화 대사처럼 MIRAGE 가 한 문단씩 */
+.s-chat{display:flex;flex-direction:column;gap:16px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,180,85,.14)}
+.s-cr{opacity:0}
+.s-cr.on{opacity:1;animation:krow .45s ease}
+@keyframes krow{from{opacity:0;transform:translateY(8px)}}
+.s-cr b{font:700 11px "Courier Prime",monospace;letter-spacing:.18em;color:#ffb455;opacity:.75}
+.s-cr .t{white-space:pre-line;font:500 14.5px/1.7 "Pretendard Variable",Pretendard,sans-serif;color:#ffc67c;text-shadow:0 0 8px rgba(255,150,50,.35);word-break:keep-all}
+.s-cr .t i{font-style:normal}.s-cr .rs{visibility:hidden}
+.s-cr:not(.done) .ty::after{content:"▍";position:absolute;color:var(--amber);animation:blink .8s steps(2) infinite}
+@media (max-width:700px){.s-cr .t{font-size:14px}}
+.s-about img{width:120px;height:120px;object-fit:cover;margin-bottom:20px;border-radius:2px}
+.s-about ol{margin:14px 0 0;padding:0;list-style:none;font:500 15px/1.8 "Pretendard Variable",Pretendard,sans-serif;color:#d9cdbf}
+.s-about section{margin-top:34px}
+.s-about h4{margin:0 0 10px;font:700 10px "Courier Prime",monospace;letter-spacing:.3em;color:#8f857b}
+.s-about section p{margin:0 0 8px;padding-left:14px;border-left:2px solid rgba(255,180,85,.5);font:14px/1.75 "Pretendard Variable",Pretendard,sans-serif;color:#d9cdbf}
+.s-links{display:flex;flex-wrap:wrap;gap:8px}
+.s-links a{padding:9px 14px;border:1px solid rgba(255,255,255,.12);text-decoration:none;font:700 10px "Courier Prime",monospace;letter-spacing:.22em;color:#d9cdbf;transition:color .2s,border-color .2s,transform .2s}
+.s-links a:hover{color:var(--amber);border-color:rgba(255,180,85,.5);transform:translateY(-2px)}
+.s-links a:focus-visible{outline:1px dashed var(--amber);outline-offset:3px}
+
+/* LINK: 배너 */
+.s-ban h4{margin:0 0 12px;font:700 10px "Courier Prime",monospace;letter-spacing:.3em;color:#8f857b}
+.s-ban section+section{margin-top:30px}
+.s-ban img{display:block;max-width:100%;height:auto}
+.s-blist{display:flex;flex-wrap:wrap;gap:8px}
+.s-blist a,.s-ban .mine a{display:block;transition:transform .2s,filter .2s;filter:saturate(.9)}
+.s-blist a:hover,.s-ban .mine a:hover{transform:translateY(-2px);filter:none}
+
+/* 위젯 */
+.s-widget{font:14px/1.75 "Pretendard Variable",Pretendard,sans-serif;color:#d9cdbf}
+
+/* ── 사진 크게 보기 ── */
+.s-lb{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(3,2,2,.94);backdrop-filter:blur(3px)}
+.s-lb[hidden]{display:none}
+.s-lb img{max-width:calc(100vw - 32px);max-height:calc(100svh - 96px);object-fit:contain;box-shadow:0 0 60px rgba(0,0,0,.8)}
+.s-lb button{all:unset;cursor:pointer;position:absolute;display:grid;place-items:center;width:48px;height:48px;font:700 22px "Courier Prime",monospace;color:#a89c90;transition:color .2s}
+.s-lb button:hover{color:var(--amber)}
+.s-lb button:focus-visible{outline:1px dashed var(--amber)}
+.s-lb .x{top:10px;right:12px;font-size:12px;letter-spacing:.2em}
+.s-lb .p{left:6px;top:50%;margin-top:-24px}.s-lb .n{right:6px;top:50%;margin-top:-24px}
+.s-lb .c{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:700 10px "Courier Prime",monospace;letter-spacing:.3em;color:#6f665e}
+.s-lb.one .p,.s-lb.one .n{display:none}
+
+/* ── 관리 (/admin): 내 토큰을 넣은 브라우저에서만 씀 ── */
+#adm{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#0b0908;color:var(--ink)}
+#adm[hidden]{display:none}
+#adm header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px clamp(14px,3vw,28px);border-bottom:1px solid rgba(255,255,255,.08);font:700 10px "Courier Prime",monospace;letter-spacing:.24em}
+#adm header b{margin-right:auto;font-size:12px;color:var(--amber)}
+#adm header button{all:unset;cursor:pointer;padding:6px 0;border-bottom:1px solid transparent;color:#8f857b}
+#adm header button.on{color:var(--ink);border-color:var(--amber)}
+#adm header button:hover{color:var(--ink)}
+#adm header button:focus-visible{outline:1px dashed var(--amber);outline-offset:3px}
+#adm iframe{flex:1;width:100%;border:0;background:#f6f3ef}
+#admLink{all:unset;position:absolute;z-index:3;top:clamp(16px,3vw,30px);right:calc(clamp(18px,4vw,44px) + 120px);padding:8px 0;cursor:pointer;font:700 10px "Courier Prime",monospace;letter-spacing:.24em;color:#6f665e}
+#admLink:hover{color:var(--amber)}
+#admLink[hidden]{display:none}
+#adm header button[hidden]{display:none}
+
+/* 내 배너 밑 복사 버튼: 한 줄에 셋, 얇게 */
+.s-ban .mine{margin-top:4px}
+.s-copy{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.s-copy button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;height:36px;padding:0 6px;text-align:center;border:1px solid rgba(255,255,255,.1);transition:border-color .2s,background .2s,color .2s,transform .12s}
+.s-copy button:hover{border-color:rgba(255,180,85,.5);background:rgba(255,180,85,.06);transform:translateY(-1px)}
+.s-copy button:active{transform:translateY(1px)}
+.s-copy button:focus-visible{outline:1px dashed var(--amber);outline-offset:2px}
+.s-copy span{font:600 12px/1 "Pretendard Variable",Pretendard,sans-serif;color:#d9cdbf;white-space:nowrap;letter-spacing:-.01em}
+.s-copy button.done{border-color:rgba(255,180,85,.75)}.s-copy button.done span{color:var(--amber)}
+@media (max-width:400px){.s-copy span{font-size:11px;letter-spacing:-.03em}}
+@media (pointer:coarse){.s-copy button{height:44px}}
+/* 폰: 재점화가 왼쪽으로 가서, 오른쪽 위 디데이·시계는 맨 위로 */
+@media (max-width:700px){#hud{top:calc(env(safe-area-inset-top) + 16px);right:18px}#admLink{right:auto;left:150px;top:calc(env(safe-area-inset-top) + 8px)}}
+
+/* ARCHIVE 를 누르면 위로 펼쳐지는 목차 (PC·폰 같게) */
+#archw{position:relative}
+#archw #ix{position:absolute;left:-14px;bottom:calc(100% + 14px);top:auto;z-index:6;min-width:190px;margin:0;padding:10px 16px 10px 14px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .22s,transform .22s,visibility 0s .22s;animation:none;background:rgba(12,10,9,.94);border:1px solid rgba(255,180,85,.2);box-shadow:0 18px 40px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#archw #ix::after{content:"";position:absolute;left:24px;bottom:-6px;width:10px;height:10px;background:rgba(12,10,9,.94);border-right:1px solid rgba(255,180,85,.2);border-bottom:1px solid rgba(255,180,85,.2);transform:rotate(45deg)}
+#archw.open #ix{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
+#archw #ix button{padding:8px 0;min-height:28px}
+#archw.open #arch{color:var(--ink)}
+#arch svg{transition:transform .25s}#archw.open #arch svg{transform:translateY(-2px) rotate(-4deg)}
+@media (max-width:700px){#archw #ix{left:auto;right:-8px;min-width:200px}#archw #ix::after{left:auto;right:30px}#archw #ix button{padding:10px 0;min-height:24px}}
+
+/* 오른쪽 위: D+ 와 날짜·시간을 한 줄에 (폰은 두 줄) */
+#hud .row{display:flex;align-items:baseline;gap:16px}
+@media (max-width:700px){#hud .row{flex-direction:column;align-items:flex-end;gap:6px}}
+/* PC: ARCHIVE 는 왼쪽 위, 누르면 아래로 펼쳐져요 */
+@media (min-width:701px) and (min-aspect-ratio:95/100){
+ #archw{position:fixed;top:clamp(16px,3vw,30px);left:clamp(18px,4vw,44px);z-index:5;opacity:0}
+ #info.on #archw{animation:tagin .8s ease 3.2s forwards}
+ #archw #ix{top:calc(100% + 14px);bottom:auto;left:-14px;transform:translateY(-6px)}
+ #archw #ix::after{top:-6px;bottom:auto;transform:rotate(225deg)}
+ #archw.open #arch svg{transform:translateY(2px) rotate(4deg)}
+}
+
+/* 폰: 오른쪽 위 디데이·시간 크게 */
+@media (max-width:700px){#hud{font-size:12px;letter-spacing:.16em;gap:4px}#hud .row{gap:5px}}
