@@ -1,3 +1,15 @@
 [
-  { "img": "https://club.purewith.me/banner/burns.png", "name": "burns", "link": "https://burns.love", "mine": true }
+  {"img":"https://club.purewith.me/banner/burns.png","name":"burns","link":"https://burns.love","mine":true},
+  {"img":"https://club.purewith.me/banner/seventhxmas.gif","name":"seventhxmas.com","link":"https://seventhxmas.com","ratio":5},
+  {"img":"https://club.purewith.me/banner/luckystrike.gif","name":"sevenloves.me","link":"https://sevenloves.me","ratio":5},
+  {"img":"https://club.purewith.me/banner/pathtoarctic.gif","name":"santaloves.me","link":"https://santaloves.me","ratio":5},
+  {"img":"https://xn--vk5b25d.love/banner.gif","name":"오즈.love","link":"https://xn--vk5b25d.love","ratio":5},
+  {"img":"https://xn--hg3b29p.love/banner.gif","name":"미오.love","link":"https://xn--hg3b29p.love","ratio":3.667},
+  {"img":"https://club.purewith.me/banner/ritsu.webp","name":"sakairitsu.love","link":"https://www.sakairitsu.love","ratio":3.665},
+  {"img":"https://club.purewith.me/banner/hanya.webp","name":"hanya.love","link":"https://www.hanya.love","ratio":3.667},
+  {"img":"https://club.purewith.me/banner/neko.webp","name":"nekoloves.me","link":"https://www.nekoloves.me","ratio":3.665},
+  {"img":"https://club.purewith.me/banner/utopia.png","name":"yejun.partners","link":"https://yejun.partners","ratio":4},
+  {"img":"https://club.purewith.me/banner/codecloud.gif","name":"코드.love","link":"https://코드.love","ratio":2.492},
+  {"img":"https://club.purewith.me/banner/9-44.gif","name":"나인.love","link":"https://나인.love","ratio":2.525},
+  {"img":"https://club.purewith.me/banner/d-cherry.gif","name":"데몬.love","link":"https://데몬.love","ratio":2.553}
 ]

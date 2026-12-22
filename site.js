@@ -2,8 +2,7 @@
    기록 (LOG · IMAGE · TIMELINE · ABOUT · LINK · 위젯 · 관리)
    - 내용은 키트와 같은 곳에 있어요: config.js, data/*.json, posts/<카테고리>/<제목>.html
    - 관리 도구(/admin → tools/*.html)로 글·사진을 올리면 여기에 저절로 떠요
-   - 화면은 index.html 의 수신기 안에 그려요. 수신기 위쪽 W.W 를 누르면 채널 묶음이 바뀌어요
-     (1224 = CALL·PAIR·0·EVE / ARC = 아래 기록 메뉴)
+   - TIMELINE 은 수신기 안에, 나머지는 라이터를 켜면 나오는 아카이브 화면(#pg)에 그려요
    ───────────────────────────────────────────── */
 (function () {
   const C = window.SITE_CONFIG || {}, L = C.labels || {};
@@ -11,12 +10,12 @@
   const CATS = ['diary', 'cat1', 'cat2', 'gallery', 'banners', 'timeline', 'characters'];
   const POST = { diary: 1, cat1: 1, cat2: 1, gallery: 1 };
   const VIEWS = { diary: 1, cat1: 1, cat2: 1, gallery: 1, timeline: 1, profile: 1, banner: 1, widget: 1, search: 1 };
-  const SHORT = { profile: 'ABOUT', search: 'FIND' };   // 다이얼에 들어갈 짧은 이름
   const D = {};
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const label = it => it.label || it.name || it.thumbLabel || it.id;
   const title = k => L[k] || k.toUpperCase();
+  const cap = s => /^[A-Z0-9 &]+$/.test(s) ? s[0] + s.slice(1).toLowerCase() : s;   // ABOUT → About (아카이브 글씨)
   const tagsOf = it => Array.isArray(it.tags) ? it.tags : [];
   const n2 = n => String(n).padStart(2, '0');
   const hit = (it, q, tag) => {
@@ -63,12 +62,11 @@
     return true;
   }
   let KEYS = [];
-  function band() { return KEYS.map(k => [k, SHORT[k] && title(k).length > 5 ? SHORT[k] : title(k)]); }
 
   /* ── 창 하나 그리기 ── */
   let root = null;
   function pane(k, inner, sub) {
-    root.innerHTML = '<div class="s-pane s-' + k + '"><header class="s-hd"><h2>' + esc(title(k)) + '</h2><span>' + (sub || '') + '</span></header>' + inner + '</div>';
+    root.innerHTML = '<div class="s-pane s-' + k + '"><header class="s-hd"><h2>' + esc(k === 'timeline' ? title(k) : cap(title(k))) + '</h2><span>' + (sub || '') + '</span></header>' + inner + '</div>';
     return root.firstChild;
   }
   const empty = (a, b) => '<p class="s-empty"><span>— ' + a + ' —' + (b ? '<b>' + b + '</b>' : '') + '</span></p>';
@@ -128,7 +126,11 @@
     if (matchMedia('(pointer:fine)').matches) setTimeout(() => qi.focus({ preventScroll: true }), 60);
   }
 
-  /* IMAGE: 사진 바둑판 (config.js 의 gallery·galleryGroups) */
+  /* 가로세로 비율(ratio)대로 자리를 잡아요. 데이터에 ratio 가 없으면 그림이 뜰 때 맞춰요 */
+  const rat = it => ' style="--r:' + (+it.ratio || 1) + '"' + (+it.ratio ? '' : ' data-fit');
+  const fit = el => el.querySelectorAll('[data-fit] img').forEach(im => { const f = () => { if (im.naturalWidth) im.closest('[data-fit]').style.setProperty('--r', (im.naturalWidth / im.naturalHeight).toFixed(3)); }; im.complete ? f() : im.addEventListener('load', f); });
+
+  /* IMAGE: 사진 (config.js 의 gallery·galleryGroups). 자르지 않고 줄마다 높이를 맞춰요 */
   function galleryView(pg, g) {
     const G = C.galleryGroups && C.galleryGroups.length ? C.galleryGroups : [['A', 'ALL']]; g = g || G[0][0];
     const all = (D.gallery || []).filter(x => G.length < 2 || (x.group || G[0][0]) === g);
@@ -136,7 +138,8 @@
     const GS = C.gallery || {}, items = all.slice(pg * per, pg * per + per);
     const tabs = G.length > 1 ? '<nav class="s-tabs">' + G.map(t => '<button data-g="' + esc(t[0]) + '"' + (t[0] === g ? ' class="on"' : '') + '>' + esc(t[1]) + '</button>').join('') + '</nav>' : '';
     const th = it => it.thumb ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy"' + (it.blur ? ' class="blur"' : '') + '>' : '<span class="no">NO IMAGE</span>';
-    const el = pane('gallery', tabs + (items.length ? '<div class="s-grid" style="--ratio:' + esc(GS.ratio || '1/1') + ';--cols:' + (+GS.columns || 3) + '">' + items.map(it => '<button data-id="' + esc(it.id) + '" aria-label="' + esc(label(it)) + '">' + (it.locked ? '<span class="lk">LOCKED</span>' : '') + th(it) + '<small>' + esc(label(it)) + '</small></button>').join('') + '</div>' + pager(pg, pages) : empty('NO SIGNAL', '아직 올린 사진이 없어요.')), n2((D.gallery || []).length) + ' FRAMES');
+    const el = pane('gallery', tabs + (items.length ? '<div class="s-grid" style="--ratio:' + esc(GS.ratio || '1/1') + ';--cols:' + (+GS.columns || 3) + '">' + items.map(it => '<button data-id="' + esc(it.id) + '"' + rat(it) + ' aria-label="' + esc(label(it)) + '">' + (it.locked ? '<span class="lk">LOCKED</span>' : '') + th(it) + '<small>' + esc(label(it)) + '</small></button>').join('') + '</div>' + pager(pg, pages) : empty('NO SIGNAL', '아직 올린 사진이 없어요.')), n2((D.gallery || []).length) + ' FRAMES');
+    fit(el);
     el.querySelectorAll('[data-g]').forEach(b => { b.onclick = () => galleryView(0, b.dataset.g); });
     el.querySelectorAll('[data-pg]').forEach(b => { b.onclick = () => { galleryView(+b.dataset.pg, g); root.scrollTop = 0; }; });
     el.querySelectorAll('[data-id]').forEach(b => { b.onclick = () => open('gallery', { post: b.dataset.id }); });
@@ -205,7 +208,8 @@
     const cp = mine ? [['연결 링크', 'LINK', mine.link], ['배너 이미지 링크', 'IMAGE', mine.img], ['HTML 태그', 'HTML', mine.img ? '<img src="' + mine.img + '" alt="' + (mine.name || '') + '">' : '']].filter(c => c[2]) : [];
     const el = pane('banner', all.length ? '<div class="s-ban">' + (mine ? '<section class="mine">' + card(mine) +
       (cp.length ? '<div class="s-copy">' + cp.map(c => '<button type="button" data-copy="' + esc(c[2]) + '" title="' + esc(c[2]) + '" aria-label="' + esc(c[0]) + ' 복사하기"><span>' + esc(c[0]) + '</span></button>').join('') + '</div>' : '') + '</section>' : '') +
-      (fr.length ? '<section><h4>FRIENDS</h4><div class="s-blist">' + fr.map(card).join('') + '</div></section>' : '') + '</div>' : empty('STANDBY', '배너는 곧 걸릴 거예요.'), n2(all.length) + ' LINKS');
+      (fr.length ? '<section><h4>FRIENDS</h4><div class="s-blist">' + fr.map(b => '<div' + rat(b) + '>' + card(b) + '</div>').join('') + '</div></section>' : '') + '</div>' : empty('STANDBY', '배너는 곧 걸릴 거예요.'), n2(all.length) + ' LINKS');
+    fit(el);
     el.querySelectorAll('[data-copy]').forEach(b => { b.onclick = () => copy(b.dataset.copy).then(ok => { const t = b.querySelector('span'); t._o = t._o || t.textContent; t.textContent = ok ? '복사했어요' : '복사 안 됨'; b.classList.toggle('done', ok); clearTimeout(b._t); b._t = setTimeout(() => { t.textContent = t._o; b.classList.remove('done'); }, 1500); }); });
   }
 
@@ -266,27 +270,26 @@
   }
   addEventListener('popstate', () => route(false));
 
-  /* ── 첫 화면: 왼쪽 위 목록(PC) · 아래 ARCHIVE 버튼(휴대폰) · 오른쪽 위 위젯 ── */
+  /* ── 첫 화면: 왼쪽 위 목록(PC) · 라이터 버튼 ARCHIVE · 오른쪽 위 위젯 ── */
   function buildHome() {
     const info = $('info');
-    const ix = document.createElement('ol'); ix.id = 'ix'; ix.setAttribute('aria-label', '기록');
-    ix.innerHTML = KEYS.map((k, i) => { const c = count(k); return '<li><button type="button" data-open="' + k + '"><i>' + n2(i + 1) + '</i><span>' + esc(title(k)) + '</span>' + (c !== '' ? '<sup>' + n2(c) + '</sup>' : '') + '</button></li>'; }).join('') +
-      '<li><button type="button" data-open="search"><i>⌕</i><span>' + esc(title('search')) + '</span></button></li>';
+    /* ARCHIVE: 라이터 버튼과 목차 글자. 켜지고 타는 움직임은 index.html 의 '아카이브' 자리에 있어요 */
+    $('ltw').innerHTML = [...KEYS, 'search'].map((k, i) => { const c = k === 'search' ? 0 : +count(k); return '<li' + (k === 'search' ? ' class="q"' : i === Math.ceil(KEYS.length / 2) - 1 ? ' class="mid"' : '') + ' style="--i:' + i + '"><button type="button" data-open="' + k + '">' + esc(cap(title(k))) + (c ? '<sup>' + c + '</sup>' : '') + '</button></li>'; }).join('');
     const wrap = document.createElement('div'); wrap.id = 'archw';
-    const a = document.createElement('button'); a.id = 'arch'; a.type = 'button'; a.setAttribute('aria-label', '기록 목차 열기'); a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-controls', 'ix');
-    a.innerHTML = '<svg viewBox="0 0 22 30" aria-hidden="true"><rect x="1" y="3" width="17" height="25" rx="1.5" fill="#1d1916" stroke="#57504a"/><rect x="4" y="1" width="17" height="25" rx="1.5" fill="#26221f" stroke="#6d655d"/><path d="M8 8h9M8 12h9M8 16h6" stroke="#ffb455" stroke-opacity=".6" stroke-width="1.2"/></svg><span><b>ARCHIVE</b><small>' + (KEYS.includes('diary') ? esc(title('diary')) + ' · ' + n2((D.diary || []).length) : n2(KEYS.length) + ' FILES') + '</small></span>';
-    wrap.append(ix, a); $('dock').appendChild(wrap);
-    const menu = on => { wrap.classList.toggle('open', on); a.setAttribute('aria-expanded', on); };
-    a.onclick = e => { e.stopPropagation(); const on = !wrap.classList.contains('open'); menu(on); RX.beep && RX.beep(1); if (on) ix.querySelector('button').focus({ preventScroll: true }); };
-    ix.addEventListener('click', e => { if (e.target.closest('[data-open]')) menu(false); });
-    document.addEventListener('click', e => { if (!wrap.contains(e.target)) menu(false); });
-    addEventListener('keydown', e => { if (e.key === 'Escape' && wrap.classList.contains('open')) { menu(false); a.focus({ preventScroll: true }); } });
+    const a = document.createElement('button'); a.id = 'arch'; a.type = 'button'; a.setAttribute('aria-label', '아카이브 라이터 켜기'); a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-controls', 'ltw');
+    a.innerHTML = '<i class="slot"></i><span><b>ARCHIVE</b><small>' + n2(KEYS.length) + ' FILES</small></span>';
+    wrap.append(a); $('dock').appendChild(wrap);
+    a.onclick = () => RX.zip(); a.onpointerenter = () => RX.peek(true); a.onpointerleave = () => RX.peek(false); a.onfocus = () => RX.peek(a.matches(':focus-visible')); a.onblur = () => RX.peek(false);
+    requestAnimationFrame(RX.slot);
     /* 오른쪽 위: 디데이 · 시계 · 마지막 기록 · config.js 에서 home: true 인 위젯 */
     const hud = document.createElement('div'); hud.id = 'hud';
     const dd = C.dday || [11, 1, '11.01'], since = C.ddayMode !== 'until';
-    hud.innerHTML = '<div class="row"><span class="dd"><b></b> · ' + esc(dd[2] || n2(dd[0]) + '.' + n2(dd[1])) + '</span><span class="clk"></span></div>';
+    hud.innerHTML = '<div class="row"><div class="ddl"><span class="dd"><b></b> · ' + esc(dd[2] || n2(dd[0]) + '.' + n2(dd[1])) + '</span></div><span class="clk"></span></div>';
     (C.widgets || []).filter(w => w.home).forEach(w => { const d = document.createElement('div'); d.className = 'w'; d.innerHTML = w.html || ''; hud.appendChild(d); runScripts(d); });
     info.appendChild(hud);
+    /* 폰에서는 소리 파형(#player)이 디데이 옆으로 가요 */
+    const phone = matchMedia('(max-width:700px)'), seat = () => { phone.matches ? hud.querySelector('.ddl').append($('player')) : $('dock').prepend($('player')); if (RX.slot) RX.slot(); };
+    seat(); phone.addEventListener('change', seat);
     const tick = () => {
       const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), t = new Date(now.getFullYear(), dd[0] - 1, dd[1]);
       if (since && t > today) t.setFullYear(t.getFullYear() - 1);
@@ -294,7 +297,7 @@
       const n = Math.round(Math.abs(today - t) / 864e5);
       hud.querySelector('.dd b').textContent = since ? 'D+' + n : n ? 'D-' + n : 'D-DAY';
       /* 시계는 이야기 속 해(2080년)로, 초까지 흘러요 */
-      hud.querySelector('.clk').innerHTML = '2080.' + n2(now.getMonth() + 1) + '.' + n2(now.getDate()) + ' · <b>' + n2(now.getHours()) + ':' + n2(now.getMinutes()) + ':' + n2(now.getSeconds()) + '</b>';
+      hud.querySelector('.clk').innerHTML = '2080.' + n2(now.getMonth() + 1) + '.' + n2(now.getDate()) + '<i> · </i><b>' + n2(now.getHours()) + ':' + n2(now.getMinutes()) + ':' + n2(now.getSeconds()) + '</b>';
     };
     tick(); setInterval(tick, 1000);
   }
@@ -335,7 +338,7 @@
   READY.then(() => {
     const flat = []; (C.menu || []).forEach(m => (m.sub || [m.key]).forEach(k => { if (!flat.includes(k)) flat.push(k); }));
     KEYS = flat.filter(shown);
-    RX.attach({ has: k => !!VIEWS[k], band, render, onOpen, onClose, first: () => KEYS[0] || 'profile' });
+    RX.attach({ has: k => !!VIEWS[k], render, onOpen, onClose });
     buildHome(); buildAdmin(); admSync();
     if (location.hash === '#admin') history.replaceState(null, '', '/admin');
     route(true);
