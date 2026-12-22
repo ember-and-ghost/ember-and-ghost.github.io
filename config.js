@@ -32,7 +32,7 @@ window.SITE_CONFIG = {
     "profile": "ABOUT",
     "characters": "CHARACTERS",
     "diary": "LOG",
-    "cat1": "NOTE",
+    "cat1": "MEMO",
     "cat2": "EXTRA",
     "gallery": "IMAGE",
     "timeline": "TIMELINE",
@@ -45,8 +45,8 @@ window.SITE_CONFIG = {
   menu: [
     { "key": "profile" },
     { "key": "diary" },
-    { "key": "gallery" },
     { "key": "cat1" },
+    { "key": "gallery" },
     { "key": "cat2" },
     { "key": "widget" },
     { "key": "banner" }

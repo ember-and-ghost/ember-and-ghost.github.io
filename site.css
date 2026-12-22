@@ -32,6 +32,7 @@
 #info.on #zip.sm[data-mode=page] #ltw{inset:0;display:flex;align-items:flex-end;padding:0 12px calc(env(safe-area-inset-bottom) + 12px)}
 #zip.sm[data-mode=page] #ltw li{flex:1;text-align:center}
 #zip.sm[data-mode=page] #ltw .mid{margin-right:86px}
+#zip.sm[data-mode=page] #ltw .t{margin-right:74px}
 #zip.sm[data-mode=page] #ltw .q{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 8px)}
 #zip.sm[data-mode=page] #ltw button{display:inline-block;padding:0 8px;font-size:26px}#zip.sm[data-mode=page] #ltw .q button{font-size:21px}#zip.sm[data-mode=page] #ltw sup{display:none}
 @media (max-height:480px){#ltw{top:calc(var(--wy) - 118px)}#ltw button{font-size:24px;line-height:38px}}
@@ -184,6 +185,7 @@
 .s-grid button{all:unset;position:relative;cursor:pointer;display:block;flex:var(--r) 1 calc(var(--r)*170px);max-width:calc(var(--r)*480px);aspect-ratio:var(--r);overflow:hidden;background:#15110e}
 .s-grid img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.9);transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
 .s-grid img.blur{filter:blur(14px) saturate(.6) brightness(.6)}
+@media (max-width:560px){.s-grid button{order:var(--o,0)}}
 .s-grid button:hover img{transform:scale(1.03);filter:none}
 .s-grid small{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 7px;font:700 9px "Courier Prime",monospace;letter-spacing:.18em;color:#d9cdbf;background:linear-gradient(transparent,rgba(5,4,3,.85));opacity:0;transition:opacity .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-grid button:hover small,.s-grid button:focus-visible small{opacity:1}
@@ -226,6 +228,13 @@
 .s-links a{padding:9px 14px;border:1px solid rgba(255,255,255,.12);text-decoration:none;font:700 10px "Courier Prime",monospace;letter-spacing:.22em;color:#d9cdbf;transition:color .2s,border-color .2s,transform .2s}
 .s-links a:hover{color:var(--amber);border-color:rgba(255,180,85,.5);transform:translateY(-2px)}
 .s-links a:focus-visible{outline:1px dashed var(--amber);outline-offset:3px}
+
+/* MEMO */
+.s-memo{padding-top:14px}
+.s-memo article{padding:20px 0 22px;border-top:1px solid rgba(255,255,255,.08)}.s-memo article:first-child{padding-top:0;border-top:0}
+.s-mt{all:unset;cursor:pointer;margin-bottom:8px;font:500 18px/1.5 "Noto Serif KR",serif;color:var(--ink);transition:color .2s}
+.s-mt em{margin-left:12px;font:400 15px/1 "Imbue",serif;letter-spacing:.06em;color:var(--amber)}
+.s-mt:hover{color:var(--amber)}.s-mt:focus-visible{outline:1px dashed var(--amber);outline-offset:4px}
 
 /* LINK: 배너 */
 .s-ban h4{margin:0 0 12px;font:700 10px "Courier Prime",monospace;letter-spacing:.3em;color:#8f857b}
@@ -291,6 +300,9 @@
 }
 
 #hud .clk i{font-style:normal}#hud .ddl{display:flex;align-items:center;gap:10px}
+/* PC 오른쪽 위: 소리 파형과 REKINDLE */
+#tr{position:absolute;z-index:3;top:calc(clamp(16px,3vw,30px) - 3px);right:clamp(18px,4vw,44px);height:36px;display:flex;align-items:center;gap:18px}
+#tr #relight{position:relative;top:auto;left:auto;right:auto;min-height:0;padding:8px 0}#tr #player{padding:6px 2px}
 /* 폰: 왼쪽 위에 디데이와 소리 파형, 그 아래 REKINDLE. 오른쪽 위는 날짜와 시간 두 줄 */
 @media (max-width:700px){
  #hud{font-size:12px;line-height:24px;letter-spacing:.14em}

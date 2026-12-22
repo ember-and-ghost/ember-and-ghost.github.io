@@ -57,7 +57,7 @@
   const count = k => k === 'banner' ? (D.banners || []).length : k === 'widget' ? (C.widgets || []).length : k === 'profile' ? '' : (D[k] || []).length;
   function shown(k) {
     if (!VIEWS[k] || k === 'search') return false;
-    if (k === 'cat1' || k === 'cat2') return (D[k] || []).length > 0;
+    if (k === 'cat2') return (D[k] || []).length > 0;
     if (k === 'widget') return (C.widgets || []).length > 0;
     return true;
   }
@@ -76,6 +76,7 @@
     root = el; arg = arg || {}; aboutT.forEach(clearTimeout); aboutT = [];
     if (arg.post != null) return postView(k, arg.post);
     if (k === 'gallery') return galleryView(arg.pg || 0, arg.g);
+    if (k === 'cat1' && !arg.q && !arg.tag) return memoView(arg.pg || 0);
     if (POST[k]) return listView(k, arg.pg || 0, arg.q || '', arg.tag || '');
     if (k === 'timeline') return timelineView();
     if (k === 'profile') return aboutView();
@@ -108,6 +109,17 @@
     draw(pg);
   }
 
+  /* MEMO (cat1): 짧은 글이라 목록 없이 내용을 바로 이어서 보여줘요. 관리 → WRITE 에서 카테고리를 MEMO 로 고르고 쓰면 여기에 쌓여요 */
+  function memoView(pg) {
+    const src = D.cat1 || [], all = src.filter(it => it.pinned).concat(src.filter(it => !it.pinned)), per = C.perPage || 12, pages = Math.max(1, Math.ceil(all.length / per)); pg = Math.max(0, Math.min(pg, pages - 1));
+    const items = all.slice(pg * per, pg * per + per);
+    const el = pane('cat1', items.length ? '<div class="s-memo">' + items.map(it => '<article><button class="s-mt" data-id="' + esc(it.id) + '">' + esc(label(it)) + (it.locked ? '<em>LOCKED</em>' : '') + '</button><div class="s-post"></div></article>').join('') + '</div>' + pager(pg, pages) : empty('BLANK', '아직 남긴 메모가 없어요.'), n2(src.length) + ' MEMOS');
+    const boxes = el.querySelectorAll('.s-memo .s-post');
+    items.forEach((it, i) => { if (it.locked) return; fetchPost('cat1', it.id).then(html => { if (lockedOf(html)) return; boxes[i].innerHTML = html; runScripts(boxes[i]); zoomable(boxes[i]); }, () => { boxes[i].innerHTML = empty('LOST SIGNAL', '메모를 찾지 못했어요.'); }); });
+    el.querySelectorAll('[data-id]').forEach(b => { b.onclick = () => open('cat1', { post: b.dataset.id }); });
+    el.querySelectorAll('[data-pg]').forEach(b => { b.onclick = () => { memoView(+b.dataset.pg); root.scrollTop = 0; }; });
+  }
+
   /* 전체 찾기: 글·사진의 제목과 태그 */
   function searchView(q) {
     const el = pane('search', '<div class="s-bar"><input type="search" class="s-q" placeholder="제목이나 태그로 찾기" aria-label="전체에서 찾기" value="' + esc(q) + '"></div><div class="s-res"></div>', 'ALL CHANNELS');
@@ -127,7 +139,7 @@
   }
 
   /* 가로세로 비율(ratio)대로 자리를 잡아요. 데이터에 ratio 가 없으면 그림이 뜰 때 맞춰요 */
-  const rat = it => ' style="--r:' + (+it.ratio || 1) + '"' + (+it.ratio ? '' : ' data-fit');
+  const rat = it => ' style="--r:' + (+it.ratio || 1) + (it.phoneFirst ? ';--o:-1' : '') + '"' + (+it.ratio ? '' : ' data-fit');
   const fit = el => el.querySelectorAll('[data-fit] img').forEach(im => { const f = () => { if (im.naturalWidth) im.closest('[data-fit]').style.setProperty('--r', (im.naturalWidth / im.naturalHeight).toFixed(3)); }; im.complete ? f() : im.addEventListener('load', f); });
 
   /* IMAGE: 사진 (config.js 의 gallery·galleryGroups). 자르지 않고 줄마다 높이를 맞춰요 */
@@ -274,7 +286,9 @@
   function buildHome() {
     const info = $('info');
     /* ARCHIVE: 라이터 버튼과 목차 글자. 켜지고 타는 움직임은 index.html 의 '아카이브' 자리에 있어요 */
-    $('ltw').innerHTML = [...KEYS, 'search'].map((k, i) => { const c = k === 'search' ? 0 : +count(k); return '<li' + (k === 'search' ? ' class="q"' : i === Math.ceil(KEYS.length / 2) - 1 ? ' class="mid"' : '') + ' style="--i:' + i + '"><button type="button" data-open="' + k + '">' + esc(cap(title(k))) + (c ? '<sup>' + c + '</sup>' : '') + '</button></li>'; }).join('');
+    /* 폰 기록 화면에선 라이터 양옆에 같은 수로 나뉘어요. 홀수면 맨 앞 것(About)이 Search 옆 위로 가요 */
+    const odd = KEYS.length % 2, half = (KEYS.length - odd) / 2;
+    $('ltw').innerHTML = [...KEYS, 'search'].map((k, i) => { const c = k === 'search' ? 0 : +count(k); return '<li' + (k === 'search' ? ' class="q"' : odd && !i ? ' class="q t"' : i === half + odd - 1 ? ' class="mid"' : '') + ' style="--i:' + i + '"><button type="button" data-open="' + k + '">' + esc(cap(title(k))) + (c ? '<sup>' + c + '</sup>' : '') + '</button></li>'; }).join('');
     const wrap = document.createElement('div'); wrap.id = 'archw';
     const a = document.createElement('button'); a.id = 'arch'; a.type = 'button'; a.setAttribute('aria-label', '아카이브 라이터 켜기'); a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-controls', 'ltw');
     a.innerHTML = '<i class="slot"></i><span><b>ARCHIVE</b><small>' + n2(KEYS.length) + ' FILES</small></span>';
@@ -287,8 +301,9 @@
     hud.innerHTML = '<div class="row"><div class="ddl"><span class="dd"><b></b> · ' + esc(dd[2] || n2(dd[0]) + '.' + n2(dd[1])) + '</span></div><span class="clk"></span></div>';
     (C.widgets || []).filter(w => w.home).forEach(w => { const d = document.createElement('div'); d.className = 'w'; d.innerHTML = w.html || ''; hud.appendChild(d); runScripts(d); });
     info.appendChild(hud);
-    /* 폰에서는 소리 파형(#player)이 디데이 옆으로 가요 */
-    const phone = matchMedia('(max-width:700px)'), seat = () => { phone.matches ? hud.querySelector('.ddl').append($('player')) : $('dock').prepend($('player')); if (RX.slot) RX.slot(); };
+    /* 소리 파형(#player): PC 는 오른쪽 위 REKINDLE 왼쪽, 폰은 디데이 옆 */
+    const tr = document.createElement('div'); tr.id = 'tr'; info.appendChild(tr);
+    const phone = matchMedia('(max-width:700px)'), seat = () => { if (phone.matches) { hud.querySelector('.ddl').append($('player')); info.appendChild($('relight')); } else tr.append($('player'), $('relight')); if (RX.slot) RX.slot(); };
     seat(); phone.addEventListener('change', seat);
     const tick = () => {
       const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), t = new Date(now.getFullYear(), dd[0] - 1, dd[1]);

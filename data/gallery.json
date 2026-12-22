@@ -9,15 +9,16 @@
   {
     "id": "image-04",
     "thumbLabel": "IMAGE 04",
-    "thumb": "img/duo-school.webp",
-    "ratio": 0.731,
-    "group": "A"
+    "thumb": "img/pair.jpg",
+    "ratio": 1.5,
+    "group": "A",
+    "phoneFirst": true
   },
   {
     "id": "image-03",
     "thumbLabel": "IMAGE 03",
-    "thumb": "img/pair.jpg",
-    "ratio": 1.5,
+    "thumb": "img/duo-school.webp",
+    "ratio": 0.731,
     "group": "A"
   },
   {
