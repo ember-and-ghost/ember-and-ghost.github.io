@@ -1,5 +1,21 @@
 [
   {
+    "id": "image-07",
+    "thumbLabel": "IMAGE 07",
+    "thumb": "img/duo-ruins.webp",
+    "ratio": 0.864,
+    "group": "A",
+    "phoneFirst": true
+  },
+  {
+    "id": "image-06",
+    "thumbLabel": "IMAGE 06",
+    "thumb": "img/eve-ruins.webp",
+    "ratio": 1.462,
+    "group": "A",
+    "phoneFirst": true
+  },
+  {
     "id": "image-05",
     "thumbLabel": "IMAGE 05",
     "thumb": "img/duo-lighter.webp",

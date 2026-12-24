@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Imbue:opsz,wght@10..100,300..500&family=Noto+Serif+KR:wght@300;500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=1223a">
+<link rel="stylesheet" href="site.css?v=1224a">
 <style>
 :root{color-scheme:dark;--bg:#050403;--ink:#efe6dc;--dim:#8f857b;--amber:#ffb455;--ghost:#cfe0ff;--zero:#b98cff}
 *{box-sizing:border-box;min-width:0}
@@ -1607,8 +1607,8 @@ function burnWord(btn) {
 const arcMark = k => ltw.querySelectorAll('button').forEach(b => { const on = b.dataset.open === k; b.classList.toggle('cur', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 const homeInert = on => [...info.children].forEach(e => { if (e !== zip && e !== pg && e.id !== 'rx' && e.id !== 'scrim') e.inert = on; });
 function openArc(k, arg) {
-  const was = arcOn(), direct = arg && arg.fromRoute, btn = ltw.querySelector(`[data-open="${k}"]`), byWord = !direct && !(arg && Object.keys(arg).length) && btn && zs === 'on' && !reduce;
-  if (was && btn && btn.classList.contains('cur') && !direct && !(arg && Object.keys(arg).length)) return;
+  const was = arcOn(), direct = arg && arg.fromRoute, btn = ltw.querySelector(`[data-open="${k}"]`), byWord = !direct && !(arg && Object.keys(arg).length) && btn && !btn.classList.contains('cur') && zs === 'on' && !reduce;
+  if (was && btn && btn.classList.contains('cur') && !direct && !(arg && Object.keys(arg).length) && !pgb.querySelector('.s-back')) return;   // 글을 보는 중이면(← 버튼) 목록으로 돌아가요
   if (info.classList.contains('open')) { info.classList.remove('open'); rx.setAttribute('aria-hidden', 'true'); clearRadio(); }
   if (zs === 'off') zs = 'rest'; if (zs === 'rest') zipOn(true);
   if (SITE && !direct) SITE.onOpen(k, arg);
