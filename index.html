@@ -308,10 +308,31 @@ button,[role=button]{touch-action:manipulation}
 .k-fold{max-width:640px;margin:0 auto}
 .k-file summary::-webkit-details-marker{display:none}
 .k-file summary:focus-visible{outline:1px dashed #ffffff8c;outline-offset:4px}
-/* 번즈 접은글 안: 공개 예정 */
-.k-soon{display:grid;place-content:center;justify-items:center;gap:16px;min-height:clamp(220px,38vh,320px);padding:40px 28px;text-align:center;color:#efe6dc}
-.k-soon b{font:400 clamp(30px,8vw,40px)/1.2 "Noto Serif KR",serif;text-shadow:0 0 26px var(--g)}
-.k-soon span{padding-left:.4em;font:700 12px "Courier Prime",monospace;letter-spacing:.4em;color:var(--c)}
+/* 번즈 카드에만 있는 것: 얼굴 옆 + 표시(대사), 부드럽게 펼쳐지는 칸, 비밀설정 속 말풍선 */
+.k-zero .aq-wrap{position:absolute;top:0;left:0;right:0;aspect-ratio:1/1;z-index:5;pointer-events:none}
+.k-zero .aq-mark{position:absolute;padding:6px;cursor:default;pointer-events:auto;outline:0}
+.k-zero .aq-tr{top:24%;right:22%}.k-zero .aq-bl{top:50%;left:18%}
+.k-zero .aq-mark::before{content:"";position:absolute;inset:-12px}
+.k-zero .aq-plus{position:relative;display:block;width:9px;height:9px;transition:transform .2s ease}
+.k-zero .aq-plus span{position:absolute;background:#c8261e}
+.k-zero .aq-plus span:first-child{left:0;right:0;top:50%;height:1px;margin-top:-.5px}
+.k-zero .aq-plus span:last-child{top:0;bottom:0;left:50%;width:1px;margin-left:-.5px}
+.k-zero .aq-mark:is(:hover,:focus) .aq-plus{transform:rotate(90deg)}
+.k-zero :is(.aq-bubble,.tz-bubble){position:absolute;width:max-content;max-width:200px;padding:7px 10px;background:#000;border:1px solid #ffffff38;font-style:normal;font-size:11px;line-height:1.55;letter-spacing:0;text-align:left;color:#fff;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none;z-index:5}
+.k-zero .aq-bubble{top:26px}.k-zero .aq-tr .aq-bubble{right:2px}.k-zero .aq-bl .aq-bubble{left:2px}
+.k-zero .tz-tip{position:relative;cursor:default;border-bottom:1px dotted #ffffff4d;outline:0}
+.k-zero .tz-bubble{left:0;bottom:calc(100% + 8px);max-width:220px;transform:translateY(4px)}
+.k-zero :is(.aq-mark:hover .aq-bubble,.aq-mark:focus .aq-bubble,.tz-tip:hover .tz-bubble,.tz-tip:focus .tz-bubble){opacity:1;visibility:visible;transform:none}
+.k-zero .aq-line{display:block;font-weight:600}.k-zero .aq-trans{display:block;margin-top:2px;font-size:10px;color:#ffffff80}
+.k-zero .sm{interpolate-size:allow-keywords}
+.k-zero .sm::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .45s cubic-bezier(.4,0,.2,1),opacity .35s ease,content-visibility .45s allow-discrete}
+.k-zero .sm[open]::details-content{block-size:auto;opacity:1}
+.k-zero .fc::details-content{opacity:0;transition:opacity .35s ease,content-visibility .35s allow-discrete}
+.k-zero .fc[open]::details-content{opacity:1}
+/* 글자 정렬, 좁은 화면에선 인물 카드 세 칸씩 */
+.k-zero summary,.k-zero .k-ww{text-align:left}
+@container(max-width:430px){.k-zero .k-ww{grid-template-columns:repeat(3,minmax(0,1fr))!important}.k-zero .k-wl{display:none}}
+@media (prefers-reduced-motion:reduce){.k-zero details::details-content{transition:none}}
 </style>
 
 <!-- ▼▼▼ PAIR 페어 소개: 잠겨 있어요. 내용은 lock/pair.js 안에 암호로 들어 있고, 여기는 비밀번호 칸만 있어요 ▼▼▼ -->
@@ -339,9 +360,432 @@ button,[role=button]{touch-action:manipulation}
 <!-- ▼▼▼ BURNS 번즈 소개 ▼▼▼ -->
 <template id="t-burns">
 <div class="k-file k-zero">
-<!-- 12월 24일에 공개: 아래 k-soon 자리를 번즈 인물 파일 html 로 바꾸면 돼요 -->
 <div class="k-fold">
-<div class="k-soon"><b>12.24</b><span>COMING SOON</span></div>
+<!-- 원판 노래 주소는 아래 class="k-disc" 두 곳의 href 예요 (12, Naughty list). 인물 카드 그림은 img/ww/ 안에 번호대로 있어요 (a 앞면, b 누른 뒤) -->
+<article><div style="position:relative;box-sizing:border-box;width:100%;max-width:640px;margin:0 auto;background:#000;color:#fff;font-family:Pretendard,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans KR&quot;,&quot;Malgun Gothic&quot;,sans-serif;font-size:13.5px;line-height:1.8;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;text-size-adjust:100%;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px 24px;padding:22px 28px 18px;font-size:10.5px;line-height:1.45;letter-spacing:0.08em;color:rgba(255,255,255,0.55)">
+<div style="display:flex;gap:10px 24px;flex-wrap:wrap">
+<span>AFTERMESS<br>PERSONNEL FILE</span>
+<span>FLD // 20_∞</span>
+</div>
+<div style="display:flex;gap:10px 24px;flex-wrap:wrap">
+<span>Clearance =<br>Zero</span>
+<span>Burns<br>Rowe</span>
+</div>
+</div>
+<div style="position:relative;width:100%;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding-top:110px;background:#000">
+<div style="position:absolute;top:0;left:0;right:0;aspect-ratio:1 / 1;background-image:url(img/burns-side.webp),radial-gradient(at 50% 38%,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.03) 45%,transparent 72%);background-size:cover,100% 100%;background-position:center top,center center;background-repeat:no-repeat"></div>
+<div style="position:absolute;top:0;left:0;right:0;aspect-ratio:1 / 1;background:linear-gradient(rgba(0,0,0,0.5) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 52%,rgba(0,0,0,0.82) 82%,#000 100%)"></div>
+<div style="position:absolute;top:18px;left:28px;font-size:10.5px;line-height:1.5;letter-spacing:0.08em;color:rgba(255,255,255,0.7)">
+<span style="display:block;font-size:20px;line-height:1;font-weight:200;margin-bottom:10px">↘</span>
+<span style="display:block">SUBJECT FILE</span>
+<span style="display:block;padding-left:14px">SUBJECT FILE</span>
+</div>
+<div style="position:absolute;top:20px;right:28px;width:13px;height:40px;background:#c8261e;clip-path:polygon(50% 0,58% 30%,100% 36%,58% 42%,50% 100%,42% 42%,0 36%,42% 30%)"></div>
+<div class="aq-wrap">
+<div class="aq-mark aq-tr" tabindex="0">
+<span class="aq-plus"><span></span><span></span></span>
+<div class="aq-bubble">
+<span class="aq-line">"What's easier, being the best or being the worst?"</span>
+<span class="aq-trans">최고가 되는 게 쉽다고 생각해, 최악이 되는 게 쉽다고 생각해?</span>
+</div>
+</div>
+<div class="aq-mark aq-bl" tabindex="0">
+<span class="aq-plus"><span></span><span></span></span>
+<div class="aq-bubble">
+<span class="aq-line">"See, it's really just a matter of convenience."</span>
+<span class="aq-trans">요는, 정말로 편의성의 문제에 불과하다는 거야.</span>
+</div>
+</div>
+</div>
+<div style="position:relative;padding:0 28px 1px">
+<span style="display:block;font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.55);margin-bottom:10px">serial no. 2080&nbsp;&nbsp;&nbsp;011</span>
+<span style="display:block;font-size:clamp(40px,13vw,52px);font-weight:800;line-height:0.9;letter-spacing:-0.05em">0</span>
+<span style="display:block;width:28px;height:2px;background:#c8261e;margin:18px 0 12px"></span>
+<span style="display:block;font-size:14px;font-weight:300;line-height:1.75;color:rgba(255,255,255,0.85)">
+<span style="display:block;margin-bottom:10px;font-weight:500;color:#fff"><i style="font-weight:600;border-bottom:1px solid #c8261e;padding-bottom:1px">최악</i>의 리더.</span>
+<span style="display:block;margin-bottom:10px">격의 없고 친절하지만 <span style="color:#fff;font-weight:700">은근히 권위가 느껴지는 타입.</span> <i style="color:rgba(255,255,255,0.6)">간섭도 관찰도 하지 않는다.</i> 사람에게 실망하지 않는 방법은 <i style="font-weight:600;color:#fff">애초에 기대 자체를 걸지 않는 것</i>이다.</span>
+<span style="display:block"><span style="color:#fff;font-weight:500">영웅심리와 치기 어린 열의에는 다분히 냉소적이다.</span> 의무나 사명이나 고결함에는 정말로 관심이 없고, <span style="color:#fff;font-weight:700">할 수 있는 일을 할 뿐이다.</span> <i style="color:rgba(255,255,255,0.6)">그것을 선량함으로 포장하려는 사람과는 단초부터 맞지 않는다.</i></span>
+</span>
+</div>
+</div>
+<div style="padding:64px 28px 0">
+<div style="display:flex;flex-wrap:wrap-reverse;align-items:stretch;row-gap:8px">
+<div style="position:relative;z-index:1;flex:1 1 300px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-top:14px;margin-bottom:20px">
+<span style="font-size:30px;font-weight:700;line-height:1;letter-spacing:-0.04em">Profile</span>
+<span style="font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.5)">프로필</span>
+</div>
+<div style="color:rgba(255,255,255,0.82)">
+<div style="margin-bottom:16px">W.W의 총지휘관이자 정보공작대 소속의 커맨더. 2063년 W.W를 설립했다. 평소에는 작전에 직접 투입되지 않으나, 이따금 예외 또한 존재하는 법이다. 날붙이보다는 화기 사용에 뛰어나다.
+</div>
+<div style="margin-bottom:16px">71년부터 영국 소재의 고아원에 정기적으로 후원을 지속하고 있다. 대외 활동이나 언론과는 거리를 두는 편이고 과시에는 뜻이 없다.
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-top:14px;margin:56px 0 22px">
+<span style="font-size:30px;font-weight:700;line-height:1;letter-spacing:-0.04em">Affiliation</span>
+<span style="font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.5)">소속 및 계급</span>
+</div>
+<div style="margin-bottom:22px">
+<div style="display:flex;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.14)"><span style="flex:0 0 52px;font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.5)">기관</span><span style="flex:1 1 auto;min-width:0;font-weight:600">WORLD'S WORST</span></div>
+<div style="display:flex;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.14)"><span style="flex:0 0 52px;font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.5)">소속</span><span style="flex:1 1 auto;min-width:0;font-weight:600">정보공작대</span></div>
+<div style="display:flex;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.14)"><span style="flex:0 0 52px;font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.5)">직무</span><span style="flex:1 1 auto;min-width:0;font-weight:600">Commander</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-top:14px;margin:56px 0 22px">
+<span style="font-size:30px;font-weight:700;line-height:1;letter-spacing:-0.04em">Record</span>
+<span style="font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.5)">이력 · ETC</span>
+</div>
+<div style="color:rgba(255,255,255,0.82);padding-bottom:8px">
+<div style="margin-bottom:8px">12월 24일생. RH+B형. 가족은 없다.</div>
+<div style="margin-bottom:8px">흡연자. 음주는 적당히 즐기는 편. W.W 기지에 거주하나 바빠서 오래 체류하지는 못한다.
+</div>
+</div>
+</div>
+<div style="position:relative;z-index:0;flex:1 1 240px;margin:-24px -48px 0px -60px;min-height:clamp(420px,120vw,700px);pointer-events:none">
+<div style="position:absolute;top:0px;left:0px;right:0px;height:clamp(420px,120vw,700px)">
+<div style="position:absolute;inset:0;background-image:url(img/burns-stand.webp);background-size:contain;background-position:right top;background-repeat:no-repeat"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(to right,#000 0%,rgba(0,0,0,0.55) 30%,rgba(0,0,0,0) 62%),linear-gradient(to top,#000 0%,rgba(0,0,0,0) 18%)"></div>
+<div style="position:absolute;top:22%;right:8%;display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid rgba(255,255,255,0.4);background:rgba(0,0,0,0.6);font-size:9.5px;line-height:1.3;letter-spacing:0.06em;white-space:nowrap">
+<span style="color:rgba(255,255,255,0.5)">HEIGHT</span><span style="font-weight:600">188cm</span>
+</div>
+<div style="position:absolute;top:53%;right:40%;display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid rgba(255,255,255,0.4);background:rgba(0,0,0,0.6);font-size:9.5px;line-height:1.3;letter-spacing:0.06em;white-space:nowrap">
+<span style="flex:0 0 auto;width:5px;height:5px;background:#c8261e"></span><span style="color:rgba(255,255,255,0.5)">NATION</span><span style="font-weight:600">싱가포르인</span>
+</div>
+<div style="position:absolute;top:79%;right:12%;display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid rgba(255,255,255,0.4);background:rgba(0,0,0,0.6);font-size:9.5px;line-height:1.3;letter-spacing:0.06em;white-space:nowrap">
+<span style="color:rgba(255,255,255,0.5)">Age</span><span style="font-weight:600">38</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style="padding:72px 28px 0">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-top:14px;margin-bottom:24px">
+<span style="font-size:30px;font-weight:700;line-height:1;letter-spacing:-0.04em">Prologue</span>
+<span style="font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.5)">도입부 · 원판을 누르면 테마곡 재생</span>
+</div>
+<details class="sm" style="border-bottom:1px solid rgba(255,255,255,0.14)">
+<summary style="display:flex;align-items:center;gap:clamp(12px,4vw,18px);padding:18px 0px;list-style:none;cursor:pointer">
+<a target="_blank" rel="noopener noreferrer" href="https://youtu.be/GjTTB6yII4o" class="k-disc" style="position:relative;flex:0 0 auto;width:clamp(64px,20vw,88px);height:clamp(64px,20vw,88px);border-radius:50%;display:block;background:conic-gradient(from 20deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,0.14) 30deg,rgba(255,255,255,0) 60deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,0.14) 210deg,rgba(255,255,255,0) 240deg),repeating-radial-gradient(circle,rgba(255,255,255,0.09) 0px,rgba(255,255,255,0.09) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 3px),#000;box-shadow:rgba(255,255,255,0.28) 0px 0px 0px 1px inset;mask:radial-gradient(circle,transparent 0px,transparent 4px,#000 4.5px)" aria-label="Short Change Hero 듣기 (유튜브, 새 탭)">
+<span style="position:absolute;left:50%;top:50%;width:39%;height:39%;transform:translate(-50%,-50%);border-radius:50%;background:#c8261e"></span>
+</a>
+<span style="flex:1 1 0%;min-width:0">
+<span style="display:block;font-size:10.5px;line-height:1.5;letter-spacing:0.08em;color:rgba(255,255,255,0.5);margin-bottom:4px">This ain't no place for no hero</span>
+<span style="display:block;font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-0.03em">12</span>
+<span style="display:block;font-size:11px;line-height:1.5;letter-spacing:0.04em;color:rgba(255,255,255,0.5);margin-top:4px">♪ Short Change Hero — The Heavy</span>
+</span>
+<span style="flex:0 0 auto;width:26px;height:26px;box-sizing:border-box;border:1px solid rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center"><span style="position:relative;width:10px;height:10px"><span style="position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-0.5px;background:#fff"></span><span style="position:absolute;top:0;bottom:0;left:50%;width:1px;margin-left:-0.5px;background:#c8261e"></span></span></span>
+</summary>
+<div style="padding:4px 0px 26px clamp(0px,38% - 116px,106px);color:rgba(255,255,255,0.82)">
+<div style="margin-bottom:8px">2080년 12월 24일, W.W 전술작전실. 당신은 W.W의 12번째 오퍼레이터로 지원했고, 방금 막 0과의 면접이 종료되었다. 0은 기지의 문을 열며 말한다.
+</div>
+<div style="margin-bottom:16px"><i style="font-weight:600;color:#fff">"세계 최악이 된 걸 환영해."</i></div>
+</div>
+</details>
+<details class="sm" style="border-bottom:1px solid rgba(255,255,255,0.14)">
+<summary style="display:flex;align-items:center;gap:clamp(12px,4vw,18px);padding:18px 0px;list-style:none;cursor:pointer">
+<a target="_blank" rel="noopener noreferrer" href="https://youtu.be/VqzVyWwKx8U" class="k-disc" style="position:relative;flex:0 0 auto;width:clamp(64px,20vw,88px);height:clamp(64px,20vw,88px);border-radius:50%;display:block;background:conic-gradient(from 20deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,0.14) 30deg,rgba(255,255,255,0) 60deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,0.14) 210deg,rgba(255,255,255,0) 240deg),repeating-radial-gradient(circle,rgba(255,255,255,0.09) 0px,rgba(255,255,255,0.09) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 3px),#000;box-shadow:rgba(255,255,255,0.28) 0px 0px 0px 1px inset;mask:radial-gradient(circle,transparent 0px,transparent 4px,#000 4.5px)" aria-label="Daydream In Blue 듣기 (유튜브, 새 탭)">
+<span style="position:absolute;left:50%;top:50%;width:39%;height:39%;transform:translate(-50%,-50%);border-radius:50%;background:#fff"></span>
+</a>
+<span style="flex:1 1 0%;min-width:0">
+<span style="display:block;font-size:10.5px;line-height:1.5;letter-spacing:0.08em;color:rgba(255,255,255,0.5);margin-bottom:4px">for a couple of hours such a beautiful day</span>
+<span style="display:block;font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-0.03em">Naughty list</span>
+<span style="display:block;font-size:11px;line-height:1.5;letter-spacing:0.04em;color:rgba(255,255,255,0.5);margin-top:4px">♪ Daydream In Blue — I Monster</span>
+</span>
+<span style="flex:0 0 auto;width:26px;height:26px;box-sizing:border-box;border:1px solid rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center"><span style="position:relative;width:10px;height:10px"><span style="position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-0.5px;background:#fff"></span><span style="position:absolute;top:0;bottom:0;left:50%;width:1px;margin-left:-0.5px;background:#c8261e"></span></span></span>
+</summary>
+<div style="padding:4px 0px 26px clamp(0px,38% - 116px,106px);color:rgba(255,255,255,0.82)">
+<div style="margin-bottom:8px">2080년 12월 24일 밤, 싱가포르 에스플러네이드 근처 뒷골목. 조용한 총성 몇 번이 울리고, 당신은 삽시간에 0에게 끌어당겨진다. 암살자들에게서 몸을 감추며 그가 말한다.
+</div>
+<div style="margin-bottom:16px"><i style="font-weight:600;color:#fff">"실례. 올해 꽤 말썽을 피웠더니 그만⋯⋯."</i></div>
+</div>
+</details>
+</div>
+<div style="padding:72px 28px 0">
+<details class="sm">
+<summary style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:14px 0 22px;list-style:none;cursor:pointer">
+<span style="display:block">
+<span style="display:block;font-size:30px;font-weight:700;line-height:1;letter-spacing:-0.04em">Personnel</span>
+<span style="display:block;font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.5);margin-top:10px">주요 인물 · 12 · 칸을 누르면 정보 열람</span>
+</span>
+<span style="display:flex;align-items:center;gap:12px">
+<span style="font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.6)" class="k-wl">열기 / 닫기</span>
+<span style="width:30px;height:30px;box-sizing:border-box;border:1px solid rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center"><span style="position:relative;width:12px;height:12px"><span style="position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-0.5px;background:#fff"></span><span style="position:absolute;top:0;bottom:0;left:50%;width:1px;margin-left:-0.5px;background:#c8261e"></span></span></span>
+</span>
+</summary>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-bottom:10px" class="k-ww">
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer;overflow:hidden">
+<span style="position:absolute;inset:0;background:url(img/ww/00a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.62) 18%,rgba(0,0,0,0.16) 42%,rgba(0,0,0,0) 62%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em;text-shadow:rgba(0,0,0,0.85) 0px 1px 3px">ZERO</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85);text-shadow:rgba(0,0,0,0.85) 0px 1px 3px">Male · 188cm · SGP</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62);text-shadow:rgba(0,0,0,0.85) 0px 1px 3px">Commander</span>
+</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+<span style="position:absolute;inset:0;background:url(img/ww/00b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.5) 0%,rgba(0,0,0,0) 30%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff;text-shadow:rgba(0,0,0,0.85) 0px 1px 3px">00</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer;overflow:hidden">
+<span style="position:absolute;inset:0;background:url(img/ww/01a.webp) center center / cover no-repeat,rgb(17,17,17);transform:scale(1.14);transform-origin:center center"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">01</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+<span style="position:absolute;inset:0;background:url(img/ww/01b.webp) center center / cover no-repeat,rgb(26,26,26);transform:scale(1.14);transform-origin:center center"></span>          <span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">ONE</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 194cm · CZE</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">Anchor</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/02a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">02</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/02b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">TWO</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 178cm · USA</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">EWAR Tech</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/03a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">03</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/03b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">THREE</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Female · 181cm · GRC</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">Rifleman</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/04a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">04</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/04b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">FOUR</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 183cm · DEU</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">AWPer</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/05a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">05</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/05b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">FIVE</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 181cm · JPN</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">Supporter</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/06a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">06</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/06b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">SIX</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 179cm · CHE</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">Medic</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/07a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">07</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/07b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">SEVEN</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 189cm · HKG</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">Entry-Fragger</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/08a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">08</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/08b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">EIGHT</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 180cm · XAU</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">Breacher</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/09a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">09</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/09b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">NINE</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 186cm · KOR</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">Lurker</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/10a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">10</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/10b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">TEN</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 188cm · ITA</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">Specialist</span>
+</span>
+</div>
+</details>
+<details class="fc" style="position:relative;aspect-ratio:832 / 1024;background:rgb(17,17,17)">
+<summary style="position:absolute;inset:0;display:block;list-style:none;cursor:pointer">
+<span style="position:absolute;inset:0;background:url(img/ww/11a.webp) center center / cover no-repeat,rgb(17,17,17)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 35%)"></span>
+<span style="position:absolute;top:8px;left:8px;font-size:clamp(13px,3.6vw,18px);font-weight:800;line-height:1;letter-spacing:-0.02em;color:#fff">11</span>
+</summary>
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;inset:0;background:url(img/ww/11b.webp) center center / cover no-repeat,rgb(26,26,26)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.94) 0%,rgba(0,0,0,0.78) 38%,rgba(0,0,0,0.35) 66%,rgba(0,0,0,0) 88%)"></span>
+<span style="position:absolute;inset:8px;display:flex;flex-direction:column;justify-content:flex-end">
+<span style="flex:0 0 auto;display:block;font-size:clamp(11px,3vw,14px);font-weight:800;line-height:1.1;letter-spacing:-0.04em">ELEVEN</span>
+<span style="flex:0 0 auto;display:block;width:14px;height:2px;background:#c8261e;margin:5px 0"></span>
+<span style="flex:0 0 auto;display:block;font-size:clamp(8px,2.2vw,9.5px);line-height:1.4;letter-spacing:0.02em;color:rgba(255,255,255,0.85)">Male · 189cm · GBR</span>
+<span style="flex:0 1 auto;min-height:0px;overflow:hidden;display:block;margin-top:4px;font-size:clamp(8px,2.1vw,9.5px);line-height:1.5;color:rgba(255,255,255,0.62)">Scout</span>
+</span>
+</div>
+</details>
+</div>
+</details>
+</div>
+<div style="padding:72px 28px 0"><details class="sm">
+<summary style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:14px 0 22px;list-style:none;cursor:pointer">
+<span style="display:block">
+<span style="display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:30px;font-weight:700;line-height:1;letter-spacing:-0.04em">Secret<span style="font-size:9.5px;font-weight:600;letter-spacing:0.12em;line-height:1;padding:4px 6px;background:#c8261e;color:#fff">CLASSIFIED</span></span>
+<span style="display:block;font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.5);margin-top:10px">캐릭터 비밀 설정 스포일러</span>
+</span>
+<span style="display:flex;align-items:center;gap:12px">
+<span style="font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.6)">열람 / 닫기</span>
+<span style="flex:0 0 auto;width:30px;height:30px;box-sizing:border-box;border:1px solid rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center"><span style="position:relative;width:12px;height:12px"><span style="position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-0.5px;background:#fff"></span><span style="position:absolute;top:0;bottom:0;left:50%;width:1px;margin-left:-0.5px;background:#c8261e"></span></span></span>
+</span>
+</summary>
+<div style="font-size:11px;line-height:1.75;letter-spacing:0.04em;color:rgba(255,255,255,0.5);padding:0 0 18px;margin-bottom:18px">전쟁은 어린아이의 얼굴을 하고 있다. 잠시 눈을 뗀 사이 엄청난 규모의 사고를 내거니와, 종종 선물 같은 결과를 가져다 주기도 하지만 결국 자라는 동안에는 손실이 더 크다. 그 모종의 진리를 깨달은 뒤에는 내도록 양육의 굴레다. 시체를 몰고 핏물을 받는다. 우는 아이의 입 안에 사탕을 넣듯. 계절별로 장난감을 바꿔 쥐여주듯. 언젠가의 선물 같은 순간을 기대하며.
+</div>
+<div style="color:rgba(255,255,255,0.82)">
+<div style="margin:0 0 20px">
+<img width="1216" height="384" alt="번즈의 눈" src="img/burns-eyes.webp" style="display:block;width:100%;height:auto">
+</div>
+<div style="margin-bottom:8px"><span style="color:#fff">싱가포르 외교부</span> 소속 외교관이었던 부친의 영향으로 <span style="color:#fff">싱가포르—런던—제네바</span>를 오가며 유년을 지냈다. 권세 있는 집안과 유복한 환경을 타고났으나 <span style="color:rgba(255,255,255,0.6)">삶은 좌초되는 법이다.</span></div>
+<div style="margin-bottom:8px">열넷, 런던에서의 비공개 회담 중 <span style="font-weight:700;color:#fff">부친이 피격당해 사망.</span> 당시 호텔에 머무르던 소년 또한 <span style="color:#fff">암살 위협</span>에 시달리며 도망친다. 몇 날 며칠을 정처없이 떠돌던 끝에, <span style="color:#fff">56년의 여름.</span> 런던 뒷골목의 빈민가에서 소년은 <span style="font-weight:700;color:#fff">또래의 빈민 두 명</span>을 만난다.</div>
+<div style="margin-bottom:8px">금품 몇 개를 넘겨주는 대가로 <span style="color:#fff">아지트</span>에서 지내는 것을 허락받았다.</div>
+<div style="border-left:2px solid #c8261e;padding-left:14px;margin:18px 0 20px">
+<div style="color:rgba(255,255,255,0.72);margin-bottom:4px">대책 없는 게 하나,</div>
+<div style="color:rgba(255,255,255,0.72)"><span class="tz-tip" tabindex="0">피곤해 보이는 게 하나.<span class="tz-bubble"><span style="display:block;font-weight:600">This journey never ends⋯⋯.</span><span style="display:block;margin-top:2px;font-size:10px;color:rgba(255,255,255,0.5)">이 여정엔 끝이 없군⋯⋯.</span></span></span></div>
+</div>
+<div style="margin-bottom:8px"><span style="font-weight:700;color:#fff">3주간의 아지트 생활</span>을 끝으로 사절에게 복귀해 간신히 싱가포르로 귀국. 부친의 사망으로 인해 집안은 <span style="color:#fff">거의 실각한 채</span>였고, 오랜 시간 숨죽여 지냈다. 이후 <span style="color:#fff">60년도</span>에 어머니가 병사하자 그제야 유산을 활용해 <span style="font-weight:700;color:#fff">법인을 세워 사업을 시작한다.</span></div>
+<div style="margin-bottom:8px"><span style="color:#fff">2063년</span>, 분쟁 중개를 위해 <span style="color:#fff">발칸반도 데드존</span>으로 발을 디뎠으나 의뢰인은 사망했고 본인은 건물에 고립되었다. 그 곳에서 <span style="font-weight:700;color:#fff">아지트에 살던 꼬마들과 재회</span>한 것은 순전히 우연이었겠으나 <span style="color:#fff">그는 아직도 그 시간을 선물처럼 여긴다.</span> <span style="color:#fff">72시간의 공동생존</span> 이후 대략 4년간 함께 데드존 일대를 가로지른다.</div>
+<div style="margin-bottom:8px"><span style="color:#fff">2068년 봄</span>, 그는 조직을 <span style="font-weight:700;color:#fff">PMC</span>로 키우겠노라 말했고, <span style="font-weight:700;color:#fff">두 자리를 비워 두겠다</span>고도 했다. 그리고 <span style="color:#fff">2069년</span>에 <span style="color:rgba(255,255,255,0.6)">둘과의 연락은 끊기고 만다.</span></div>
+<div style="margin-bottom:8px"><span style="color:#fff">71년</span>, <span style="font-weight:700;color:#fff">둘 중 하나가 죽었다는 연락</span>을 받았다.</div>
+<details class="sm" style="margin:18px 0 8px;border:1px solid rgba(255,255,255,0.16)">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;list-style:none;cursor:pointer">
+<span style="display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:0.1em;color:rgba(255,255,255,0.6)"><span style="display:inline-block;width:5px;height:5px;background:#c8261e"></span>MAIL<span style="color:rgba(255,255,255,0.35)">· 4</span></span>
+<span style="flex:0 0 auto;width:20px;height:20px;box-sizing:border-box;border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center"><span style="position:relative;width:8px;height:8px"><span style="position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-0.5px;background:#fff"></span><span style="position:absolute;top:0;bottom:0;left:50%;width:1px;margin-left:-0.5px;background:#c8261e"></span></span></span>
+</summary>
+<div style="border-top:1px solid rgba(255,255,255,0.12)">
+<div style="padding:11px 12px;border-bottom:1px solid rgba(255,255,255,0.08)">
+<div style="display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:5px"><span>↗ SENT</span><span>2071</span></div>
+<div style="font-size:13px;font-weight:600;line-height:1.6;color:#fff">"Fine. No. 2's retired, then. No. 1's already taken. If you come now, you'd be 3⋯⋯."</div>
+<div style="font-size:11.5px;color:rgba(255,255,255,0.5)">(그래, 그럼 2번은 처리하지. 1번은 이미 구했어. 지금 오면 3이겠는데⋯⋯.)</div>
+</div>
+<div style="padding:11px 12px;border-bottom:1px solid rgba(255,255,255,0.08)">
+<div style="display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:5px"><span>↗ SENT</span><span>2071</span></div>
+<div style="font-size:13px;font-weight:600;line-height:1.6;color:#fff">"I know you won't come."</div>
+<div style="font-size:11.5px;color:rgba(255,255,255,0.5)">(오지 않을 것 알아.)</div>
+</div>
+<div style="padding:11px 12px;border-bottom:1px solid rgba(255,255,255,0.08);background:rgba(200,38,30,0.06)">
+<div style="display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:5px"><span style="color:#c8261e">↙ RECEIVED</span><span>2078.12.25</span></div>
+<div style="font-size:13px;font-weight:600;line-height:1.6;color:#fff">"What number do I get if I come now? Anything past 50th and I'm out."</div>
+<div style="font-size:11.5px;color:rgba(255,255,255,0.5)">(지금 가면 몇 번이야? 50위 뒤로 밀리면 생각 없어.)</div>
+</div>
+<div style="padding:11px 12px">
+<div style="display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:5px"><span>↗ REPLY</span><span>2078.12.25</span></div>
+<div style="font-size:13px;font-weight:600;line-height:1.6;color:#fff">"Told you, it's not a ranking⋯⋯"<span style="display:inline-block;width:1px;height:13px;margin-left:3px;vertical-align:-2px;background:#c8261e"></span></div>
+<div style="font-size:11.5px;color:rgba(255,255,255,0.5)">(글쎄 서열이 아니라니까⋯⋯)</div>
+</div>
+</div>
+</details>
+<div style="border-top:1px solid rgba(255,255,255,0.14);margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 14px">
+<span style="font-size:13.5px;font-weight:700;letter-spacing:-0.025em;color:#fff">번즈 로우 <span style="font-weight:400;font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.55)">Burns Rowe </span></span>
+<span style="font-size:11px;letter-spacing:0.04em;color:rgba(255,255,255,0.5)">12월 24일생<span style="color:#c8261e;padding:0 7px">·</span>RH+B</span>
+</div>
+<div style="height:14px"></div>
+</div></details></div><div style="padding:22px 28px 32px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:26px">
+<span style="flex:1 1 0%;min-width:0;max-width:240px;height:18px;background:repeating-linear-gradient(90deg,#fff 0,#fff 2px,transparent 2px,transparent 5px,#fff 5px,#fff 6px,transparent 6px,transparent 10px,#fff 10px,#fff 13px,transparent 13px,transparent 15px);opacity:0.6"></span>
+<span style="flex:0 0 auto;font-size:20px;font-weight:200;line-height:1;letter-spacing:0.1em">© ↘</span>
+</div>
+</div></div></article>
 </div>
 </div>
 </template>
