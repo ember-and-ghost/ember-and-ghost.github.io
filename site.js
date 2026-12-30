@@ -220,7 +220,7 @@
     const cp = mine ? [['연결 링크', 'LINK', mine.link], ['배너 이미지 링크', 'IMAGE', mine.img], ['HTML 태그', 'HTML', mine.img ? '<img src="' + mine.img + '" alt="' + (mine.name || '') + '">' : '']].filter(c => c[2]) : [];
     const el = pane('banner', all.length ? '<div class="s-ban">' + (mine ? '<section class="mine">' + card(mine) +
       (cp.length ? '<div class="s-copy">' + cp.map(c => '<button type="button" data-copy="' + esc(c[2]) + '" title="' + esc(c[2]) + '" aria-label="' + esc(c[0]) + ' 복사하기"><span>' + esc(c[0]) + '</span></button>').join('') + '</div>' : '') + '</section>' : '') +
-      (fr.length ? '<section><h4>FRIENDS</h4><div class="s-blist">' + fr.map(b => '<div' + rat(b) + '>' + card(b) + '</div>').join('') + '</div></section>' : '') + '</div>' : empty('STANDBY', '배너는 곧 걸릴 거예요.'), n2(all.length) + ' LINKS');
+      (fr.length ? '<section><h4>FRIENDS</h4><div class="s-blist">' + fr.map(b => '<div' + rat(b) + (+b.ratio ? ' data-fit' : '') + '>' + card(b) + '</div>').join('') + '</div></section>' : '') + '</div>' : empty('STANDBY', '배너는 곧 걸릴 거예요.'), n2(all.length) + ' LINKS');
     fit(el);
     el.querySelectorAll('[data-copy]').forEach(b => { b.onclick = () => copy(b.dataset.copy).then(ok => { const t = b.querySelector('span'); t._o = t._o || t.textContent; t.textContent = ok ? '복사했어요' : '복사 안 됨'; b.classList.toggle('done', ok); clearTimeout(b._t); b._t = setTimeout(() => { t.textContent = t._o; b.classList.remove('done'); }, 1500); }); });
   }
